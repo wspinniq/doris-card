@@ -1,0 +1,215 @@
+{
+  "locale": "zh-TW",
+  "version": "5.17.7",
+  "labels": {
+    "groups": [
+      {
+        "id": "action",
+        "name": "行動與姿態",
+        "subtitle": "外在行動與身心節奏"
+      },
+      {
+        "id": "emotion",
+        "name": "情緒與神態",
+        "subtitle": "感受、防禦與訊息辨識"
+      },
+      {
+        "id": "relation",
+        "name": "關係與互動",
+        "subtitle": "溝通、界線與互惠"
+      },
+      {
+        "id": "omen",
+        "name": "徵兆與日常物件",
+        "subtitle": "資源、事件與生活條件"
+      },
+      {
+        "id": "intuition",
+        "name": "直覺與命運轉折",
+        "subtitle": "視角、抉擇與風險"
+      },
+      {
+        "id": "time",
+        "name": "時間、節奏與安定",
+        "subtitle": "準備、等待與安定"
+      }
+    ],
+    "topics": [
+      [
+        "general",
+        "隨心提問"
+      ],
+      [
+        "love",
+        "感情"
+      ],
+      [
+        "work",
+        "職涯"
+      ],
+      [
+        "money",
+        "財富"
+      ],
+      [
+        "self",
+        "自我探索"
+      ]
+    ],
+    "focusOptions": {
+      "love": [
+        {
+          "id": "family",
+          "label": "親情・家人",
+          "context": "家人之間的理解、期待與個人空間"
+        },
+        {
+          "id": "friends",
+          "label": "友情・朋友",
+          "context": "朋友間的信任、互惠與相處距離"
+        },
+        {
+          "id": "ambiguous",
+          "label": "曖昧・暗戀",
+          "context": "尚未明確的互動、節奏與期待"
+        },
+        {
+          "id": "partner",
+          "label": "愛情・伴侶",
+          "context": "伴侶間的支持、溝通與共同選擇"
+        },
+        {
+          "id": "other",
+          "label": "其他關係",
+          "context": "重要人際關係中的溝通、界線與支持"
+        }
+      ],
+      "work": [
+        {
+          "id": "jobchange",
+          "label": "求職・轉職",
+          "context": "職涯機會、條件評估與準備步驟"
+        },
+        {
+          "id": "workplace",
+          "label": "職場人際",
+          "context": "同事合作、職責分工與相處界線"
+        },
+        {
+          "id": "skills",
+          "label": "專業發展",
+          "context": "技能累積、投入方式與成長方向"
+        },
+        {
+          "id": "venture",
+          "label": "創業規劃",
+          "context": "創業構想、資源條件與風險評估"
+        }
+      ],
+      "money": [
+        {
+          "id": "budget",
+          "label": "收支管理",
+          "context": "日常收支、支出優先序與資源配置"
+        },
+        {
+          "id": "income",
+          "label": "收入機會",
+          "context": "可能的收入途徑、投入成本與條件"
+        },
+        {
+          "id": "assets",
+          "label": "資產規劃",
+          "context": "長期資產配置、目標與風險承受程度"
+        },
+        {
+          "id": "security",
+          "label": "財務安全",
+          "context": "緊急預備、穩定需求與現實保障"
+        }
+      ],
+      "self": [
+        {
+          "id": "emotion",
+          "label": "情緒覺察",
+          "context": "自己的感受、壓力來源與調節方式"
+        },
+        {
+          "id": "values",
+          "label": "自我價值",
+          "context": "個人的價值觀、需求與自我認同"
+        },
+        {
+          "id": "direction",
+          "label": "人生方向",
+          "context": "不同人生選擇、願望與現實條件"
+        },
+        {
+          "id": "balance",
+          "label": "生活平衡",
+          "context": "生活節奏、休息需求與多方責任"
+        }
+      ]
+    },
+    "modes": {
+      "1": [
+        "直覺定錨",
+        [
+          "此刻的提醒"
+        ]
+      ],
+      "3": [
+        "動態演變",
+        [
+          "背景與現況",
+          "關鍵影響",
+          "可探索的方向"
+        ]
+      ],
+      "5": [
+        "深度十字",
+        [
+          "問題核心",
+          "可運用的助力",
+          "值得檢視的風險",
+          "可能的背景因素",
+          "下一步方向"
+        ]
+      ]
+    },
+    "greet12PeriodNames": [
+      "深夜",
+      "清晨",
+      "上午",
+      "中午",
+      "下午",
+      "晚上",
+      "夜晚"
+    ],
+    "ui58PoolNames": {
+      "homeIntro": "首頁簡介",
+      "homeLabels": "首頁雙標籤",
+      "shuffle": "洗牌轉場",
+      "wind": "風之呢喃提示",
+      "reveal": "翻牌轉場",
+      "transitionNote": "轉場呼吸提示",
+      "story": "解讀前轉場",
+      "resultTitle": "結果大標題",
+      "restart": "再次抽牌轉場",
+      "inviteTitle": "深層邀請標題",
+      "inviteBody": "深層邀請內文",
+      "deepStart": "第二次抽牌轉場"
+    },
+    "journalShortRoles": {
+      "此刻的提醒": "提醒",
+      "背景與現況": "背景",
+      "關鍵影響": "關鍵",
+      "可探索的方向": "方向",
+      "問題核心": "核心",
+      "可運用的助力": "助力",
+      "值得檢視的風險": "風險",
+      "可能的背景因素": "背景",
+      "下一步方向": "方向"
+    }
+  }
+}

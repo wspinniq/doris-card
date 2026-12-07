@@ -1,0 +1,573 @@
+{
+  "schema": "norwegian-cat-card-mechanics",
+  "version": 1,
+  "cards": [
+    {
+      "id": 1,
+      "group": 0,
+      "pace": 2,
+      "tags": [
+        "action",
+        "goal"
+      ]
+    },
+    {
+      "id": 2,
+      "group": 0,
+      "pace": -1,
+      "tags": [
+        "observe",
+        "clarity"
+      ]
+    },
+    {
+      "id": 3,
+      "group": 0,
+      "pace": 0,
+      "tags": [
+        "explore",
+        "curiosity"
+      ]
+    },
+    {
+      "id": 4,
+      "group": 0,
+      "pace": -2,
+      "tags": [
+        "rest",
+        "safety"
+      ]
+    },
+    {
+      "id": 5,
+      "group": 0,
+      "pace": 1,
+      "tags": [
+        "prepare",
+        "boundary"
+      ]
+    },
+    {
+      "id": 6,
+      "group": 0,
+      "pace": 2,
+      "tags": [
+        "explore",
+        "ideal"
+      ]
+    },
+    {
+      "id": 7,
+      "group": 0,
+      "pace": -1,
+      "tags": [
+        "rest",
+        "care"
+      ]
+    },
+    {
+      "id": 8,
+      "group": 0,
+      "pace": 2,
+      "tags": [
+        "action",
+        "disrupt"
+      ]
+    },
+    {
+      "id": 9,
+      "group": 0,
+      "pace": -1,
+      "tags": [
+        "order",
+        "care"
+      ]
+    },
+    {
+      "id": 10,
+      "group": 1,
+      "pace": 0,
+      "tags": [
+        "rest",
+        "support"
+      ]
+    },
+    {
+      "id": 11,
+      "group": 1,
+      "pace": -2,
+      "tags": [
+        "caution",
+        "boundary"
+      ]
+    },
+    {
+      "id": 12,
+      "group": 1,
+      "pace": -1,
+      "tags": [
+        "pressure",
+        "boundary"
+      ]
+    },
+    {
+      "id": 13,
+      "group": 1,
+      "pace": 0,
+      "tags": [
+        "change",
+        "desire"
+      ]
+    },
+    {
+      "id": 14,
+      "group": 1,
+      "pace": 0,
+      "tags": [
+        "connect",
+        "support"
+      ]
+    },
+    {
+      "id": 15,
+      "group": 1,
+      "pace": 1,
+      "tags": [
+        "boundary",
+        "action"
+      ]
+    },
+    {
+      "id": 16,
+      "group": 1,
+      "pace": 1,
+      "tags": [
+        "connect",
+        "caution"
+      ]
+    },
+    {
+      "id": 17,
+      "group": 1,
+      "pace": -2,
+      "tags": [
+        "rest",
+        "confusion"
+      ]
+    },
+    {
+      "id": 18,
+      "group": 1,
+      "pace": -1,
+      "tags": [
+        "observe",
+        "clarity"
+      ]
+    },
+    {
+      "id": 19,
+      "group": 2,
+      "pace": 0,
+      "tags": [
+        "support",
+        "connect"
+      ]
+    },
+    {
+      "id": 20,
+      "group": 2,
+      "pace": 0,
+      "tags": [
+        "connect",
+        "boundary"
+      ]
+    },
+    {
+      "id": 21,
+      "group": 2,
+      "pace": 0,
+      "tags": [
+        "boundary",
+        "security"
+      ]
+    },
+    {
+      "id": 22,
+      "group": 2,
+      "pace": -1,
+      "tags": [
+        "rest",
+        "boundary"
+      ]
+    },
+    {
+      "id": 23,
+      "group": 2,
+      "pace": 1,
+      "tags": [
+        "conflict",
+        "resources"
+      ]
+    },
+    {
+      "id": 24,
+      "group": 2,
+      "pace": 1,
+      "tags": [
+        "connect",
+        "support"
+      ]
+    },
+    {
+      "id": 25,
+      "group": 2,
+      "pace": -1,
+      "tags": [
+        "observe",
+        "caution"
+      ]
+    },
+    {
+      "id": 26,
+      "group": 2,
+      "pace": 0,
+      "tags": [
+        "support",
+        "group"
+      ]
+    },
+    {
+      "id": 27,
+      "group": 2,
+      "pace": -1,
+      "tags": [
+        "connect",
+        "confusion"
+      ]
+    },
+    {
+      "id": 28,
+      "group": 3,
+      "pace": 1,
+      "tags": [
+        "resources",
+        "opportunity"
+      ]
+    },
+    {
+      "id": 29,
+      "group": 3,
+      "pace": -1,
+      "tags": [
+        "scarcity",
+        "resources"
+      ]
+    },
+    {
+      "id": 30,
+      "group": 3,
+      "pace": 2,
+      "tags": [
+        "disrupt",
+        "risk"
+      ]
+    },
+    {
+      "id": 31,
+      "group": 3,
+      "pace": 0,
+      "tags": [
+        "support",
+        "opportunity"
+      ]
+    },
+    {
+      "id": 32,
+      "group": 3,
+      "pace": -2,
+      "tags": [
+        "confusion",
+        "pressure"
+      ]
+    },
+    {
+      "id": 33,
+      "group": 3,
+      "pace": 1,
+      "tags": [
+        "opportunity",
+        "explore"
+      ]
+    },
+    {
+      "id": 34,
+      "group": 3,
+      "pace": 0,
+      "tags": [
+        "support",
+        "connect"
+      ]
+    },
+    {
+      "id": 35,
+      "group": 3,
+      "pace": 1,
+      "tags": [
+        "rest",
+        "joy"
+      ]
+    },
+    {
+      "id": 36,
+      "group": 3,
+      "pace": -1,
+      "tags": [
+        "ending",
+        "change"
+      ]
+    },
+    {
+      "id": 37,
+      "group": 4,
+      "pace": 0,
+      "tags": [
+        "emotion",
+        "change"
+      ]
+    },
+    {
+      "id": 38,
+      "group": 4,
+      "pace": -1,
+      "tags": [
+        "reflect",
+        "emotion"
+      ]
+    },
+    {
+      "id": 39,
+      "group": 4,
+      "pace": -1,
+      "tags": [
+        "reflect",
+        "clarity"
+      ]
+    },
+    {
+      "id": 40,
+      "group": 4,
+      "pace": 1,
+      "tags": [
+        "risk",
+        "action"
+      ]
+    },
+    {
+      "id": 41,
+      "group": 4,
+      "pace": -1,
+      "tags": [
+        "reflect",
+        "ideal"
+      ]
+    },
+    {
+      "id": 42,
+      "group": 4,
+      "pace": 0,
+      "tags": [
+        "decision",
+        "change"
+      ]
+    },
+    {
+      "id": 43,
+      "group": 4,
+      "pace": 0,
+      "tags": [
+        "observe",
+        "signal"
+      ]
+    },
+    {
+      "id": 44,
+      "group": 4,
+      "pace": 0,
+      "tags": [
+        "rest",
+        "opportunity"
+      ]
+    },
+    {
+      "id": 45,
+      "group": 4,
+      "pace": 2,
+      "tags": [
+        "adapt",
+        "risk"
+      ]
+    },
+    {
+      "id": 46,
+      "group": 5,
+      "pace": 0,
+      "tags": [
+        "prepare",
+        "action"
+      ]
+    },
+    {
+      "id": 47,
+      "group": 5,
+      "pace": -2,
+      "tags": [
+        "caution",
+        "observe"
+      ]
+    },
+    {
+      "id": 48,
+      "group": 5,
+      "pace": -2,
+      "tags": [
+        "disrupt",
+        "order"
+      ]
+    },
+    {
+      "id": 49,
+      "group": 5,
+      "pace": 1,
+      "tags": [
+        "action",
+        "opportunity"
+      ]
+    },
+    {
+      "id": 50,
+      "group": 5,
+      "pace": 0,
+      "tags": [
+        "change",
+        "observe"
+      ]
+    },
+    {
+      "id": 51,
+      "group": 5,
+      "pace": -2,
+      "tags": [
+        "emotion",
+        "rest"
+      ]
+    },
+    {
+      "id": 52,
+      "group": 5,
+      "pace": 0,
+      "tags": [
+        "support",
+        "security"
+      ]
+    },
+    {
+      "id": 53,
+      "group": 5,
+      "pace": -1,
+      "tags": [
+        "change",
+        "adapt"
+      ]
+    },
+    {
+      "id": 54,
+      "group": 5,
+      "pace": -2,
+      "tags": [
+        "time",
+        "prepare"
+      ]
+    },
+    {
+      "id": 55,
+      "group": 6,
+      "pace": 1,
+      "tags": [
+        "explore",
+        "change"
+      ]
+    },
+    {
+      "id": 56,
+      "group": 6,
+      "pace": -1,
+      "tags": [
+        "observe",
+        "caution"
+      ]
+    },
+    {
+      "id": 57,
+      "group": 6,
+      "pace": 0,
+      "tags": [
+        "support",
+        "boundary"
+      ]
+    },
+    {
+      "id": 58,
+      "group": 6,
+      "pace": -1,
+      "tags": [
+        "observe",
+        "curiosity"
+      ]
+    },
+    {
+      "id": 59,
+      "group": 6,
+      "pace": 1,
+      "tags": [
+        "signal",
+        "connect"
+      ]
+    },
+    {
+      "id": 60,
+      "group": 6,
+      "pace": 0,
+      "tags": [
+        "goal",
+        "reflect"
+      ]
+    },
+    {
+      "id": 61,
+      "group": 6,
+      "pace": 0,
+      "tags": [
+        "decision",
+        "boundary"
+      ]
+    },
+    {
+      "id": 62,
+      "group": 6,
+      "pace": -2,
+      "tags": [
+        "rest",
+        "time"
+      ]
+    },
+    {
+      "id": 63,
+      "group": 6,
+      "pace": -1,
+      "tags": [
+        "pressure",
+        "reflect"
+      ]
+    }
+  ]
+}

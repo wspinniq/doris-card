@@ -1,0 +1,509 @@
+{
+  "locale": "en",
+  "cards": {
+    "1": {
+      "name": "Pouncing Hunter",
+      "scene": "A cat springs at its prey, paws spread and eyes fixed on the target.",
+      "core": "Decisive action, focus, timing",
+      "positive": "When your goal and conditions are clear, turn hesitation into a practical first move.",
+      "caution": "Rushing before you have the facts can waste energy. Check the risks and what the next step requires.",
+      "synthesis": "Look carefully, then act with purpose while leaving room to adjust."
+    },
+    "2": {
+      "name": "View from Above",
+      "scene": "A cat surveys the world from a high perch.",
+      "core": "Perspective, detachment, observation",
+      "positive": "Step away from the details for a moment and look at the wider picture.",
+      "caution": "Watching from the sidelines forever may mean missing your chance to take part.",
+      "synthesis": "Find perspective without losing your connection to the situation."
+    },
+    "3": {
+      "name": "Curious Explorer",
+      "scene": "A curious cat investigates something new.",
+      "core": "Curiosity, clues, exploration",
+      "positive": "Follow small clues with an open mind and test unfamiliar ideas one step at a time.",
+      "caution": "Check the source and safety of anything new before committing too much.",
+      "synthesis": "Let curiosity lead, and let care set the pace."
+    },
+    "4": {
+      "name": "Belly-Up Nap",
+      "scene": "A cat sleeps on its back with its paws in the air.",
+      "core": "Rest, trust, letting go",
+      "positive": "Give yourself permission to rest where you feel safe and supported.",
+      "caution": "Being relaxed does not mean ignoring your boundaries or important details.",
+      "synthesis": "Rest can be a wise and active choice."
+    },
+    "5": {
+      "name": "Scratching Practice",
+      "scene": "A cat sharpens its claws with serious concentration.",
+      "core": "Practice, boundaries, release",
+      "positive": "Build confidence through steady practice and useful preparation.",
+      "caution": "Do not confuse frustration or showing off with progress.",
+      "synthesis": "Put your strength into skills that will last."
+    },
+    "6": {
+      "name": "Chasing Sunbeams",
+      "scene": "A cat dashes after a dancing point of light.",
+      "core": "Enthusiasm, ideals, play",
+      "positive": "Make space for delight and experiments that do not need to become achievements.",
+      "caution": "Pause now and then to ask whether the goal is actually within reach.",
+      "synthesis": "Enjoy the chase, but keep sight of where you are going."
+    },
+    "7": {
+      "name": "Making Biscuits",
+      "scene": "A cat kneads a soft blanket with both paws.",
+      "core": "Comfort, routine, gentleness",
+      "positive": "Return to small, familiar rituals that help you feel grounded.",
+      "caution": "Comfort can become avoidance if it keeps you from necessary change.",
+      "synthesis": "Find a steady rhythm, then try the next small step."
+    },
+    "8": {
+      "name": "Midnight Zoomies",
+      "scene": "A cat races wildly around the house after dark.",
+      "core": "Energy, freedom, invention",
+      "positive": "Channel a burst of creative energy into a small experiment.",
+      "caution": "Excitement without direction or recovery can upset your balance.",
+      "synthesis": "Play boldly, then give yourself space to settle."
+    },
+    "9": {
+      "name": "Grooming Gracefully",
+      "scene": "A cat carefully washes and arranges its fur.",
+      "core": "Order, self-care, readiness",
+      "positive": "Tidy what you can control and prepare yourself for what comes next.",
+      "caution": "Perfectionism can distract you from the work that matters.",
+      "synthesis": "Care for the details without getting trapped in them."
+    },
+    "10": {
+      "name": "The Purring Engine",
+      "scene": "A contented cat hums with a quiet purr.",
+      "core": "Contentment, peace, joy",
+      "positive": "Notice the ordinary things that genuinely make you feel at ease.",
+      "caution": "Feeling happy does not require pretending unresolved problems do not exist.",
+      "synthesis": "Let calm be a source of strength, not an excuse to look away."
+    },
+    "11": {
+      "name": "Arched Back",
+      "scene": "A startled cat puffs up its fur and raises its back.",
+      "core": "Alertness, protection, stress",
+      "positive": "Take a little distance when something feels unsafe, and examine why.",
+      "caution": "A feeling of danger is not always proof that danger is there.",
+      "synthesis": "Protect your space while separating observations from assumptions."
+    },
+    "12": {
+      "name": "Airplane Ears",
+      "scene": "A displeased cat flattens its ears sideways.",
+      "core": "Pressure, protest, exhaustion",
+      "positive": "Identify what you can realistically carry and say so when a limit is reached.",
+      "caution": "Silent endurance can turn into lasting resentment or fatigue.",
+      "synthesis": "Your discomfort deserves attention and an honest conversation."
+    },
+    "13": {
+      "name": "Watching the Window",
+      "scene": "A cat gazes longingly through the window.",
+      "core": "Longing, possibility, planning",
+      "positive": "Turn a distant wish into a few concrete questions and preparations.",
+      "caution": "Watching a dream without ever testing a step may leave you feeling stuck.",
+      "synthesis": "Keep the horizon in view, and begin where you stand."
+    },
+    "14": {
+      "name": "Slow Blink",
+      "scene": "A cat offers a slow, trusting blink.",
+      "core": "Kindness, trust, openness",
+      "positive": "A gentle conversation or sincere listening may open a door.",
+      "caution": "Kindness does not require unconditional trust, especially after boundaries were crossed.",
+      "synthesis": "Offer warmth without setting aside your judgment."
+    },
+    "15": {
+      "name": "A Warning Hiss",
+      "scene": "A cat hisses to defend its space.",
+      "core": "Refusal, boundaries, clarity",
+      "positive": "State your needs and limits clearly when something important is at stake.",
+      "caution": "Anger can drown out your message; be firm and specific where it is safe.",
+      "synthesis": "A clear no can protect what you value."
+    },
+    "16": {
+      "name": "The Belly Trap",
+      "scene": "A cat rolls over invitingly, but its paws are ready.",
+      "core": "Charm, invitation, caution",
+      "positive": "Warmth and playfulness can make it easier to connect with others.",
+      "caution": "An attractive offer still deserves a closer look at its terms and intentions.",
+      "synthesis": "Enjoy the invitation without losing your boundaries."
+    },
+    "17": {
+      "name": "Blank Stare",
+      "scene": "A cat freezes, looking completely lost in thought.",
+      "core": "Overload, pause, recovery",
+      "positive": "If your mind feels crowded, give yourself time away from new demands.",
+      "caution": "Fatigue can make important details harder to notice.",
+      "synthesis": "A pause can help you find a clearer answer."
+    },
+    "18": {
+      "name": "Night-Vision Eyes",
+      "scene": "A cat's pupils widen in the darkness.",
+      "core": "Insight, clues, discernment",
+      "positive": "Slow down, notice overlooked details and verify what you find.",
+      "caution": "Intuition is not the same as evidence about someone else.",
+      "synthesis": "Trust your attention, then check the facts."
+    },
+    "19": {
+      "name": "Mutual Grooming",
+      "scene": "Two cats gently groom each other.",
+      "core": "Mutual care, trust, support",
+      "positive": "Look for relationships in which care and attention flow both ways.",
+      "caution": "If one person carries all the work, even kindness may become exhausting.",
+      "synthesis": "Healthy support leaves room for both of you."
+    },
+    "20": {
+      "name": "Tails Entwined",
+      "scene": "Two cats sit together with their tails lightly touching.",
+      "core": "Connection, independence, understanding",
+      "positive": "Enjoy closeness while allowing each other your own rhythms and interests.",
+      "caution": "Unspoken understanding cannot replace every necessary conversation.",
+      "synthesis": "You can stay connected without being inseparable."
+    },
+    "21": {
+      "name": "Marking Territory",
+      "scene": "A cat rubs against familiar objects to claim its place.",
+      "core": "Belonging, place, boundaries",
+      "positive": "Name your needs and gradually make space for yourself in a new setting.",
+      "caution": "Belonging does not mean owning other people's choices.",
+      "synthesis": "Make room for yourself while honoring others."
+    },
+    "22": {
+      "name": "Back to Back",
+      "scene": "Two cats sit apart, facing opposite directions.",
+      "core": "Space, calm, respect",
+      "positive": "Time apart can help everyone settle before a difficult conversation.",
+      "caution": "Avoiding the conversation forever can leave the misunderstanding in place.",
+      "synthesis": "Take the space you need, then return when ready."
+    },
+    "23": {
+      "name": "The Cardboard Box Dispute",
+      "scene": "Two cats compete for the same cardboard box.",
+      "core": "Competition, fairness, needs",
+      "positive": "Explain what matters to you and explore fair ways to share limited resources.",
+      "caution": "Winning the small contest may mean overlooking a better alternative.",
+      "synthesis": "There may be more than one good place to sit."
+    },
+    "24": {
+      "name": "Rubbing Against Your Legs",
+      "scene": "A cat affectionately rubs against someone's legs.",
+      "core": "Connection, help, openness",
+      "positive": "Ask for help clearly when you need it; you do not have to manage everything alone.",
+      "caution": "Seeking approval should not require giving up your independence.",
+      "synthesis": "A gentle request can still be an honest one."
+    },
+    "25": {
+      "name": "Peeking Through the Door",
+      "scene": "A cat cautiously peeks through a narrow doorway.",
+      "core": "Unknowns, caution, curiosity",
+      "positive": "Gather information and check your comfort before entering unfamiliar ground.",
+      "caution": "Watching forever can also keep you from something you want.",
+      "synthesis": "You get to choose when the door feels safe enough."
+    },
+    "26": {
+      "name": "The Cat Loaf Gathering",
+      "scene": "Several cats sit close together like neat little loaves.",
+      "core": "Teamwork, stability, belonging",
+      "positive": "Notice what shared habits and cooperation can help everyone do together.",
+      "caution": "Agreement within a group does not automatically mean the group is right.",
+      "synthesis": "Join in while keeping your own perspective."
+    },
+    "27": {
+      "name": "Turning Away with Pride",
+      "scene": "A cat turns its head away while still watching.",
+      "core": "Mixed signals, longing, restraint",
+      "positive": "Try saying what matters to you instead of expecting someone to guess.",
+      "caution": "Coldness or teasing can create misunderstandings about your intentions.",
+      "synthesis": "A little honesty may be kinder than a clever hint."
+    },
+    "28": {
+      "name": "The Golden Can",
+      "scene": "A gleaming can of cat food catches a cat's attention.",
+      "core": "Results, resources, reward",
+      "positive": "Review what your efforts have produced and what resources are available.",
+      "caution": "Attractive rewards can hide costs and obligations that need checking.",
+      "synthesis": "Celebrate gains while keeping your eyes open."
+    },
+    "29": {
+      "name": "The Empty Bowl",
+      "scene": "A cat looks at an empty food bowl.",
+      "core": "Needs, scarcity, replenishment",
+      "positive": "Identify what is running low, then look for realistic ways to refill it.",
+      "caution": "Repeating the same effort without enough return may require a change of plan.",
+      "synthesis": "Needs are signals, not personal failures."
+    },
+    "30": {
+      "name": "Spilled Water",
+      "scene": "A cat has knocked over a cup of water.",
+      "core": "Surprise, disruption, repair",
+      "positive": "Handle the immediate problem first, then see what could be improved.",
+      "caution": "Panic or carelessness can make a small accident harder to fix.",
+      "synthesis": "One spill does not have to decide the whole day."
+    },
+    "31": {
+      "name": "A Patch of Sunlight",
+      "scene": "A cat relaxes in a warm shaft of sun.",
+      "core": "Opportunity, support, warmth",
+      "positive": "Make use of support and favorable conditions that are genuinely available.",
+      "caution": "Good conditions can change, so keep building your own capacity.",
+      "synthesis": "Enjoy the warmth while preparing for cloudy days."
+    },
+    "32": {
+      "name": "A Tangle of Yarn",
+      "scene": "A cat stares at a hopeless knot of yarn.",
+      "core": "Complexity, clarity, priorities",
+      "positive": "Find the most important thread and work on one knot at a time.",
+      "caution": "Trying to untangle everything at once may only tighten the mess.",
+      "synthesis": "Start with one thread; the rest can follow."
+    },
+    "33": {
+      "name": "The Open Door",
+      "scene": "A door stands slightly ajar before a curious cat.",
+      "core": "Opportunity, uncertainty, initiative",
+      "positive": "Explore promising options with a little research and a manageable first step.",
+      "caution": "A small opening is not a promise that everything beyond it is safe.",
+      "synthesis": "Be curious, and carry your good judgment with you."
+    },
+    "34": {
+      "name": "A Mysterious Gift",
+      "scene": "A cat discovers an unexpected little present.",
+      "core": "Surprise, thoughtfulness, perspective",
+      "positive": "Notice small gestures that may carry kindness in unexpected forms.",
+      "caution": "Do not assume you already know what someone intended by a gift.",
+      "synthesis": "You can appreciate a gesture and still ask questions."
+    },
+    "35": {
+      "name": "Catnip Party",
+      "scene": "A cat gleefully tumbles in catnip.",
+      "core": "Fun, release, celebration",
+      "positive": "Give yourself time to play and relax without measuring productivity.",
+      "caution": "Constant distraction can become a way to avoid what needs attention.",
+      "synthesis": "Pleasure deserves a place beside responsibility."
+    },
+    "36": {
+      "name": "Burying the Past",
+      "scene": "A cat carefully covers something in the litter box.",
+      "core": "Closure, cleanup, moving on",
+      "positive": "Finish what can be finished and make room for a new chapter.",
+      "caution": "Putting something out of sight is not the same as dealing with its consequences.",
+      "synthesis": "Leave the past respectfully, not carelessly."
+    },
+    "37": {
+      "name": "Under the Full Moon",
+      "scene": "A cat watches the full moon in silence.",
+      "core": "Cycles, clarity, reflection",
+      "positive": "Look back at what has become clearer over time.",
+      "caution": "Strong feelings may not tell the entire story, especially in the moment.",
+      "synthesis": "Let insight mature before choosing your next step."
+    },
+    "38": {
+      "name": "The Other Shadow",
+      "scene": "A cat notices its own shadow stretching across the floor.",
+      "core": "Self-awareness, shadow, acceptance",
+      "positive": "Look kindly at feelings or fears you usually avoid.",
+      "caution": "Past experiences can color your interpretation of what is happening now.",
+      "synthesis": "Understanding yourself can make the outside world easier to read."
+    },
+    "39": {
+      "name": "The Mirror Cat",
+      "scene": "A cat peers at its reflection in a mirror.",
+      "core": "Projection, perception, reality",
+      "positive": "Separate what you have actually observed from what you imagine it means.",
+      "caution": "Hopes and worries may distort how you read another person's actions.",
+      "synthesis": "Check the reflection against the world beyond it."
+    },
+    "40": {
+      "name": "Rooftop Walk",
+      "scene": "A cat carefully crosses a high roof.",
+      "core": "Risk, courage, caution",
+      "positive": "Define acceptable risks and prepare your next move before climbing higher.",
+      "caution": "Bravery is not a substitute for safety and preparation.",
+      "synthesis": "Move with care; the view is not going anywhere."
+    },
+    "41": {
+      "name": "Drifting Through Dreams",
+      "scene": "A dreaming cat floats through a world of soft shapes.",
+      "core": "Dreams, inspiration, imagination",
+      "positive": "Write down ideas and feelings that appear unexpectedly; they may reveal what matters to you.",
+      "caution": "A dream does not prove anything about future events or other people's intentions.",
+      "synthesis": "Let imagination inspire real-world exploration."
+    },
+    "42": {
+      "name": "At the Crossroads",
+      "scene": "A cat pauses where several paths meet.",
+      "core": "Choice, values, direction",
+      "positive": "Compare your options, their costs and the values that matter most to you.",
+      "caution": "Neither instinct nor outside advice can replace checking the practical details.",
+      "synthesis": "The best path is one you can choose with open eyes."
+    },
+    "43": {
+      "name": "The Little Bell",
+      "scene": "A bell rings and a cat turns to listen.",
+      "core": "Signals, awareness, attention",
+      "positive": "Review messages, unfinished tasks and cues that deserve your attention.",
+      "caution": "A symbol is not a prediction that a particular message will arrive.",
+      "synthesis": "Listen carefully, then decide what matters."
+    },
+    "44": {
+      "name": "Butterfly on the Nose",
+      "scene": "A butterfly settles briefly on a cat's nose.",
+      "core": "Gentleness, patience, change",
+      "positive": "Notice quiet beauty and opportunities that appear when you stop forcing the outcome.",
+      "caution": "Letting go of control does not mean abandoning your responsibilities.",
+      "synthesis": "Give delicate things enough room to arrive."
+    },
+    "45": {
+      "name": "A Cat in Midair",
+      "scene": "A cat twists gracefully while leaping.",
+      "core": "Adaptability, resilience, balance",
+      "positive": "When plans change, adjust your method and ask for support where needed.",
+      "caution": "Being adaptable cannot guarantee that every risk will turn out well.",
+      "synthesis": "Change your position without denying the fall."
+    },
+    "46": {
+      "name": "Morning Stretch",
+      "scene": "A cat wakes up and stretches into the new day.",
+      "core": "Beginnings, preparation, energy",
+      "positive": "Start small and build a workable rhythm before taking on more.",
+      "caution": "Too much too soon can exhaust you, while endless preparation can also become delay.",
+      "synthesis": "A gentle start is still a start."
+    },
+    "47": {
+      "name": "Frozen in Place",
+      "scene": "A cat stands perfectly still after noticing something unusual.",
+      "core": "Pause, awareness, checking",
+      "positive": "Stop for a moment and verify a detail that makes you uneasy.",
+      "caution": "Suspicion alone is not evidence of danger.",
+      "synthesis": "Check what you need, then let movement resume."
+    },
+    "48": {
+      "name": "Keyboard Takeover",
+      "scene": "A cat sprawls across a human's keyboard.",
+      "core": "Interruptions, priorities, balance",
+      "positive": "Reorder what is urgent, important and safe to postpone when life interrupts.",
+      "caution": "Not every disruption is a disaster, though lasting fatigue deserves care.",
+      "synthesis": "A little rearranging can make space for life."
+    },
+    "49": {
+      "name": "Tail Held High",
+      "scene": "A cat trots forward with its tail held up.",
+      "core": "Welcome, momentum, cheer",
+      "positive": "Use this encouraging moment to move ahead with a clear plan.",
+      "caution": "Excitement can make easy-to-check details disappear from view.",
+      "synthesis": "Enjoy the momentum while watching your steps."
+    },
+    "50": {
+      "name": "Scent on the Breeze",
+      "scene": "A cat lifts its nose into the changing wind.",
+      "core": "Change, signals, timing",
+      "positive": "Stay curious about changing conditions and update your plans as you learn.",
+      "caution": "A hunch is not proof of a trend; check important changes before acting.",
+      "synthesis": "Notice the wind, but choose your own direction."
+    },
+    "51": {
+      "name": "Reflection in a Puddle",
+      "scene": "A cat looks into a puddle after the rain.",
+      "core": "Reflection, healing, quiet",
+      "positive": "Give emotions time to settle before examining what you truly need.",
+      "caution": "Intense feelings may narrow your view, but they still deserve respect.",
+      "synthesis": "Let the water grow still before reading its reflection."
+    },
+    "52": {
+      "name": "The Lap Throne",
+      "scene": "A cat settles comfortably on a trusted person's lap.",
+      "core": "Trust, support, belonging",
+      "positive": "Notice which relationships offer reliable, reciprocal support.",
+      "caution": "No card can promise a relationship will last; trust grows through real actions.",
+      "synthesis": "Comfort is strongest when respect flows both ways."
+    },
+    "53": {
+      "name": "Shedding Season",
+      "scene": "A cat sheds its old fur as the seasons shift.",
+      "core": "Change, growth, renewal",
+      "positive": "Allow yourself time to adapt to a new role or routine.",
+      "caution": "Change is not automatically good, and not everything old needs to be discarded.",
+      "synthesis": "Grow at a pace that is kind to you."
+    },
+    "54": {
+      "name": "Watching the Hourglass",
+      "scene": "A cat studies sand slowly falling through an hourglass.",
+      "core": "Time, patience, process",
+      "positive": "Prepare what you can while allowing long efforts to unfold.",
+      "caution": "Patience should not become passive delay when conditions have changed.",
+      "synthesis": "Give time its place, and keep your plans awake."
+    },
+    "55": {
+      "name": "A Paper Boat Sets Sail",
+      "scene": "A cat sits in a paper boat drifting toward a sea of stars.",
+      "core": "The unknown, distance, discovery",
+      "positive": "Broaden your perspective and explore a new path with suitable preparation.",
+      "caution": "Leaving without a plan may simply be a way to avoid a problem close to home.",
+      "synthesis": "Take what you need for the journey and leave yourself a way back to shore."
+    },
+    "56": {
+      "name": "A Serpent in the Grass",
+      "scene": "A cat watches the winding shadow of a snake from behind the grass.",
+      "core": "Temptation, strategy, discernment",
+      "positive": "Stay flexible and observant; check the conditions in a complicated situation.",
+      "caution": "Do not overlook the price of something alluring or assume others have hidden motives without evidence.",
+      "synthesis": "Understand the twists in the path before deciding whether to follow it."
+    },
+    "57": {
+      "name": "The Guardian Bear",
+      "scene": "A little cat sits beside a great bear, protected beneath its paw.",
+      "core": "Strength, protection, influence",
+      "positive": "Draw on reliable support while making good use of your own strengths.",
+      "caution": "Protection can become control when it leaves no room for autonomy or boundaries.",
+      "synthesis": "True strength can offer shelter without taking charge of someone else."
+    },
+    "58": {
+      "name": "The Sealed Book",
+      "scene": "A cat bends to sniff an ancient book that has not yet been opened.",
+      "core": "Knowledge, secrets, the unknown",
+      "positive": "Use curiosity and careful checking to explore what you do not know.",
+      "caution": "Something unexplained is not automatically a hidden truth; do not fill missing facts with guesses.",
+      "synthesis": "Turn a page and let new evidence refine your understanding."
+    },
+    "59": {
+      "name": "A Wax-Sealed Letter",
+      "scene": "A cat reaches out to touch an envelope closed with sealing wax.",
+      "core": "Messages, expression, heartfelt intentions",
+      "positive": "Express yourself clearly so your message can be understood.",
+      "caution": "Messages can be misunderstood; check their source and wording.",
+      "synthesis": "Let your feelings reach someone while respecting their freedom to respond."
+    },
+    "60": {
+      "name": "The Gentleman in a Top Hat",
+      "scene": "A cat in a top hat sits before a mirror.",
+      "core": "Identity, position, responsibility",
+      "positive": "Choose how you will fulfill a role and aim for consistency between words and actions.",
+      "caution": "Do not sacrifice genuine needs just to maintain an image.",
+      "synthesis": "A hat signals a role; actions show the person behind it."
+    },
+    "61": {
+      "name": "The Lady in a Feathered Hat",
+      "scene": "A cat wearing a feathered hat looks through an open window toward the distance.",
+      "core": "Autonomy, wishes, free choice",
+      "positive": "Honor your own wishes and leave yourself room to choose.",
+      "caution": "Trying too hard to meet expectations can push your needs out of sight.",
+      "synthesis": "Elegance is not an obligation; freedom also asks us to respect others."
+    },
+    "62": {
+      "name": "Lilies in the Quiet Night",
+      "scene": "A cat rests beside lilies in the moonlight.",
+      "core": "Maturity, peace, the passage of time",
+      "positive": "Bring experience and patience to the situation before you.",
+      "caution": "Do not confuse stability with having to accept everything as it is.",
+      "synthesis": "Find room for quiet while keeping your ability to change."
+    },
+    "63": {
+      "name": "A Wish Beneath the Cross",
+      "scene": "A cat gazes up at the stars beside an old cross-shaped stone marker.",
+      "core": "Faith, responsibility, life’s difficult questions",
+      "positive": "Recognize which responsibilities truly matter and are yours to carry.",
+      "caution": "Self-sacrifice is not always a virtue; suffering need not be treated as destiny.",
+      "synthesis": "Belief can support you, and it can also make room for asking for help."
+    }
+  }
+}

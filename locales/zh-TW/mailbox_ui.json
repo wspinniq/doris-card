@@ -1,0 +1,25 @@
+{
+  "locale": "zh-TW",
+  "version": "5.17.7",
+  "entries": {
+    "mailbox.ui.001": "日常",
+    "mailbox.ui.002": "關心",
+    "mailbox.ui.003": "紀念",
+    "mailbox.ui.004": "禮物",
+    "mailbox.ui.005": "貓咪信箱",
+    "mailbox.ui.006": "關閉信箱",
+    "mailbox.ui.007": "← 返回收件匣",
+    "mailbox.ui.008": "來自：挪威貓貓",
+    "mailbox.ui.009": "英文版尚未完成，顯示中文原文。",
+    "mailbox.ui.010": "尾巴沾了墨水的<br>挪威貓貓",
+    "mailbox.ui.011": "收件匣",
+    "mailbox.ui.012": " 封未讀",
+    "mailbox.ui.013": "寫信給開發者",
+    "mailbox.ui.014": "未讀",
+    "mailbox.ui.015": "信箱目前是空的。",
+    "mailbox.ui.016": "本喵有了新消息，就會悄悄放在這裡。",
+    "mailbox.ui.017": "給挪威貓貓的一封信",
+    "mailbox.ui.018": "已複製信箱，想寫信時再寄就好喵。",
+    "mailbox.ui.019": "複製未成功，可以長按或選取上方的電子信箱。"
+  }
+}

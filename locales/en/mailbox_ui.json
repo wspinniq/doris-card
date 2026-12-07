@@ -1,0 +1,25 @@
+{
+  "locale": "en",
+  "version": "5.17.7",
+  "entries": {
+    "mailbox.ui.001": "Everyday",
+    "mailbox.ui.002": "A little care",
+    "mailbox.ui.003": "Keepsake",
+    "mailbox.ui.004": "Gift",
+    "mailbox.ui.005": "Cat Mailbox",
+    "mailbox.ui.006": "Close mailbox",
+    "mailbox.ui.007": "← Back to inbox",
+    "mailbox.ui.008": "From: Norwegian Cat",
+    "mailbox.ui.009": "English version pending · showing the original Chinese letter.",
+    "mailbox.ui.010": "With ink on my tail,<br>Your Norwegian Cat",
+    "mailbox.ui.011": "Inbox",
+    "mailbox.ui.012": " unread",
+    "mailbox.ui.013": "Write to creator",
+    "mailbox.ui.014": "Unread",
+    "mailbox.ui.015": "Your inbox is empty for now.",
+    "mailbox.ui.016": "When the cat has news, it will quietly appear here.",
+    "mailbox.ui.017": "A Letter to the Norwegian Cat",
+    "mailbox.ui.018": "Email address copied. Write whenever you feel like it.",
+    "mailbox.ui.019": "Could not copy. Please select and copy the address above."
+  }
+}

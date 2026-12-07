@@ -1,0 +1,206 @@
+{
+  "locale": "en",
+  "version": "5.17.7",
+  "namespaces": {
+    "backup": {
+      "title": "Complete Collection Backup",
+      "help": "Game data is stored in this browser. Export a Full Backup before changing devices, reinstalling, or clearing website data.",
+      "note": "Includes Mood Jar entries and Cat Mail. This JSON is not encrypted, so keep it safe. Importing merges records without deleting existing data.",
+      "export": "↓ Export Full Backup",
+      "import": "↑ Import Full Backup",
+      "preparing": "Preparing your backup…",
+      "checking": "Checking your backup…",
+      "ready": "Backup ready: {letters} letters and {moods} Mood Jar entries.",
+      "starWarning": " Note: Starlight keepsakes could not be included. Check your browser storage permissions.",
+      "exportFailed": "Backup failed: {reason}",
+      "importFailed": "Import failed: {reason}",
+      "mailMerged": "Merged {count} backed-up letters into your mailbox.",
+      "starMerged": " Starlight keepsakes were merged.",
+      "starMergeFailed": " Starlight keepsakes could not be imported: {reason}",
+      "moodMerged": " Mood Jar entries were merged.",
+      "moodMergeFailed": " Mood Jar entries could not be imported: {reason}",
+      "moodUnavailable": " This version cannot import Mood Jar entries here. Please use the Mood Jar import feature.",
+      "themeRestored": " Color theme restored.",
+      "audioRestored": " Sound preferences restored.",
+      "languageRestored": " Language preference restored.",
+      "saveFailed": "Could not save your letters: {reason}",
+      "readFailed": "Could not load the mailbox: {reason}",
+      "markReadFailed": "Could not save the read status. Please check your browser storage permissions.",
+      "catalogFailed": "The letter library could not be loaded. Make sure mail_content.json and index.html are deployed together.",
+      "catalogLoading": "Loading the letter library…",
+      "genericReason": "Please check the file and your browser storage settings."
+    },
+    "stars": {
+      "title": "Starlight Keepsakes",
+      "intro": "Some little moments are worth remembering.\nWhenever you feel like it, you can visit them again.",
+      "loading": "The cat is gathering your little pieces of starlight…",
+      "unavailable": "Starlight keepsakes are temporarily unavailable.",
+      "categoriesLabel": "Keepsake categories",
+      "collected": "Collected",
+      "collectedOn": "Collected on {date}",
+      "emptyTitle": "The windowsill is quiet for now",
+      "emptyText": "No special moments have been tucked away just yet.\nYou can rest, draw a card, or simply sit here for a while.",
+      "footnote": "These keepsakes are saved on this device and included in your full backup. There is no need to chase the moments you have not collected.",
+      "fallbackWarning": "Using the built-in keepsake library for now. Make sure achievements.json is deployed.",
+      "storageWarning": "Starlight keepsakes could not be saved. Please check your browser storage permissions.",
+      "genericWarning": "Your starlight keepsakes are temporarily unavailable. Please try again.",
+      "category.all": "All",
+      "category.oracle": "Oracle & Intuition",
+      "category.mood": "Mood Jar",
+      "category.mail": "Cat Mail",
+      "category.time": "Time Together",
+      "category.memory": "Keepsakes & Secrets"
+    },
+    "pwa": {
+      "menu": "Add to Home Screen",
+      "settingsTitle": "Home Screen Shortcut",
+      "settingsDescription": "Keep a little shortcut to the cat on your phone. Installing is completely optional.",
+      "settingsButton": "⌂ Add to Home Screen",
+      "close": "Close",
+      "heading": "Bring the Norwegian Cat Home",
+      "description": "A gentle tap is all it takes to find me again.",
+      "tip": "A note from the cat: An installed app may use separate local storage from Safari or another browser. Export a Full Backup in your original browser, then import it in the installed app to bring your collection along.",
+      "done": "Done",
+      "ok": "Got it",
+      "installHome": "Install to Home Screen",
+      "installCat": "Install Norwegian Cat",
+      "noPrompt": "The browser has not offered an installation prompt. You can still use its menu to add this page to your Home Screen.",
+      "accepted": "Installation accepted. Follow the system prompts to finish.",
+      "declined": "No installation this time. You can always add it later from the browser menu.",
+      "promptFailed": "Could not open the install prompt. Please use your browser menu instead.",
+      "step.installed": "Your Home Screen shortcut is ready. You can use it to find the cat.",
+      "step.local1": "This is a local HTML preview.",
+      "step.local2": "Upload index.html, manifest.webmanifest, pwa-install.js, pwa-install.css, sw.js, and assets/icons to GitHub Pages first.",
+      "step.local3": "Open the HTTPS site on your phone, then choose “Add to Home Screen” in the game.",
+      "step.ios1": "Open the game in Safari on your iPhone or iPad.",
+      "step.ios2": "Tap Safari’s Share button, then choose “Add to Home Screen”.",
+      "step.ios3": "If offered, choose “Open as Web App”, then tap “Add”.",
+      "step.androidPrompt1": "Tap “Install to Home Screen” below.",
+      "step.androidPrompt2": "Choose “Install” or “Add” in the Android confirmation.",
+      "step.android1": "Open this game in Chrome on your phone.",
+      "step.android2": "Tap the browser’s three-dot (⋮) menu.",
+      "step.android3": "Choose “Install app” or “Add to Home screen” and follow the steps.",
+      "step.desktop": "Use the button below to open your browser’s installation prompt.",
+      "step.other1": "Find “Install app” or “Add to Home Screen” in your Chrome, Edge, or Safari menu.",
+      "step.other2": "If you are using an in-app browser such as LINE or Facebook, open the game in Chrome or Safari instead."
+    },
+    "errors": {
+      "generic": "The action could not be completed. Please check the file and your browser storage settings.",
+      "storage": "Browser storage is unavailable. Please check your site storage permissions.",
+      "backup": "This backup could not be read. Your existing collection has not been changed.",
+      "mail": "The mailbox is temporarily unavailable. Please try again.",
+      "stars": "Your starlight keepsakes could not be loaded. Please try again."
+    },
+    "achievements": {
+      "first_reading": {
+        "title": "A First Hello",
+        "description": "Your first oracle reading is complete. The cat remembers the day you stepped inside."
+      },
+      "wind_listener": {
+        "title": "Listener to the Wind",
+        "description": "You have called upon the Whispering Wind ten times."
+      },
+      "curious_cat_eye": {
+        "title": "A Curious Cat’s Eye",
+        "description": "In one reading, you caught a glimpse of at least seven different face-up cards."
+      },
+      "card_explorer_10": {
+        "title": "First Steps Among the Cards",
+        "description": "You have encountered ten different cards across completed readings."
+      },
+      "card_explorer_30": {
+        "title": "Collector of Starlight",
+        "description": "You have encountered thirty different cards across completed readings."
+      },
+      "familiar_card": {
+        "title": "An Old Friend of Fate",
+        "description": "One familiar card has found its way to you in three different completed readings."
+      },
+      "three_spreads": {
+        "title": "A Cat of Many Spreads",
+        "description": "You have explored one-card, three-card, and five-card readings."
+      },
+      "first_can": {
+        "title": "The First Little Feeling",
+        "description": "Your first small thought has found a home in the Mood Jar."
+      },
+      "five_cans": {
+        "title": "Keeper of Little Feelings",
+        "description": "You have saved five entries in your Mood Jar."
+      },
+      "fifteen_cans": {
+        "title": "A Jar Full of Stories",
+        "description": "You have tucked fifteen entries into your Mood Jar."
+      },
+      "five_mood_days": {
+        "title": "Observer of Ordinary Days",
+        "description": "You have left a little thought on five different days."
+      },
+      "first_cat_mail": {
+        "title": "The First Letter on the Windowsill",
+        "description": "You have received your very first letter from the cat."
+      },
+      "first_opened_mail": {
+        "title": "The Cat-Paw Letter Opener",
+        "description": "You opened a letter from the cat for the first time."
+      },
+      "cat_pen_pal": {
+        "title": "The Cat’s Pen Pal",
+        "description": "You have received ten different letters from the cat."
+      },
+      "starlight_receiver": {
+        "title": "A Letterbox Full of Starlight",
+        "description": "You have received thirty different letters from the cat."
+      },
+      "three_mail_types": {
+        "title": "A Friend Who Listens",
+        "description": "You have received daily, caring, and keepsake letters."
+      },
+      "christmas_star": {
+        "title": "A Little Star on a Winter Night",
+        "description": "You have received the cat’s special Christmas Day letter."
+      },
+      "seven_days": {
+        "title": "Seven Days Together",
+        "description": "It has been seven days since you first met the cat."
+      },
+      "thirty_days": {
+        "title": "A Friend Beneath the Moon",
+        "description": "Thirty days have passed since you met the cat."
+      },
+      "hundred_days": {
+        "title": "A Hundred Quiet Days",
+        "description": "You and the cat have known each other for one hundred days."
+      },
+      "year_together": {
+        "title": "Through Four Seasons",
+        "description": "A full 365 days have passed since you and the cat met."
+      },
+      "memory_guardian": {
+        "title": "Guardian of Memories",
+        "description": "You started your first Full Collection Backup download."
+      },
+      "star_collector_5": {
+        "title": "Gatherer of Five Stars",
+        "description": "You have collected five other starlight keepsakes."
+      },
+      "star_collector_15": {
+        "title": "Wanderer of the Starry Sky",
+        "description": "You have collected fifteen other starlight keepsakes."
+      }
+    },
+    "audio": {
+      "disabled": "Sounds are off. Audio is not downloaded in the background.",
+      "preparing": "Preparing sounds: {ready} ready ({checked}/{total} checked)",
+      "partial": "{ready}/{total} sounds ready. Check or retry the rest in developer mode (9527).",
+      "complete": "{ready}/{total} sounds ready. Tap to listen."
+    },
+    "settings": {
+      "languageTitle": "Language"
+    },
+    "install": {
+      "androidNoteStatic": "Android installation prompts come from your browser. If no prompt appears, use the “Enter Game” link at the bottom of this page, then install from the game menu.",
+      "footerCopyright": "© Norwegian Cat Oracle"
+    }
+  }
+}

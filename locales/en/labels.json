@@ -1,0 +1,24 @@
+{
+  "locale": "en",
+  "version": "5.17.7",
+  "labels": {
+    "groupSubtitles": {
+      "外在行動與身心節奏": "Outer actions and the body's rhythm",
+      "感受、防禦與訊息辨識": "Emotions, protection, and signals",
+      "溝通、界線與互惠": "Communication, boundaries, and reciprocity",
+      "資源、事件與生活條件": "Resources and everyday circumstances",
+      "視角、抉擇與風險": "Perspective, decisions, and risks",
+      "準備、等待與安定": "Preparation, patience, and stability",
+      "九個藏在星夜裡的祕密": "Nine secrets hidden in the starlit night"
+    },
+    "groupNames": {
+      "行動與姿態": "Actions & Postures",
+      "情緒與神態": "Feelings & Expressions",
+      "關係與互動": "Relationships & Connection",
+      "徵兆與日常物件": "Signs & Everyday Objects",
+      "直覺與命運轉折": "Intuition & Turning Points",
+      "時間、節奏與安定": "Time, Rhythm & Rest",
+      "秘境系列": "Secret Realm"
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "locale": "zh-TW",
+  "version": "5.17.7",
+  "namespaces": {
+    "backup": {
+      "title": "完整收藏備份",
+      "help": "遊戲資料保存在本機瀏覽器。換裝置、重灌或清除網站資料前，請先匯出完整備份。",
+      "note": "包含心情罐頭與貓咪來信；JSON 未加密，請妥善保存。匯入會合併紀錄，不清空原資料。",
+      "export": "↓ 匯出完整收藏",
+      "import": "↑ 匯入完整收藏",
+      "preparing": "正在整理備份…",
+      "checking": "正在檢查備份…",
+      "ready": "備份已準備下載：{letters} 封信、{moods} 個心情罐頭。",
+      "starWarning": " 注意：星光紀錄未能加入本次備份，請確認本機儲存權限。",
+      "exportFailed": "備份失敗：{reason}",
+      "importFailed": "匯入失敗：{reason}",
+      "mailMerged": "信箱已合併 {count} 封備份信件。",
+      "starMerged": "星光紀錄也已合併。",
+      "starMergeFailed": "星光紀錄未能匯入：{reason}",
+      "moodMerged": "心情罐頭也已合併。",
+      "moodMergeFailed": "但心情罐頭未能匯入：{reason}",
+      "moodUnavailable": "目前版本無法處理心情罐頭，請使用原有收藏室匯入功能。",
+      "themeRestored": "介面配色已還原。",
+      "audioRestored": "音效偏好已還原。",
+      "languageRestored": "語言偏好已還原。",
+      "saveFailed": "無法保存收信紀錄：{reason}",
+      "readFailed": "信箱暫時無法讀取：{reason}",
+      "markReadFailed": "拆信狀態未能儲存，請確認本機儲存權限。",
+      "catalogFailed": "信件資料庫未載入。請確認 mail_content.json 已和 index.html 一起部署。",
+      "catalogLoading": "信件資料庫載入中",
+      "genericReason": "請檢查檔案格式與本機儲存權限。"
+    },
+    "stars": {
+      "title": "星光紀念冊",
+      "intro": "有些日子，本喵替你記得。\n想起來的時候，再翻翻就好。",
+      "loading": "貓咪正在整理收藏的星光…",
+      "unavailable": "星光資料暫時無法載入",
+      "categoriesLabel": "已收藏的星光分類",
+      "collected": "已收藏",
+      "collectedOn": "收藏於 {date}",
+      "emptyTitle": "現在的窗台很安靜",
+      "emptyText": "還沒有需要特別收藏的故事。\n想休息、占卜，或只是來坐坐，都很好。",
+      "footnote": "這些紀念保存在你的裝置中，完整備份也會保留它們。沒有留下的故事，不必特地去追。",
+      "fallbackWarning": "暫時讀取內建成就資料；請確認 achievements.json 已部署。",
+      "storageWarning": "星光紀錄無法保存；請確認瀏覽器允許本機儲存。",
+      "genericWarning": "星光紀錄暫時無法讀取，請稍後再試。",
+      "category.all": "全部",
+      "category.oracle": "神諭與直覺",
+      "category.mood": "心情罐頭",
+      "category.mail": "貓咪信箱",
+      "category.time": "陪伴與時光",
+      "category.memory": "收藏與秘密"
+    },
+    "pwa": {
+      "menu": "加入手機主畫面",
+      "settingsTitle": "手機桌面捷徑",
+      "settingsDescription": "想找貓貓時，只要輕點手機主畫面的圖示就能回來。不安裝也完全不影響使用。",
+      "settingsButton": "⌂ 加入手機主畫面",
+      "close": "關閉",
+      "heading": "把挪威貓貓帶回桌面",
+      "description": "有需要時，輕輕點一下就能找到本喵。",
+      "tip": "貓貓提醒：若曾在 Safari 或其他瀏覽器留下心情罐頭與來信，桌面版可能使用獨立的本機收藏空間。請先從原本遊戲匯出「完整收藏備份」，再到桌面版匯入。",
+      "done": "完成",
+      "ok": "知道了",
+      "installHome": "安裝到主畫面",
+      "installCat": "安裝挪威貓貓",
+      "noPrompt": "此時尚無系統安裝提示，請使用瀏覽器選單加入主畫面。",
+      "accepted": "已接受安裝，請依照系統提示完成。",
+      "declined": "這次沒有安裝，需要時仍可以從瀏覽器選單加入。",
+      "promptFailed": "無法開啟系統安裝提示，請使用瀏覽器選單加入主畫面。",
+      "step.installed": "桌面入口已經啟用，現在就可以用這個圖示找貓貓。",
+      "step.local1": "這個預覽是以本機 HTML 開啟的。",
+      "step.local2": "請先上傳 index.html、manifest.webmanifest、pwa-install.js、pwa-install.css、sw.js 與 assets/icons 到 GitHub Pages。",
+      "step.local3": "用手機開啟正式 HTTPS 網址，再由遊戲內選擇「加入主畫面」。",
+      "step.ios1": "請使用 iPhone／iPad 的 Safari 開啟遊戲網址。",
+      "step.ios2": "點 Safari 的分享按鈕（方框向上箭頭），找到「加入主畫面」。",
+      "step.ios3": "可依裝置版本選擇「作為網頁 App 開啟」，再點「加入」。",
+      "step.androidPrompt1": "點擊下方「安裝到主畫面」。",
+      "step.androidPrompt2": "在 Android 的系統確認視窗中選擇「安裝」或「新增」。",
+      "step.android1": "在手機 Chrome 中開啟這個遊戲頁面。",
+      "step.android2": "點右上角「⋮」瀏覽器選單。",
+      "step.android3": "選擇「安裝應用程式」或「新增至主畫面」，依畫面完成。",
+      "step.desktop": "按下方按鈕，開啟瀏覽器的安裝確認視窗。",
+      "step.other1": "在 Chrome、Edge 或 Safari 的瀏覽器選單中找「安裝應用程式／加入主畫面」。",
+      "step.other2": "如果你是在 LINE、Facebook 等內建瀏覽器，請先使用手機的 Chrome 或 Safari 開啟遊戲網址。"
+    },
+    "errors": {
+      "generic": "操作未能完成，請檢查檔案與瀏覽器儲存權限。",
+      "storage": "瀏覽器無法儲存資料，請檢查網站儲存權限。",
+      "backup": "備份檔案無法讀取，原有收藏未更動。",
+      "mail": "貓咪信箱暫時無法讀取，請稍後再試。",
+      "stars": "星光紀念冊暫時無法讀取，請稍後再試。"
+    },
+    "achievements": {
+      "first_reading": {
+        "title": "初次相遇",
+        "description": "第一次完成神諭解讀，貓咪記得你走進來的這一天。"
+      },
+      "wind_listener": {
+        "title": "風的聆聽者",
+        "description": "風之呢喃累計吹過十次。"
+      },
+      "curious_cat_eye": {
+        "title": "好奇的貓眼",
+        "description": "同一次牌局中，曾經看見至少七張不同的正面牌。"
+      },
+      "card_explorer_10": {
+        "title": "神諭初探者",
+        "description": "完成解讀時，累計遇見十張不同的牌。"
+      },
+      "card_explorer_30": {
+        "title": "星辰收藏家",
+        "description": "完成解讀時，累計遇見三十張不同的牌。"
+      },
+      "familiar_card": {
+        "title": "命運的老朋友",
+        "description": "有一張牌已在不同的完整牌局中與你相遇三次。"
+      },
+      "three_spreads": {
+        "title": "百變占卜師",
+        "description": "曾經完成一張、三張及五張牌陣。"
+      },
+      "first_can": {
+        "title": "第一顆小心事",
+        "description": "第一個小小心情，已經放進罐頭裡。"
+      },
+      "five_cans": {
+        "title": "心情收藏家",
+        "description": "累計寫下五個心情罐頭。"
+      },
+      "fifteen_cans": {
+        "title": "裝滿故事的罐子",
+        "description": "累計寫下十五個心情罐頭。"
+      },
+      "five_mood_days": {
+        "title": "日子的觀察家",
+        "description": "在五個不同的日子留下心情罐頭。"
+      },
+      "first_cat_mail": {
+        "title": "窗台的第一封信",
+        "description": "收到貓咪寄來的第一封信。"
+      },
+      "first_opened_mail": {
+        "title": "貓掌拆信員",
+        "description": "第一次親手拆開貓咪寄來的信。"
+      },
+      "cat_pen_pal": {
+        "title": "貓咪的筆友",
+        "description": "累計收到十封不同的貓咪信件。"
+      },
+      "starlight_receiver": {
+        "title": "星光收信人",
+        "description": "累計收到三十封不同的貓咪信件。"
+      },
+      "three_mail_types": {
+        "title": "貓咪的知心好友",
+        "description": "收到過日常、關心與紀念三種類型的信。"
+      },
+      "christmas_star": {
+        "title": "冬夜的小星星",
+        "description": "收到十二月二十五日的聖誕節特別來信。"
+      },
+      "seven_days": {
+        "title": "七日之約",
+        "description": "和貓咪認識已經滿七天。"
+      },
+      "thirty_days": {
+        "title": "月光下的朋友",
+        "description": "和貓咪認識已經滿三十天。"
+      },
+      "hundred_days": {
+        "title": "百日守候",
+        "description": "和貓咪認識已經滿一百天。"
+      },
+      "year_together": {
+        "title": "四季同行",
+        "description": "和貓咪認識已經滿三百六十五天。"
+      },
+      "memory_guardian": {
+        "title": "回憶守護者",
+        "description": "第一次啟動完整紀錄備份下載。"
+      },
+      "star_collector_5": {
+        "title": "拾星的旅人",
+        "description": "已經收藏五項其他星光成就。"
+      },
+      "star_collector_15": {
+        "title": "星河漫遊者",
+        "description": "已經收藏十五項其他星光成就。"
+      }
+    },
+    "audio": {
+      "disabled": "音效已關閉，不會在背景下載音效。",
+      "preparing": "正在準備音效：{ready} 段就緒（已檢查 {checked}/{total}）",
+      "partial": "已準備 {ready}/{total} 段音效；其餘可在 9527 開發者模式檢查及重試。",
+      "complete": "已準備 {ready}/{total} 段音效，點擊即可播放。"
+    },
+    "settings": {
+      "languageTitle": "語言 / Language"
+    },
+    "install": {
+      "androidNoteStatic": "Android 的安裝提示須由瀏覽器提供。如果未出現，仍可透過本頁最下方的\"進入遊戲\"按鈕前往遊戲，並在遊戲選單手動安裝。",
+      "footerCopyright": "© 挪威貓貓直覺神諭卡"
+    }
+  }
+}
