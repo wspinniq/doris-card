@@ -1,0 +1,213 @@
+{
+  "locale": "ja",
+  "version": "5.17.8.8",
+  "namespaces": {
+    "backup": {
+      "title": "コレクションの完全バックアップ",
+      "help": "ゲームデータはこのブラウザに保存されるよ。機種変更や再インストール、サイトデータの削除をする前に、完全バックアップを書き出してね。",
+      "note": "きもちの缶づめとにゃんこからのお手紙が含まれるよ。JSON ファイルは暗号化されていないので、大切に保管してね。読み込むと既存の記録に統合され、元のデータは削除されないよ。",
+      "export": "↓ 完全バックアップを書き出す",
+      "import": "↑ 完全バックアップを読み込む",
+      "preparing": "バックアップを準備中…",
+      "checking": "バックアップを確認中…",
+      "ready": "ダウンロードの準備ができたよ：お手紙 {letters}通、きもちの缶づめ {moods}個。",
+      "starWarning": " 注意：星の記録をバックアップに含められなかったよ。保存の許可を確認してね。",
+      "exportFailed": "バックアップに失敗したよ：{reason}",
+      "importFailed": "読み込みに失敗したよ：{reason}",
+      "mailMerged": "受信箱にバックアップのお手紙 {count}通を統合したよ。",
+      "starMerged": "星の記録も統合したよ。",
+      "starMergeFailed": "星の記録を読み込めなかったよ：{reason}",
+      "moodMerged": "きもちの缶づめも統合したよ。",
+      "moodMergeFailed": "ただし、きもちの缶づめを読み込めなかったよ：{reason}",
+      "moodUnavailable": "このバージョンではきもちの缶づめを処理できないよ。以前のコレクション画面から読み込んでね。",
+      "themeRestored": "画面の配色を復元したよ。",
+      "audioRestored": "操作音の設定を復元したよ。",
+      "languageRestored": "表示言語の設定を復元したよ。",
+      "saveFailed": "お手紙の記録を保存できなかったよ：{reason}",
+      "readFailed": "ポストを読み込めないよ：{reason}",
+      "markReadFailed": "既読状態を保存できなかったよ。ブラウザの保存許可を確認してね。",
+      "catalogFailed": "お手紙のデータを読み込めなかったよ。mail_content.json が index.html と同じ場所にあるか確認してね。",
+      "catalogLoading": "お手紙のデータを読み込み中",
+      "genericReason": "ファイル形式とブラウザの保存許可を確認してね。"
+    },
+    "stars": {
+      "title": "星明かりの記念アルバム",
+      "intro": "何気ない日々のことも、ボクがそっと覚えているよ。\n思い出したときに眺めてね。",
+      "loading": "にゃんこが集めた星明かりを整理中…",
+      "unavailable": "星の記録を読み込めないよ",
+      "categoriesLabel": "集めた星の分類",
+      "collected": "コレクション済み",
+      "collectedOn": "{date} にコレクション",
+      "emptyTitle": "窓辺は今、静かだね",
+      "emptyText": "まだ特別にしまっておきたい物語はないみたい。\n休んでも、占っても、ただ会いに来てくれてもいいんだよ。",
+      "footnote": "この記念はきみの端末に保存されるよ。完全バックアップにも含まれるにゃ。記録のために無理をする必要はないよ。",
+      "fallbackWarning": "内蔵の実績データを使用しているよ。achievements.json が配置されているか確認してね。",
+      "storageWarning": "星の記録を保存できないよ。ブラウザの保存許可を確認してね。",
+      "genericWarning": "星の記録を読み込めないよ。あとでもう一度試してね。",
+      "category.all": "すべて",
+      "category.oracle": "神託と直感",
+      "category.mood": "きもちの缶づめ",
+      "category.mail": "にゃんこポスト",
+      "category.time": "一緒に過ごす時間",
+      "category.memory": "思い出と秘密"
+    },
+    "pwa": {
+      "menu": "スマホのホーム画面に追加",
+      "settingsTitle": "ホーム画面へのショートカット",
+      "settingsDescription": "にゃんこに会いたいときは、ホーム画面のアイコンをタップするだけ。インストールしなくても遊べるよ。",
+      "settingsButton": "⌂ ホーム画面に追加",
+      "close": "閉じる",
+      "heading": "ノルウェージャンにゃんこをホーム画面へ",
+      "description": "会いたいときは、そっとタップしてね。",
+      "tip": "にゃんこからのお知らせ：Safariなどのブラウザに残したきもちの缶づめやお手紙は、ホーム画面版へ自動では移らない場合があるよ。元のブラウザで「完全バックアップ」を書き出し、ホーム画面版で読み込んでね。",
+      "done": "完了",
+      "ok": "わかったよ",
+      "installHome": "ホーム画面にインストール",
+      "installCat": "ノルウェージャンにゃんこをインストール",
+      "noPrompt": "今はインストールの案内が出ていないよ。ブラウザのメニューからホーム画面に追加してね。",
+      "accepted": "インストールを選んだよ。画面の案内に従って完了してね。",
+      "declined": "今回はインストールしなかったよ。いつでもブラウザのメニューから追加できるにゃ。",
+      "promptFailed": "インストールの案内を開けなかったよ。ブラウザのメニューから追加してね。",
+      "step.installed": "ホーム画面へのショートカットが有効になっているよ。このアイコンからいつでもにゃんこに会えるにゃ。",
+      "step.local1": "このプレビューはローカルのHTMLファイルで開いているよ。",
+      "step.local2": "まず index.html、manifest.webmanifest、pwa-install.js、pwa-install.css、sw.js、assets/icons をGitHub Pagesにアップロードしてね。",
+      "step.local3": "スマホから正式なHTTPSアドレスを開き、ゲーム内で「ホーム画面に追加」を選んでね。",
+      "step.ios1": "iPhone／iPadのSafariでゲームを開いてね。",
+      "step.ios2": "Safariの共有ボタン（四角から上向き矢印）をタップし、「ホーム画面に追加」を選んでね。",
+      "step.ios3": "端末によっては「Webアプリとして開く」を選び、そのあと「追加」をタップしてね。",
+      "step.androidPrompt1": "下の「ホーム画面にインストール」をタップしてね。",
+      "step.androidPrompt2": "Androidの確認画面で「インストール」または「追加」を選んでね。",
+      "step.android1": "スマホのChromeでゲームを開いてね。",
+      "step.android2": "右上の「⋮」メニューをタップしてね。",
+      "step.android3": "「アプリをインストール」または「ホーム画面に追加」を選び、案内に従ってね。",
+      "step.desktop": "下のボタンからブラウザのインストール確認を開いてね。",
+      "step.other1": "Chrome、Edge、Safariのメニューから「アプリをインストール／ホーム画面に追加」を探してね。",
+      "step.other2": "LINEやFacebookなどのアプリ内ブラウザを使っている場合は、ChromeかSafariでゲームを開き直してね。"
+    },
+    "errors": {
+      "generic": "操作を完了できなかったよ。ファイルとブラウザの保存設定を確認してね。",
+      "storage": "ブラウザにデータを保存できないよ。サイトの保存許可を確認してね。",
+      "backup": "バックアップファイルを読み取れなかったよ。元の記録はそのまま残っているにゃ。",
+      "mail": "にゃんこポストを読み込めないよ。あとでもう一度試してね。",
+      "stars": "星明かりの記念アルバムを読み込めないよ。あとでもう一度試してね。"
+    },
+    "audio": {
+      "disabled": "音はオフになっているよ。バックグラウンドで音をダウンロードすることもないにゃ。",
+      "preparing": "音の準備中：{ready}件完了（{checked}/{total}件確認済み）",
+      "partial": "音の準備は {ready}/{total}件完了したよ。残りは9527開発者モードで確認して、もう一度試せるにゃ。",
+      "complete": "音の準備が {ready}/{total}件完了したよ。タップすると再生できるにゃ。"
+    },
+    "settings": {
+      "languageTitle": "表示言語 / Language",
+      "languageNotice": "カードの説明、リーディング、お手紙の日本語訳は一通りそろったよ。今は言い回しや表記を見直しているところ。実機での最終確認はまだこれからなんだ。きみが書いた質問や記録は自動翻訳されないよ。",
+      "languageRecordNotice": "言語を切り替えても、カードの引き直しやお手紙の再送信は行われないよ。受信日も変わらないから安心してね。"
+    },
+    "install": {
+      "androidNoteStatic": "Androidのインストール案内はブラウザから表示されるよ。表示されない場合はページ下部の「ゲームへ」から移動し、ゲームのメニューから追加してね。",
+      "footerCopyright": "© ノルウェージャンにゃんこ直感オラクルカード"
+    },
+    "achievements": {
+      "first_reading": {
+        "title": "はじめての出会い",
+        "description": "初めて神託のリーディングを終えたね。きみがここへ来てくれた日を、ボクは覚えているよ。"
+      },
+      "wind_listener": {
+        "title": "風に耳をすます人",
+        "description": "「風のささやき」を合計10回使ったよ。"
+      },
+      "curious_cat_eye": {
+        "title": "好奇心いっぱいの猫の目",
+        "description": "一度のカード遊びで、少なくとも7枚の異なる表向きカードを見たよ。"
+      },
+      "card_explorer_10": {
+        "title": "神託の見習い",
+        "description": "リーディングを終えたとき、合計10種類のカードに出会ったよ。"
+      },
+      "card_explorer_30": {
+        "title": "星を集める人",
+        "description": "リーディングを終えたとき、合計30種類のカードに出会ったよ。"
+      },
+      "familiar_card": {
+        "title": "運命の旧友",
+        "description": "同じカードに、別々のリーディングで3回出会ったよ。"
+      },
+      "three_spreads": {
+        "title": "変幻自在の占い師",
+        "description": "1枚引き・3枚引き・5枚引きをそれぞれ完了したよ。"
+      },
+      "first_can": {
+        "title": "最初の小さな気持ち",
+        "description": "はじめての気持ちを、缶づめにそっとしまったよ。"
+      },
+      "five_cans": {
+        "title": "気持ちのコレクター",
+        "description": "きもちの缶づめを合計5個書き残したよ。"
+      },
+      "fifteen_cans": {
+        "title": "物語でいっぱいの缶",
+        "description": "きもちの缶づめを合計15個書き残したよ。"
+      },
+      "five_mood_days": {
+        "title": "日々を見つめる人",
+        "description": "異なる5日間にきもちの缶づめを残したよ。"
+      },
+      "first_cat_mail": {
+        "title": "窓辺への最初のお手紙",
+        "description": "にゃんこから最初のお手紙が届いたよ。"
+      },
+      "first_opened_mail": {
+        "title": "肉球のお手紙係",
+        "description": "にゃんこから届いたお手紙を初めて開けたよ。"
+      },
+      "cat_pen_pal": {
+        "title": "にゃんこの文通相手",
+        "description": "異なるお手紙を合計10通受け取ったよ。"
+      },
+      "starlight_receiver": {
+        "title": "星明かりの受取人",
+        "description": "異なるお手紙を合計30通受け取ったよ。"
+      },
+      "three_mail_types": {
+        "title": "にゃんこの親友",
+        "description": "日常・気づかい・記念の3種類のお手紙を受け取ったよ。"
+      },
+      "christmas_star": {
+        "title": "冬の夜の小さな星",
+        "description": "12月25日のクリスマス特別便を受け取ったよ。"
+      },
+      "seven_days": {
+        "title": "七日間の約束",
+        "description": "にゃんこと出会って7日がたったよ。"
+      },
+      "thirty_days": {
+        "title": "月明かりの友達",
+        "description": "にゃんこと出会って30日がたったよ。"
+      },
+      "hundred_days": {
+        "title": "百日をともに",
+        "description": "にゃんこと出会って100日がたったよ。"
+      },
+      "year_together": {
+        "title": "四季を一緒に",
+        "description": "にゃんこと出会って365日がたったよ。"
+      },
+      "memory_guardian": {
+        "title": "思い出の守り人",
+        "description": "初めて完全バックアップのダウンロードを始めたよ。"
+      },
+      "star_collector_5": {
+        "title": "星を拾う旅人",
+        "description": "ほかの星の実績を5個集めたよ。"
+      },
+      "star_collector_15": {
+        "title": "星の川を旅する人",
+        "description": "ほかの星の実績を15個集めたよ。"
+      }
+    },
+    "startup": {
+      "title": "にゃんこは本棚を整理しているよ",
+      "message": "ゲームの文章を読み込みきれなかったよ。通信状況を確かめて、もう一度読み込んでみてね。オフラインで遊ぶ前に、オンラインで新版を一度開いておこう。",
+      "retry": "再読み込み"
+    }
+  }
+}

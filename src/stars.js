@@ -10,7 +10,7 @@ const EXPECTED_TYPES=new Set(['stat','wind_faces','unique_cards','same_card','al
 const STAT_KEYS=new Set(['completedReadings','windUses']);
 const LABELS=['全部','神諭與直覺','心情罐頭','貓咪信箱','陪伴與時光','收藏與秘密'];
 const starT=(key,zh,params={})=>window.__catI18n?.t?.('stars',key,zh,params)||zh;
-const starEnglish=()=>window.__catI18n?.current==='en';
+const starEnglish=()=>window.__catI18n?.current!=='zh-TW';
 const starCategory={"全部":"all","神諭與直覺":"oracle","心情罐頭":"mood","貓咪信箱":"mail","陪伴與時光":"time","收藏與秘密":"memory"};
 const starCat=zh=>starT('category.'+(starCategory[zh]||'all'),zh);
 const starName=a=>window.__catI18n?.achievement?.(a)||{title:a.title,description:a.description};
@@ -18,7 +18,7 @@ function starDate(value){
  const iso=String(value||'').slice(0,10);
  if(!starEnglish())return iso;
  const d=new Date(iso+'T12:00:00Z');
- return Number.isNaN(d.getTime())?iso:new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(d);
+ return Number.isNaN(d.getTime())?iso:new Intl.DateTimeFormat(window.__catI18n?.current==='ja'?'ja-JP':'en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(d);
 }
 const starWarning=()=>starEnglish()?starT('genericWarning','星光紀錄暫時無法讀取，請稍後再試。'):warning;
 

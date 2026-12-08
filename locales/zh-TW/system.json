@@ -1,6 +1,6 @@
 {
   "locale": "zh-TW",
-  "version": "5.17.7",
+  "version": "5.17.8",
   "namespaces": {
     "backup": {
       "title": "完整收藏備份",
@@ -196,11 +196,18 @@
       "complete": "已準備 {ready}/{total} 段音效，點擊即可播放。"
     },
     "settings": {
-      "languageTitle": "語言 / Language"
+      "languageTitle": "語言 / Language",
+      "languageNotice": "繁體中文、英文與日文皆可閱讀卡牌解說、占卜內容及貓咪信件。日文已完成初譯，仍待母語者與實機驗收；你親自寫下的文字不會被翻譯。",
+      "languageRecordNotice": "切換語言不會重新抽牌、重新寄信，也不會改變原有的收信日期。"
     },
     "install": {
       "androidNoteStatic": "Android 的安裝提示須由瀏覽器提供。如果未出現，仍可透過本頁最下方的\"進入遊戲\"按鈕前往遊戲，並在遊戲選單手動安裝。",
       "footerCopyright": "© 挪威貓貓直覺神諭卡"
+    },
+    "startup": {
+      "title": "貓貓正在整理書架",
+      "message": "文字資料沒有完整載入。請確認網路後重新整理；離線使用時，請先連線開啟一次新版。",
+      "retry": "重新載入"
     }
   }
 }

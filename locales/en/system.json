@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "version": "5.17.7",
+  "version": "5.17.8",
   "namespaces": {
     "backup": {
       "title": "Complete Collection Backup",
@@ -196,11 +196,18 @@
       "complete": "{ready}/{total} sounds ready. Tap to listen."
     },
     "settings": {
-      "languageTitle": "Language"
+      "languageTitle": "Language",
+      "languageNotice": "Card meanings, readings and cat letters are available in Traditional Chinese, English and Japanese. The Japanese draft is still undergoing editorial and device QA. Your own writing is never translated.",
+      "languageRecordNotice": "Changing languages never redraws cards, resends letters or changes their delivery dates."
     },
     "install": {
       "androidNoteStatic": "Android installation prompts come from your browser. If no prompt appears, use the “Enter Game” link at the bottom of this page, then install from the game menu.",
       "footerCopyright": "© Norwegian Cat Oracle"
+    },
+    "startup": {
+      "title": "The cat is tidying the bookshelf",
+      "message": "Some game text could not be loaded. Check your connection and reload. To play offline, open the updated app once while online.",
+      "retry": "Reload"
     }
   }
 }

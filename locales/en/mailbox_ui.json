@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "version": "5.17.7",
+  "version": "5.17.8",
   "entries": {
     "mailbox.ui.001": "Everyday",
     "mailbox.ui.002": "A little care",
@@ -20,6 +20,16 @@
     "mailbox.ui.016": "When the cat has news, it will quietly appear here.",
     "mailbox.ui.017": "A Letter to the Norwegian Cat",
     "mailbox.ui.018": "Email address copied. Write whenever you feel like it.",
-    "mailbox.ui.019": "Could not copy. Please select and copy the address above."
+    "mailbox.ui.019": "Could not copy. Please select and copy the address above.",
+    "mailbox.ui.020": "Open inbox",
+    "mailbox.ui.021": "Close",
+    "mailbox.ui.022": "✉ Write to the developer",
+    "mailbox.ui.023": "Want to share something? You can chat, leave feedback, report a bug, or suggest a feature. Every letter is welcome.",
+    "mailbox.ui.024": "Developer email",
+    "mailbox.ui.025": "Copy email address",
+    "mailbox.ui.026": "Feedback form",
+    "mailbox.ui.027": "Or open your email app",
+    "mailbox.ui.028": "Thank you for taking the time to write. Every message matters, but we cannot promise individual replies.",
+    "mailbox.ui.029": "The game does not store the contents of your message."
   }
 }

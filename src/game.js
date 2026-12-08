@@ -1,4 +1,4 @@
-/* V5.17.7 | original game runtime; authored text banks are loaded from JSON before execution. */
+/* V5.17.8 | original game runtime; authored text banks are loaded from JSON before execution. */
 
 
 'use strict';
@@ -27,7 +27,7 @@ const englishGroupDescriptions=window.__catContent.englishGroupDescriptions;
 for(const group of groups){
  const zhSubtitle=group.subtitle;
  Object.defineProperty(group,'subtitle',{enumerable:true,configurable:true,
- get(){return window.__catI18n?.current==='en'?(englishGroupDescriptions[zhSubtitle]||zhSubtitle):zhSubtitle}});
+ get(){return window.__catI18n?.groupSubtitle?.(zhSubtitle)||(window.__catI18n?.current==='en'?(englishGroupDescriptions[zhSubtitle]||zhSubtitle):zhSubtitle)}});
  if(group.id==='secret'){
   const zhName=group.name;
   Object.defineProperty(group,'name',{enumerable:true,configurable:true,
@@ -171,7 +171,7 @@ function ui59Effective(){
 }
 function ui58ApplyPageInfo(){
  // Version comes from the release manifest, never editable UI text.
- document.title=(window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.7');
+ document.title=(window.__catI18n?.current==='ja'?'ノルウェージャンにゃんこ直感オラクルカード｜':window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.8.8');
  document.querySelector('meta[name="description"]')?.setAttribute('content',ui58Text('網頁資訊','網頁描述'));
 }
 
@@ -694,7 +694,7 @@ function settingsView(){
  const options=[['moon','月夜煙紫','☾'],['cream','奶油米白','☼'],['black','純黑靜夜','✦'],['forest','森林墨綠','♣'],['sea','大海微藍','≈']];
  const audio=window.__catAudio?.get()||{enabled:false,volume:35};
  return `<section class="catprefs"><p class="eyebrow">✦ A WINDOW OF YOUR OWN ✦</p><h1 class="heading-sm serif">偏好設定</h1><p class="catprefs-intro">窗台可以換顏色，也可以有一點聲音。<br>喜歡安靜的時候，本喵也懂。</p>
- <div class="panel catprefs-language-panel"><h2 class="catprefs-title">${window.__catI18n?.t?.('settings','languageTitle','語言 / Language')||'語言 / Language'}</h2>${window.__catI18n?.control?.()||''}<p class="catprefs-note">${window.__catI18n?.current==='en'?'Cat letters and oracle interpretations can be read in English or Traditional Chinese. Your own writing is never translated.':'貓咪信件和神諭卡解讀可切換繁體中文／英文；你親自寫下的心情與提問永遠保留原文。'}</p><p class="catprefs-note">${window.__catI18n?.current==='en'?'The original letter and delivery date stay the same when you change languages.':'切換語言不會重新抽牌、重新寄信，也不會改變原有的收信日期。'}</p></div><div class="panel"><h2 class="catprefs-title">介面配色</h2><div class="catprefs-grid" role="group" aria-label="介面配色">${options.map(([key,name,symbol])=>`<button type="button" class="catprefs-choice" data-action="theme-select" data-theme="${key}" aria-pressed="${current===key}"><span class="catprefs-swatch ${key}" aria-hidden="true"><span>${symbol}</span></span><b>${name}</b><span class="catprefs-check">${current===key?'✓ 目前使用':'選擇主題'}</span></button>`).join('')}</div><p class="catprefs-note">切換配色約需 1 秒柔和過渡，期間會暫停操作避免閃爍。</p></div>
+ <div class="panel catprefs-language-panel"><h2 class="catprefs-title">${window.__catI18n?.t?.('settings','languageTitle','語言 / Language')||'語言 / Language'}</h2>${window.__catI18n?.control?.()||''}<p class="catprefs-note">${escapeHtml(window.__catI18n?.t?.('settings','languageNotice','繁體中文、英文與日文皆可閱讀卡牌與信件；你親自寫下的文字不會被翻譯。')||'')}</p><p class="catprefs-note">${escapeHtml(window.__catI18n?.t?.('settings','languageRecordNotice','切換語言不會重新抽牌、寄信或更動收信日期。')||'')}</p></div><div class="panel"><h2 class="catprefs-title">介面配色</h2><div class="catprefs-grid" role="group" aria-label="介面配色">${options.map(([key,name,symbol])=>`<button type="button" class="catprefs-choice" data-action="theme-select" data-theme="${key}" aria-pressed="${current===key}"><span class="catprefs-swatch ${key}" aria-hidden="true"><span>${symbol}</span></span><b>${name}</b><span class="catprefs-check">${current===key?'✓ 目前使用':'選擇主題'}</span></button>`).join('')}</div><p class="catprefs-note">切換配色約需 1 秒柔和過渡，期間會暫停操作避免閃爍。</p></div>
  <div class="panel catsound-panel"><div class="catsound-top"><h2 class="catprefs-title">互動音效</h2><button class="catsound-switch" type="button" data-action="sound-toggle" role="switch" aria-label="互動音效" aria-checked="${audio.enabled}"><span class="catsound-indicator" aria-hidden="true"></span><span>${audio.enabled?'已開啟':'已關閉'}</span></button></div>
  <p class="catsound-description">輕輕點選、洗牌、翻牌、風之呢喃...時，會聽到柔和的聲音。預設關閉，不會播放音樂。</p>
  <label class="catsound-volume-head" for="cat-sound-volume"><span>音量大小</span><output id="cat-sound-volume-value" for="cat-sound-volume">${audio.volume}%</output></label>
@@ -1077,7 +1077,8 @@ function moodOpenEditor(mode='new',entry=null){
 
 /* V5.16.4: no external email endpoint or player input form. */
 let mailboxSending=false;
-function mailboxView(){return `<section class="mailbox-page"><div class="mailbox-hero"><div class="mailbox-emblem" aria-hidden="true">✉</div><h1 class="heading-sm serif">貓咪信箱</h1><p class="mailbox-intro">有信的時候，本喵會悄悄放在這裡。</p></div><button class="secondary" type="button" data-action="mailbox-open">開啟收件匣</button></section>`}
+function catMailUi(k){const locale=window.__catI18n?.current||'zh-TW';const dict=window.__catContent?.mailboxUi;return dict?.[locale]?.[k]||dict?.['zh-TW']?.[k]||k;}
+function mailboxView(){return `<section class="mailbox-page"><div class="mailbox-hero"><div class="mailbox-emblem" aria-hidden="true">✉</div><h1 class="heading-sm serif">${ui58H("功能選單","貓咪信箱")}</h1><p class="mailbox-intro">${catMailUi("mailbox.ui.016")}</p></div><button class="secondary" type="button" data-action="mailbox-open">${catMailUi("mailbox.ui.020")}</button></section>`}
 function moodView(){return `<div class="eyebrow">${ui58H("心情罐頭","✦ MOOD CANS ✦")}</div><div class="mood-illustration">${moodCanIcon()}</div><h1 class="heading-sm serif">${ui58H("心情罐頭","收藏室標題")}</h1><p class="intro">${ui58H("心情罐頭","收藏室簡介")}</p><button class="primary" data-action="mood-new">${ui58H("心情罐頭","＋ 送出心情罐頭")}</button><div id="mood-list" aria-live="polite" class="mood-list"><p class="note">${ui58H("心情罐頭","正在翻閱收藏……")}</p></div>${window.__catBackupPanel.render('mood')}`}
 function moodRenderList(s){const list=document.getElementById('mood-list');if(!list)return;const entries=s.entries.slice().sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));list.innerHTML=`<div class="mood-list-head"><span>${ui58H("心情罐頭","收藏 〔變數〕 個罐頭", [entries.length])}</span><span>${moodHasToday(s)?ui58H("心情罐頭","今日祕典已解鎖"):ui58H("心情罐頭","今天尚未送出罐頭")}</span></div>`+(entries.length?entries.map(e=>`<article class="read-block mood-entry"><div class="mood-date">${escapeHtml(moodTaipeiISO(new Date(e.createdAt)).slice(0,16).replace('T','　').replaceAll('-','/'))}</div><p class="mood-content">${escapeHtml(e.content)}</p><div class="mood-entry-actions"><button class="mood-text-button" data-action="mood-edit" data-id="${escapeHtml(e.id)}">${ui58H("心情罐頭","編輯")}</button><button class="mood-text-button" data-action="mood-delete" data-id="${escapeHtml(e.id)}">${ui58H("心情罐頭","刪除")}</button></div></article>`).join(''):`<div class="empty">${ui58H("心情罐頭","收藏室還空空的。")}<br>${ui58H("心情罐頭","想記住的片刻，隨時都能放進來。")}</div>`);const exp=document.querySelector('[data-action="mood-export"]');if(exp)exp.disabled=false}
 async function moodRefresh(){const t=++moodLoadToken;try{const s=await moodRead();if(state.stage!=='mood'||t!==moodLoadToken)return;moodSnapshot=s;moodRenderList(s)}catch(e){if(state.stage!=='mood'||t!==moodLoadToken)return;const list=document.getElementById('mood-list');if(list)list.textContent=ui58Text("心情罐頭","目前無法讀取收藏，請確認瀏覽器允許本機儲存。");moodError(e)}}
@@ -1442,13 +1443,15 @@ function guide38Pick(pool,group,weight=()=>1){const recent=guide38History[group]
 let guide38Session=new WeakMap();
 function guide38Cache(picks){let m=guide38Session.get(picks);if(!m){m=new Map();guide38Session.set(picks,m);}return m;}
 function guide38LensScores(picks,topic){if(picks.length===5)return analyzeFive(picks,topic).lenses;return fiveLenses.map(l=>({...l,score:((fiveTopicBias[topic]||{})[l.key]||0)+picks.reduce((a,c,i)=>a+c.tags.reduce((s,t)=>s+(l.tags[t]||0),0)*(i===2?1.2:1),0)})).sort((a,b)=>b.score-a.score);}
-function guide38First(picks,topic){const mode=picks.length,ctx=guide38Scope(topic),bank=guide38Bank[ctx],cache=guide38Cache(picks),key=`${ctx}|${mode}|first`;if(cache.has(key))return cache.get(key);const scores=guide38LensScores(picks,topic);const top=scores[0].score||1;const ranked=guide38Groups.map((tags,i)=>({id:'g'+i,i,tags,score:tags.reduce((s,t)=>s+(scores.find(x=>x.key===t)?.score||0),0)/top}));const group=ctx+'|q1';const best=guide38Pick(ranked,group,o=>2+o.score*5); const q={kind:mode===5?'five-focus':'phase',bankId:ctx+'-q1-'+best.id,dimension:'intent',text:guide38FirstPrompts[mode][best.i].replace('{s}',bank.scope),options:best.tags.map((tag,i)=>({id:String(i),tag,label:'想'+bank.lenses[tag].intent+'。',focus:bank.lenses[tag].intent,detail:'',dimension:guide38Axis[tag]}))};cache.set(key,q);guide38Remember(group,best.id,3);return q;}
+function guide38First(picks,topic){const mode=picks.length,ctx=guide38Scope(topic),bank=guide38Bank[ctx],cache=guide38Cache(picks),key=`${ctx}|${mode}|first`;if(cache.has(key))return cache.get(key);const scores=guide38LensScores(picks,topic);const top=scores[0].score||1;const ranked=guide38Groups.map((tags,i)=>({id:'g'+i,i,tags,score:tags.reduce((s,t)=>s+(scores.find(x=>x.key===t)?.score||0),0)/top}));const group=ctx+'|q1';const best=guide38Pick(ranked,group,o=>2+o.score*5); const q={kind:mode===5?'five-focus':'phase',bankId:ctx+'-q1-'+best.id,dimension:'intent',text:guide38FirstPrompts[mode][best.i].replace('{s}',bank.scope),options:best.tags.map((tag,i)=>({id:String(i),tag,label:(window.__catI18n?.current==='ja'?bank.lenses[tag].intent+'。':'想'+bank.lenses[tag].intent+'。'),focus:bank.lenses[tag].intent,detail:'',dimension:guide38Axis[tag]}))};cache.set(key,q);guide38Remember(group,best.id,3);return q;}
 /* V5.10: the original semantic tags remain internal; finance relation lenses mean personal allocation/boundaries. */
 const scope510PersonalMoney=new Set(['money','budget','assets','security']);
 function scope510Alt(ctx,lens){
  if(!scope510PersonalMoney.has(ctx)||lens!=='relation')return guide38Alt[lens];
  const options={money:['列出自己的用錢目標','設定可承擔的財務上限','比較投入與實際需求'],budget:['把開銷依用途分類','設定每月可自由花用的額度','回頭核對每月收支是否平衡'],assets:['列出資產的使用期限','確認可動用資金與風險承受度','比較不同配置的費用與限制'],security:['列出每月必要生活費','確認緊急預備金可動用的範圍','比較保障內容與費用']}[ctx];
- return {dimension:'allocation',text:'整理{s}時，哪個方法更貼近你的需要？',opts:options.map((t,i)=>[['prepare','boundary','facts'][i],t,t])};
+ const jp=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.financeAlt:null;
+ const localized=jp?.[ctx]||options;
+ return {dimension:'allocation',text:jp?.text||'整理{s}時，哪個方法更貼近你的需要？',opts:localized.map((t,i)=>[['prepare','boundary','facts'][i],t,t])};
 }
 
 function guide38Second(picks,topic,first,commit=true){const ctx=guide38Scope(topic),bank=guide38Bank[ctx],lens=first?.tag&&bank.lenses[first.tag]?first.tag:guide38LensScores(picks,topic)[0].key;const cache=guide38Cache(picks),key=`${ctx}|q2|${lens}`,group=ctx+'|q2|'+lens;let q=cache.get(key);if(!q){const v=guide38Pick([{id:'a'},{id:'b'}],group).id;const row=bank.lenses[lens],alt=scope510Alt(ctx,lens);const opts=v==='a'?row.options.map(([tag,label])=>[tag,label,label]):alt.opts;const text=v==='a'?row.question:alt.text.replace('{s}',bank.scope);q={kind:picks.length===5?'five-'+lens:lens,sourceKind:lens,bankId:ctx+'-q2-'+lens+'-'+v,dimension:v==='a'?guide38Axis[lens]:alt.dimension,lens,variant:v,text,options:opts.map(([tag,label,advice],i)=>({id:String(i),tag,label:label+'。',focus:label,qaIntent:advice,detail:advice,dimension:guide38TagAxis[tag]||tag}))};cache.set(key,q);}if(commit&&!cache.has(key+'|seen')){guide38Remember(group,q.variant,1);cache.set(key+'|seen',true);}return q;}
@@ -1463,8 +1466,51 @@ function guide38ThirdPool(topic,first,second,q2){const ctx=guide38Scope(topic),b
  {id:'precedent',dimension:'precedent',avoid:['evidence','discovery','emotion'],text:`回想以前與${s}有關的經驗，你比較希望從哪一種經驗借鏡？`,opts:[['曾經做得順利的一次','可以回想曾經順利的經驗，看看哪些做法仍適用。'],['以前碰過的挫折','可以把過往挫折中學到的事當成參考，而不是責怪自己。'],['看過他人處理類似事情的方法','可以參考他人的做法，但仍要核對是否符合自己的條件。']]},
  {id:'effort',dimension:'effort',avoid:['timing','readiness','resources','allocation','action','recovery'],text:`把這次關於${s}的想法帶回生活，你希望投入到什麼程度？`,opts:[['先放在心上，不增加待辦','今天只留下值得記住的提醒就好，不必新增待辦。'],['留一點力氣做一次小嘗試','若條件適合，可以留一點力氣做一次低負擔的小嘗試。'],['等安排好再慢慢進行','先把需要的準備安排好，再按自己的步調進行。']]},
  {id:'ownership',dimension:'ownership',avoid:['boundaries','interaction','support'],text:`如果${s}需要其他人參與，你比較重視哪種決定原則？`,opts:[['自己的事情由自己負責決定','涉及自己的選擇時，保留自行決定的權利。'],['共同的事情先取得相關人的同意','涉及共同安排時，先確認相關人的意願與同意。'],['可以請人給意見，但不請人替我作決定','可以請可信任且合適的人提供意見，但不必把決定交給別人。']]}
- ];if(scope510PersonalMoney.has(ctx)){const item=pool.find(x=>x.id==='ownership');item.text=`關於${s}，你希望如何掌握自己的決定？`;item.opts=[['由自己依實際條件決定','保留自主決定權。'],['先確認金額、責任與風險再決定','先核對實際金額與風險。'],['必要時參考合格專業人士的意見','可以尋求合適的專業意見，仍由自己作決定。']];}return pool.filter(x=>!x.avoid.some(d=>avoid.has(d)));}
+ ];if(scope510PersonalMoney.has(ctx)){const item=pool.find(x=>x.id==='ownership');item.text=`關於${s}，你希望如何掌握自己的決定？`;item.opts=[['由自己依實際條件決定','保留自主決定權。'],['先確認金額、責任與風險再決定','先核對實際金額與風險。'],['必要時參考合格專業人士的意見','可以尋求合適的專業意見，仍由自己作決定。']];}
+ // Translate generated Q3 prompts and choices by stable semantic ID, never by text matching.
+ const extra=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.third:null;
+ if(extra)for(const item of pool){
+  const translation=(scope510PersonalMoney.has(ctx)&&item.id==='ownership')?extra.financeOwnership:extra[item.id];
+  if(!translation)continue;
+  item.text=translation.text.replaceAll('{s}',s);
+  if(Array.isArray(translation.options))item.opts=translation.options.map(([label,advice])=>[label,advice]);
+  else if(translation.advice)item.opts=item.opts.map(([label])=>[label,translation.advice.replaceAll('{value}',label)]);
+ }
+ return pool.filter(x=>!x.avoid.some(d=>avoid.has(d)));}
 function guide38Third(analysis){const topic=state.topic,ctx=guide38Scope(topic),p=analysis.cards,first=state.guideQuestions[0]?.options.find(o=>o.id===state.answers[0]),q2=state.guideQuestions[1],second=q2?.options.find(o=>o.id===state.answers[1]);const cache=guide38Cache(p),key=`${ctx}|q3|${state.guideQuestions[0]?.bankId}|${state.answers[0]}|${q2?.bankId}|${state.answers[1]}`;if(cache.has(key))return cache.get(key);const pool=guide38ThirdPool(topic,first,second,q2),group=ctx+'|q3';const item=guide38Pick(pool,group);const q={kind:'five-closing',bankId:ctx+'-q3-'+item.id,dimension:item.dimension,text:item.text,options:item.opts.map(([label,advice],i)=>({id:String(i),label:label+'。',tag:'closing-'+item.id+'-'+i,focus:label,dimension:item.dimension,advice}))};cache.set(key,q);guide38Remember(group,item.id,4);return q;}
+// V5.17.8.8: translating a guide already in progress must preserve answer IDs,
+// selected answers, Q1 semantic lens, and optional Q3 kind. No new random draw.
+function catRefreshGuideLanguagePresentation(){
+ if(state.stage!=='guide'||!Array.isArray(state.guideQuestions)||!state.guideQuestions.length||!state.result?.length)return;
+ const saved=state.guideQuestions,ctx=guide38Scope(state.topic),bank=guide38Bank[ctx],mode=state.result.length;
+ const first=saved[0],g=/g(\d+)$/.exec(first?.bankId||'');
+ if(!first||!g)return;
+ const idx=+g[1],firstOptions=first.options.map(opt=>{
+  const intent=bank.lenses[opt.tag]?.intent||opt.focus;
+  return {...opt,focus:intent,label:window.__catI18n?.current==='ja'?intent+'。':'想'+intent+'。'};
+ });
+ const renewed=[{...first,text:guide38FirstPrompts[mode][idx].replace('{s}',bank.scope),options:firstOptions}];
+ if(saved[1]){
+  const second=saved[1],lens=second.lens,v=second.variant,row=bank.lenses[lens],alt=scope510Alt(ctx,lens);
+  if(row){
+   const opts=v==='a'?row.options.map(([tag,label])=>[tag,label,label]):alt.opts;
+   renewed.push({...second,text:v==='a'?row.question:alt.text.replace('{s}',bank.scope),options:second.options.map((opt,i)=>{
+    const [tag,label,advice]=opts[i]||[opt.tag,opt.focus,opt.qaIntent];
+    return {...opt,tag,label:label+'。',focus:label,qaIntent:advice,detail:advice};
+   })});
+  }else renewed.push(second);
+ }
+ if(saved[2]){
+  const third=saved[2],firstChoice=renewed[0].options.find(o=>o.id===state.answers[0]);
+  const secondChoice=renewed[1]?.options.find(o=>o.id===state.answers[1]);
+  const id=(third.bankId||'').split('-q3-')[1];
+  const source=guide38ThirdPool(state.topic,firstChoice,secondChoice,renewed[1]).find(x=>x.id===id);
+  renewed.push(source?{...third,text:source.text,options:third.options.map((opt,i)=>({...opt,label:(source.opts[i]?.[0]||opt.focus)+'。',focus:source.opts[i]?.[0]||opt.focus,advice:source.opts[i]?.[1]||opt.advice}))}:third);
+ }
+ state.guideQuestions=renewed;
+ guide38Session=new WeakMap();
+}
+window.catRefreshGuideLanguagePresentation=catRefreshGuideLanguagePresentation;
 makeGuides=function(picks,topic){const analysis=analyzeThree(picks,topic);return {analysis,questions:[guide38First(picks,topic),guide38Second(picks,topic,null,false)]};};
 makeGuidesFive=function(picks,topic){const analysis=analyzeFive(picks,topic);return {analysis,questions:[guide38First(picks,topic),guide38Second(picks,topic,null,false)]};};
 fiveQuestionThree=guide38Third;
@@ -1540,7 +1586,28 @@ function contextual45Text(c,scope=guide38Scope(state.topic),plan=null){
  return habit49Select(c,scope,plan)?.text||table[c.id-1];
 }
 // Only speech style and connective grammar may be shared. The substantive text always comes from the exact scope/card entry.
+// Japanese connective grammar must be authored separately: translating the 6,431
+// content entries alone cannot translate clauses assembled by the engine.
+// Keep selection roles identical; only surface-language strings differ.
+function contextual45JapaneseLine(c,plan,role='first',prev=null,scope=guide38Scope(state.topic)){
+ const text=contextual45Text(c,scope,plan),name=langName(c),source=window.__catContent.readingGlueJa.roles;
+ const decorate=items=>items.map(template=>template.replaceAll('{name}',name));
+ let pool=[];
+ if(role==='support')pool=decorate(source.support);
+ else if(role==='risk')pool=decorate(source.risk);
+ else if(role==='first')pool=decorate(plan.safe?source.safe:source.persona[plan.persona]||source.safe);
+ else{
+  const r=prev?relation(prev,c):null,same=prev&&arcEnergy[prev.id].primary===arcEnergy[c.id].primary;
+  if(r&&['contrast','balance'].includes(r.type))pool=decorate(source.contrast);
+  else if(same||r?.type==='support')pool=decorate(source.supportRelation);
+  else if(role==='last')pool=decorate(source.last);
+  else pool=decorate(source.middle);
+ }
+ const lead=feline40Pick(plan,'body45-'+role+'-'+(prev?relation(prev,c).type:'none'),pool);
+ return lead+text;
+}
 function contextual45Line(c,plan,role='first',prev=null,scope=guide38Scope(state.topic)){
+ if(window.__catI18n?.current==='ja')return contextual45JapaneseLine(c,plan,role,prev,scope);
  const text=contextual45Text(c,scope,plan),name=langName(c);let pool=[];
  if(role==='support')pool=['助力位置的'+name+'給了本喵另一個想法：','還有'+name+'這個可以借力的角度：'];
  else if(role==='risk')pool=['不過，風險位置的'+name+'也不能忽略：','至於'+name+'，有個地方需要多留意：'];
@@ -1687,7 +1754,9 @@ function deep50Reading(p){const [a,b]=p.map(c=>len50ById.get(c.id));if(!a||!b||a
  // Keep curated broad-topic pairs for the broad topic; only retain scoped overrides specifically aligned with that focus.
  const allowSpecial=!scoped||(scope==='budget'&&['34-23','23-34','25-34','34-25'].includes(key))||(scope==='assets'&&['26-33','33-26','14-15','15-14'].includes(key))||(scope==='income'&&['25-34','34-25'].includes(key));
  const custom=allowSpecial?len50Special[key]?.[i]:null;const merged=b.mod[i]+subject(a);const title=custom?custom.split('|')[0]:merged;
- const why=custom?custom.split('|')[1]:`本喵把「${p[0].name}」當成主題，「${p[1].name}」替它添上一道線索：${merged}。${hint}也可以回頭確認，${subject(a)}與${subject(b)}之間是否真的有關聯。`;
+ const why=custom?custom.split('|')[1]:(window.__catI18n?.current==='ja'
+   ?window.__catContent.readingGlueJa.deep50.replace(/\{(first|second|merged|hint|subjectA|subjectB)\}/g,(_match,key)=>({first:p[0].name,second:p[1].name,merged,hint,subjectA:subject(a),subjectB:subject(b)})[key])
+   :`本喵把「${p[0].name}」當成主題，「${p[1].name}」替它添上一道線索：${merged}。${hint}也可以回頭確認，${subject(a)}與${subject(b)}之間是否真的有關聯。`);
  // Reuse scoped closing texts, scoring only Lenormand intent tags, not original oracle meaning/arc.
  const tagsA=len50Intents[a.n]||'',tagsB=len50Intents[b.n]||'',strict=i===3||len50Risk.has(a.n)||len50Risk.has(b.n);const recent=whisper44History[scope]||[];
  // Narrator variation is independent of the original oracle identities; use only topic and Lenormand caution.
@@ -1707,7 +1776,7 @@ function ui59Open(){
  const overlay=document.createElement('div');overlay.className='modal-overlay dev59-overlay';
  overlay.innerHTML=`<section class="modal dev59-modal" role="dialog" aria-modal="true" aria-labelledby="dev59-heading">
  <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉開發者控制台">×</button>
- <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.7"}</p>
+ <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.8.8"}</p>
  <div class="dev59-panel"><h4>介面文字狀態</h4><dl id="dev59-status"></dl><p id="dev59-notice" role="status" aria-live="polite"></p></div>
  <div class="dev59-panel"><h4>UI 文字管理</h4><div class="dev59-actions">
  <button class="secondary" data-dev59="reload">重新讀取外部 JSON</button><button class="secondary" data-dev59="import">匯入本機 JSON</button>

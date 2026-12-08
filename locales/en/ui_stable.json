@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "version": "5.17.7",
+  "version": "5.17.8",
   "entries": {
     "ui.home.001": "No focus · explore freely",
     "ui.home.002": "Focus area (optional)",
@@ -291,7 +291,7 @@
     "ui.shortPositions.009": "Next step",
     "ui.shortPositions.010": "Main card",
     "ui.shortPositions.011": "Insight card",
-    "ui.meta.001": "Norwegian Cat Oracle | V5.17.7",
+    "ui.meta.001": "Norwegian Cat Oracle | V5.17.8.1 Japanese Localization Preview",
     "ui.meta.002": "A gentle cat oracle for reflection and fresh perspectives, in Traditional Chinese and English.",
     "ui.random.001": [
       "Let a cat's everyday gestures offer you another way to see things.",
