@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V5.17.7 static integrity test. Run from project root: python dev/qa_content.py"""
+"""V5.17.8.8 static integrity test. Run from project root: python dev/qa_content.py"""
 from pathlib import Path
 import json,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,9 +15,9 @@ for file in ROOT.rglob('*.json'):
  except Exception as exc:errors.append(f'{file.relative_to(ROOT)} JSON: {exc}')
 check(not errors,'All project JSON parses')
 html=(ROOT/'index.html').read_text(encoding='utf-8')
-check('content-boot.js?v=5.17.7' in html and 'cat-app-version" content="V5.17.7"' in html,'Main entry and release version')
+check('content-boot.js?v=5.17.8.8' in html and 'cat-app-version" content="V5.17.8.8"' in html,'Main entry and release version')
 check('const cards = [' not in html and 'ui58Defaults={' not in html,'INDEX has no embedded deck or main UI catalog')
-check('cat-oracle-offline-v5.17.7' in (ROOT/'sw.js').read_text(),'PWA cache version')
+check('cat-oracle-offline-v5.17.8.8' in (ROOT/'sw.js').read_text(),'PWA cache version')
 for file in ROOT.rglob('*.js'):
  result=subprocess.run(['node','--check',str(file)],capture_output=True,text=True)
  if result.returncode:errors.append(f'JS syntax: {file.relative_to(ROOT)}: {result.stderr[:250]}')
@@ -55,10 +55,17 @@ for required in ['data/cards.json','locales/zh-TW/cards.json','locales/zh-TW/rea
  if not (ROOT/required).is_file():errors.append('Missing core file '+required)
  if './'+required not in sw:errors.append('Missing PWA precache '+required)
 check(not any('Missing core file' in x or 'Missing PWA precache' in x for x in errors),'All required content and scripts precached for PWA')
-for locale in ['zh-TW','en']:
+for locale in ['zh-TW','en','ja']:
  d=load('locales/'+locale+'/ui_stable.json')['entries']
  check(len(d)==363,locale+' stable UI contains 363 translation keys')
 check(len(load('locales/en/mail.json')['templates'])==766,'English letters preserve 766 template translations')
+check(len(load('locales/ja/cards.json')['cards'])==63 and all(all(isinstance(x.get(k),str) and x[k] for k in ['scene','positive','caution','synthesis','focus','step']) for x in load('locales/ja/cards.json')['cards'].values()),'Japanese 63 full card readings are present')
+check(len(load('locales/ja/mail_titles.json')['titles'])==766,'Japanese titles preserve 766 letter IDs')
+check(len(load('locales/ja/mail.json')['templates'])==766,'Japanese 766 complete letters are present')
+check(len(load('locales/ja/mailbox_ui.json')['entries'])==len(mail_zh),'Japanese mailbox labels preserve IDs')
+check(all(len(load('locales/'+l+'/install.json')['entries'])==52 for l in ['zh-TW','en','ja']),'Install page three-language keys')
+check('ja' in (ROOT/'locales/i18n.js').read_text(),'Japanese language option is wired')
+check('manifest.ja.webmanifest' in sw,'Japanese PWA manifest is precached')
 check(len(load('achievements.json')['achievements'])==24,'Achievements preserve 24 IDs')
 print('\n'+('QA PASS' if not errors else 'QA FAIL: '+str(len(errors))+' error(s)'))
 for error in errors:print('  - '+error)

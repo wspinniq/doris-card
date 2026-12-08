@@ -1,0 +1,94 @@
+{
+  "release": "V5.17.8.8",
+  "checks": [
+    {
+      "name": "修訂紀錄結構",
+      "pass": true,
+      "detail": "196"
+    },
+    {
+      "name": "日本語資源版號一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "修訂前後動態變數一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "修訂資料不包含替代符號",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文信件修訂未改變段落與換行位置",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文信件內容完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文信件標題與獨立標題檔一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文占卜標準辭庫完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文卡牌與重要欄位完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "三份 UI 文字資源同步",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "網頁標題不含過時日本語預覽字樣",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "正式品牌與功能用語保留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "日文引號／括弧成對",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "無重複日文標點與破字",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "修訂紀錄與實際輸出一致",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "edited_records": 196,
+  "editorial_categories": {
+    "UI逐句修訂": 72,
+    "設定／系統語氣與說明": 10,
+    "占卜語法／自然口語": 45,
+    "信件自然語法與敘事": 16,
+    "數字與助數詞排版": 53
+  },
+  "limitations": [
+    "全量 ID/佔位符/標點自動掃描不等於逐句日文母語者審稿",
+    "Chromium 合成來源測試不等於 iPhone Safari 實機 PWA 驗收"
+  ]
+}

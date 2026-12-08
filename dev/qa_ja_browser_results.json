@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "name": "APP starts in ja",
+      "passed": true
+    },
+    {
+      "name": "roundtrip returns to ja",
+      "passed": true
+    },
+    {
+      "name": "pick stage opens",
+      "passed": true
+    },
+    {
+      "name": "Japanese reading result is shown",
+      "passed": true
+    },
+    {
+      "name": "card identity preserved",
+      "passed": true
+    },
+    {
+      "name": "full APP horizontal fit 320px",
+      "passed": true
+    },
+    {
+      "name": "full APP horizontal fit 390px",
+      "passed": true
+    },
+    {
+      "name": "Japanese settings and language selection",
+      "passed": true
+    },
+    {
+      "name": "three-card Japanese reading generated",
+      "passed": true
+    },
+    {
+      "name": "five-card guide Japanese Q1/Q2/Q3",
+      "passed": true
+    },
+    {
+      "name": "five-card narrative connective phrases Japanese",
+      "passed": true
+    },
+    {
+      "name": "Lenormand two-card narrative Japanese",
+      "passed": true
+    },
+    {
+      "name": "guide language switch preserves IDs and translates choices",
+      "passed": true
+    },
+    {
+      "name": "Japanese mailbox entry",
+      "passed": true
+    },
+    {
+      "name": "Japanese developer contact page",
+      "passed": true
+    }
+  ],
+  "errors": [
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "missing_paths": [
+    "card55.jpeg",
+    "card55.jpg",
+    "card55.png",
+    "card56.jpeg",
+    "card56.jpg",
+    "card56.png",
+    "card57.jpeg",
+    "card57.jpg",
+    "card57.png",
+    "card58.PNG",
+    "card60.jpeg",
+    "card60.jpg",
+    "card60.png",
+    "card61.jpeg",
+    "card61.jpg",
+    "card61.png",
+    "cardmain06.jpeg",
+    "cardmain06.jpg",
+    "cardmain06.png",
+    "cardmain07.jpeg",
+    "cardmain07.jpg",
+    "cardmain07.png",
+    "function.GIF",
+    "function.JPEG",
+    "function.JPG",
+    "function.PNG",
+    "function.SVG",
+    "function.WEBP",
+    "function.gif",
+    "function.jpeg",
+    "function.jpg",
+    "function.png",
+    "function.svg",
+    "function.webp"
+  ]
+}

@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');const root=path.resolve(__dirname,'..')+'/';
+const select={value:null,setAttribute(){}};const head={};const listeners={};let title='';
+const document={baseURI:'https://cat.local/',readyState:'complete',documentElement:{lang:'zh-TW'},querySelector(x){return x==='#cat-install-language'?select:null},querySelectorAll(){return []},addEventListener(k,f){listeners[k]=f},dispatchEvent() {},get title(){return title},set title(v){title=v}};
+const fetch=async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,new URL(url).pathname.slice(1)),'utf8'))});
+const c={document,navigator:{language:'ja-JP'},location:{href:'https://cat.local/install.html?lang=ja',pathname:'/install.html',search:'?lang=ja',hash:''},localStorage:{getItem:()=>'',setItem(){}},URL,fetch,console,history:{replaceState(){},state:{}},CustomEvent:class{constructor(n,o){this.type=n;this.detail=o?.detail}}};c.window={};vm.createContext(c);
+vm.runInContext(fs.readFileSync(root+'locales/install-i18n.js','utf8'),c);
+(async()=>{await c.window.CatInstallI18n.done;const x=c.window.CatInstallI18n;assert.equal(x.current,'ja');assert.equal(x.t('brand'),'ノルウェージャンにゃんこ');assert.equal(x.t('feature.free'),'無料で使える');assert(x.set('en'));assert.equal(x.t('brand'),'Norwegian Cat');assert(x.set('zh-TW'));assert.equal(x.t('brand'),'挪威貓貓');assert(x.set('ja'));console.log('install i18n UNIT PASS')})().catch(e=>{console.error(e);process.exit(1)})

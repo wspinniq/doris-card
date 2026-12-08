@@ -1,0 +1,183 @@
+{
+  "release": "V5.17.8.8",
+  "overall": "PASS",
+  "checks": [
+    {
+      "test": "JSON / webmanifest 全部可解析",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "test": "所有 JS 語法可解析",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "test": "入口與執行版號已更新",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "PWA 快取版號已更新",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "PWA 新版安裝必須包含全部必要檔案",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "PWA 全部離線清單實體檔案存在",
+      "status": "PASS",
+      "detail": "55 assets; missing []"
+    },
+    {
+      "test": "日文 PWA manifest 正確",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "63 張卡牌 ID 不變",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "63 張日文卡牌欄位完整且型別相同",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "test": "6,431 筆日文解讀及參數完整",
+      "status": "PASS",
+      "detail": "count=6431, untranslated_nontech=[], format=[]"
+    },
+    {
+      "test": "766 封三語信件 ID 與中文原始 DB 完全一致",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "766 封正文、標題及動態參數完整",
+      "status": "PASS",
+      "detail": "pass=766, errors=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 ui_stable.json",
+      "status": "PASS",
+      "detail": "zh=480, ja=480, missing=[], format=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 ui.json",
+      "status": "PASS",
+      "detail": "zh=480, ja=480, missing=[], format=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 system.json",
+      "status": "PASS",
+      "detail": "zh=141, ja=141, missing=[], format=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 mailbox_ui.json",
+      "status": "PASS",
+      "detail": "zh=29, ja=29, missing=[], format=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 install.json",
+      "status": "PASS",
+      "detail": "zh=52, ja=52, missing=[], format=[]"
+    },
+    {
+      "test": "語系欄位/佔位符一致 backup.json",
+      "status": "PASS",
+      "detail": "zh=5, ja=5, missing=[], format=[]"
+    },
+    {
+      "test": "未命中譯文時能還原原始 DOM，避免殘留前一語言",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "日文長文字折行/狹窄螢幕專屬樣式已載入",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "啟動異常訊息提供三語系",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "啟動失敗頁面使用在地化提示",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "日文第三題與財務補充引導十組完整",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "日文第三題每組三個選項",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "新增的日文引導與組句 JSON 納入啟動及離線快取",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "動態多牌／雷諾曼組句與切換引導已日文化",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "開發者聯絡視窗全文由三語 JSON 管理",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "日文翻譯資源 metadata 版號一致",
+      "status": "PASS",
+      "detail": {
+        "reading.json": "5.17.8.8",
+        "mail_titles.json": "5.17.8.8",
+        "mail.json": "5.17.8.8",
+        "ui_defaults.json": "5.17.8.8",
+        "system.json": "5.17.8.8",
+        "reading_glue.json": "5.17.8.8",
+        "mailbox_ui.json": "5.17.8.8",
+        "cards.json": "5.17.8.8",
+        "ui_stable.json": "5.17.8.8",
+        "guide_extras.json": "5.17.8.8",
+        "common.json": "5.17.8.8",
+        "backup.json": "5.17.8.8",
+        "labels.json": "5.17.8.8",
+        "ui.json": "5.17.8.8",
+        "install.json": "5.17.8.8"
+      }
+    },
+    {
+      "test": "日文顯示用語「きもちの缶づめ」一致",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "test": "日文進度說明已同步修正",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "stats": {
+    "reading_localized_leaves": 6431,
+    "reading_unchanged_japanese_valid_names": 14,
+    "mail_templates": 766
+  },
+  "failures": [],
+  "limitations": [
+    "已使用合成站點網址進行 Chromium 實際操作模擬；不等同正式 GitHub Pages 部署測試",
+    "日文母語者全文編輯審校尚未執行",
+    "iPhone Safari / PWA 既有用戶升級 / IndexedDB 實機驗收尚未執行"
+  ]
+}
