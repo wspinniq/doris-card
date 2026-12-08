@@ -1,12 +1,12 @@
-/* Norwegian Cat Oracle V5.17.7 | offline shell, network-first updates.
+/* Norwegian Cat Oracle V5.17.8.8 | offline shell, network-first updates.
  * Cache ONLY public app source and translations, not user records or API responses.
  * Optional art/sound files retain their browser-defined behavior; no bulk downloads.
  */
 'use strict';
-const CACHE='cat-oracle-offline-v5.17.7';
+const CACHE='cat-oracle-offline-v5.17.8.8';
 const PREFIX='cat-oracle-offline-';
 const CORE=[
- './','./index.html','./install.html','./install/','./manifest.webmanifest',
+ './','./index.html','./install.html','./install/','./manifest.webmanifest','./manifest.ja.webmanifest',
  './pwa-install.js','./pwa-install.css','./ui_text.json','./mail_content.json',
  './locales/i18n.js','./locales/install-i18n.js','./locales/legacy_ui_map.json',
  './locales/zh-TW/ui_stable.json','./locales/zh-TW/system.json','./locales/zh-TW/install.json',
@@ -15,17 +15,22 @@ const CORE=[
  './locales/zh-TW/ui_defaults.json','./locales/zh-TW/cards.json','./locales/zh-TW/reading.json','./locales/zh-TW/labels.json','./locales/zh-TW/backup.json','./locales/zh-TW/common.json',
  './locales/en/common.json','./locales/en/labels.json','./locales/en/mailbox_ui.json','./locales/zh-TW/mailbox_ui.json',
  './locales/en/ui_stable.json','./locales/en/ui.json','./locales/en/system.json',
- './locales/en/install.json','./locales/en/cards.json','./locales/en/mail.json','./locales/en/reading.js'
+ './locales/en/install.json','./locales/en/cards.json','./locales/en/mail.json','./locales/en/reading.js',
+ './locales/ja/ui_stable.json','./locales/ja/ui.json','./locales/ja/system.json',
+ './locales/ja/common.json','./locales/ja/labels.json','./locales/ja/cards.json',
+ './locales/ja/mail.json','./locales/ja/mail_titles.json','./locales/ja/mailbox_ui.json','./locales/ja/install.json',
+ './locales/ja/backup.json','./locales/ja/reading.json','./locales/ja/guide_extras.json','./locales/ja/reading_glue.json'
 ];
 function canonical(url){const u=new URL(url);u.search='';u.hash='';return u.href}
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  // An optional page may be absent in an older GitHub repo; do not abort install.
-  await Promise.allSettled(CORE.map(async path=>{
+  // Upgrade atomically: keep the previous complete cache if any required file is missing.
+  await Promise.all(CORE.map(async path=>{
    const url=new URL(path,self.registration.scope);
    const response=await fetch(url,{cache:'reload'});
-   if(response.ok&&response.type!=='opaque')await cache.put(url.href,response);
+   if(!response.ok||response.type==='opaque')throw Error('Required offline resource failed: '+path);
+   await cache.put(url.href,response);
   }));
   await self.skipWaiting();
  })());

@@ -1,4 +1,4 @@
-/* Norwegian Cat Oracle | PWA V5.17.7
+/* Norwegian Cat Oracle | PWA V5.17.8
  * Player-initiated installation only. No intrusive install banners.
  * Reads no personal data; preserves every existing game script and save.
  */
