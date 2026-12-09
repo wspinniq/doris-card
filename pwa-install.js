@@ -22,11 +22,24 @@
  function setupDialog(){
    if(dialog)return dialog;
    dialog=document.createElement('div');dialog.id='cat-pwa-overlay';dialog.hidden=true;
-   dialog.innerHTML=`<div class="cat-pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="cat-pwa-heading"><button class="cat-pwa-close" type="button" aria-label="${htmlSafe(t('close','關閉'))}">×</button><div class="cat-pwa-header"><img class="cat-pwa-icon" src="./assets/icons/icon-192.png" alt=""><div><h2 id="cat-pwa-heading">${htmlSafe(t('heading','把挪威貓貓帶回桌面'))}</h2><p class="cat-pwa-desc">${htmlSafe(t('description','有需要時，輕輕點一下就能找到本喵。'))}</p></div></div><div id="cat-pwa-instructions"></div><p class="cat-pwa-tip">${htmlSafe(t('tip','貓貓提醒：若曾在 Safari 或其他瀏覽器留下心情罐頭與來信，桌面版可能使用獨立的本機收藏空間。請先從原本遊戲匯出「完整收藏備份」，再到桌面版匯入。'))}</p><p id="cat-pwa-status" class="cat-pwa-status" role="status" aria-live="polite"></p><button class="cat-pwa-primary" id="cat-pwa-action" type="button">${htmlSafe(t('ok','知道了'))}</button></div>`;
+   dialog.innerHTML=`<div class="cat-pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="cat-pwa-heading"><button class="cat-pwa-close" type="button" aria-label="${htmlSafe(t('close','關閉'))}">×</button><div class="cat-pwa-header"><img class="cat-pwa-icon" src="./assets/icons/icon-192.png" alt=""><div><h2 id="cat-pwa-heading">${htmlSafe(t('heading','把挪威貓貓帶回桌面'))}</h2><p class="cat-pwa-desc">${htmlSafe(t('description','有需要時，輕輕點一下就能找到本喵。'))}</p></div></div><div id="cat-pwa-instructions"></div><section class="cat-pwa-offline"><p class="cat-pwa-offline-note" role="status"></p><div class="cat-pwa-offline-track"><div class="cat-pwa-offline-fill"></div></div><button class="cat-pwa-offline-button" type="button"></button></section><p class="cat-pwa-tip">${htmlSafe(t('tip','貓貓提醒：若曾在 Safari 或其他瀏覽器留下心情罐頭與來信，桌面版可能使用獨立的本機收藏空間。請先從原本遊戲匯出「完整收藏備份」，再到桌面版匯入。'))}</p><p id="cat-pwa-status" class="cat-pwa-status" role="status" aria-live="polite"></p><button class="cat-pwa-primary" id="cat-pwa-action" type="button">${htmlSafe(t('ok','知道了'))}</button></div>`;
    document.body.appendChild(dialog);
    dialog.querySelector('.cat-pwa-close').addEventListener('click',close);
+   dialog.querySelector('.cat-pwa-offline-button').addEventListener('click',()=>window.CatLoading?.prepareOffline?.());
+   updateOfflineProgress();
    dialog.addEventListener('pointerdown',e=>{if(e.target===dialog)close()});
    return dialog;
+ }
+ function updateOfflineProgress(){
+   if(!dialog)return;
+   const state=window.CatLoading?.state?.()||{};const o=state.offline||{},shell=state.shell||{};
+   const msg=dialog.querySelector('.cat-pwa-offline-note'),button=dialog.querySelector('.cat-pwa-offline-button'),fill=dialog.querySelector('.cat-pwa-offline-fill');
+   if(!msg||!button||!fill)return;
+   const status=o.active||o.total?o:shell.active?shell:null;
+   const label=o.active||o.total?t('offlinePack','離線卡牌準備'):t('shellPack','離線核心準備');
+   msg.textContent=status&&status.total?`${label}：${status.done}/${status.total}${status.failed?' · '+status.failed+' '+t('failed','個檔案未成功'):''}`:t('installProgressInfo','可另外準備離線卡牌；這不是手機系統安裝百分比。');
+   fill.style.width=status?.total?(status.done/status.total*100)+'%':'0%';
+   button.disabled=!!o.active;button.textContent=o.active?t('offlineBusy','下載中…'):t('offlineButton','準備離線卡牌');
  }
  function chooseInstructions(){
    if(INSTALLED())return {steps:[t('step.installed','桌面入口已經啟用，現在就可以用這個圖示找貓貓。')],action:t('done','完成'),canPrompt:false};
@@ -58,7 +71,7 @@
        action.textContent=t('done','完成');action.disabled=false;action.onclick=close;
      }
    };
-   d.hidden=false;document.addEventListener('keydown',escapeHandler,true);d.querySelector('.cat-pwa-close').focus({preventScroll:true});
+   updateOfflineProgress();d.hidden=false;document.addEventListener('keydown',escapeHandler,true);d.querySelector('.cat-pwa-close').focus({preventScroll:true});
  }
  function installMenu(){
    if(INSTALLED())return;
@@ -89,6 +102,7 @@
    if(b)b.textContent=t('settingsButton','⌂ 加入手機主畫面');
   }
   if(dialog){
+   updateOfflineProgress();
    const h=dialog.querySelector('#cat-pwa-heading'),desc=dialog.querySelector('.cat-pwa-desc'),tip=dialog.querySelector('.cat-pwa-tip'),close=dialog.querySelector('.cat-pwa-close');
    if(h)h.textContent=t('heading','把挪威貓貓帶回桌面');
    if(desc)desc.textContent=t('description','有需要時，輕輕點一下就能找到本喵。');
@@ -114,10 +128,28 @@
    // Observe when the app replaces its menu/settings markup, not the entire document body.
    const app=document.getElementById('app');if(app)observer.observe(app,{childList:true,subtree:true});
    window.addEventListener('pageshow',scheduleInject);
+   document.addEventListener('cat-offline-progress',updateOfflineProgress);
    document.addEventListener('cat-language-changed',()=>{inject();updateLocalizedUI()});
    document.addEventListener('cat-i18n-resources-ready',()=>{inject();updateLocalizedUI()});
    if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-     navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+     // Do not compete with the first screen: start installing the offline shell
+     // after the essential game content is interactive. A failed boot still retries.
+     let scheduled=false;
+     const register=()=>{
+       if(scheduled)return;scheduled=true;
+       navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(async()=>{
+         const registration=await navigator.serviceWorker.ready;
+         const target=navigator.serviceWorker.controller||registration.active;
+         if(target){
+          const lang=window.__catI18n?.current||document.documentElement.lang||'zh-TW';
+          target.postMessage({type:'CAT_PREPARE_LANGUAGE',language:lang});
+         }
+       }).catch(error=>console.warn('[Cat PWA] registration or language preparation',error));
+     };
+     if(document.documentElement.dataset.catContentReady==='true')setTimeout(register,1000);
+     else document.addEventListener('cat-content-ready',()=>setTimeout(register,1000),{once:true});
+     // In case of missing core data, an existing user still needs SW recovery.
+     setTimeout(register,10000);
    }
  });
  window.CatPWA={open,installed:INSTALLED};

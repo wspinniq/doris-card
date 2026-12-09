@@ -22,3 +22,6 @@
 #cat-pwa-overlay :is(button,a):focus-visible,#cat-pwa-install-setting button:focus-visible{outline:3px solid #b0905f;outline-offset:3px}
 @media(max-width:390px){#cat-pwa-overlay .cat-pwa-dialog{padding:21px 16px 17px}}
 @media(prefers-reduced-motion:reduce){#cat-pwa-overlay{backdrop-filter:none}}
+
+/* V5.17.8.16: opt-in offline resource counter, not native installation progress. */
+.cat-pwa-offline{border:1px solid #c8ae8b40;padding:11px 13px;margin:12px 0;border-radius:12px}.cat-pwa-offline-note{font-size:12px;margin:0 0 8px;line-height:1.65}.cat-pwa-offline-track{height:6px;border-radius:99px;background:#b6b8b638;overflow:hidden}.cat-pwa-offline-fill{background:#a4c3ad;height:100%;width:0;transition:width .15s}.cat-pwa-offline-button{margin-top:10px;padding:8px 12px;border:1px solid #ad9b80;border-radius:8px;background:transparent;color:inherit;cursor:pointer}.cat-pwa-offline-button:disabled{opacity:.5}

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101323">
 <meta name="description" content="挪威貓貓直覺神諭卡：透過貓咪的生活智慧與直覺牽引，探索另一個思考角度。">
-<title>挪威貓貓直覺神諭卡｜V5.17.8.14 多國語系整合版</title>
-<meta name="cat-app-version" content="V5.17.8.14">
+<title>挪威貓貓直覺神諭卡｜V5.17.8.16 多國語系整合版</title>
+<meta name="cat-app-version" content="V5.17.8.16">
 <script id="cat-release-version">/* The only build-version source for browser title, debug panel and QA. */
 window.CatRelease=Object.freeze({version:document.querySelector('meta[name="cat-app-version"]').content,channel:'stable',name:'Norwegian Cat Oracle'});
 </script>
@@ -164,7 +164,7 @@ function orderFor(key){
  const hint=(PREFERRED_FORMAT[key]||GROUP_FORMAT_HINTS[group]||'mp3').toLowerCase();
  return [hint,...FORMATS.filter(x=>x!==hint)];
 }
-function sources(key){return orderFor(key).map(ext=>`assets/sounds/${key}.${ext}`)}
+function sources(key){const known=window.__catAssetMap?.sounds?.[key];return known?.length?known:[]}
 function bestSource(key){const r=readySources.get(key);return r||null}
 function volumeBase(group){return group==='ui_click'?.68:(group.startsWith('ui_')?.46:.82)}
  function notify(){
@@ -264,7 +264,8 @@ function play(group){
  const available=availableNumbers(group);
  if(!available.length){
   // First-run or slow network: start background loading, but don't play late.
-  if(!warming)prewarm();
+  // Load just this sound group on demand, not all 31 files. Never play late.
+  const key=stem(group,1);if(!loadPending.has(key))loadKey(key).catch(()=>{});
   return false;
  }
  const n=pickReady(group,available);
@@ -365,14 +366,15 @@ function prewarm(force=false){
  if(scanComplete)return Promise.resolve(true);
  // Avoid repeated retries on every user tap when the network or files are unavailable.
  if(!force&&lastScanEndedAt&&Date.now()-lastScanEndedAt<60000)return Promise.resolve(false);
- const keys=allKeys().filter(key=>!decoded.has(key)&&!mediaReady.has(key));let index=0;
+ const priority=force?allKeys():['ui_click_01','ui_confirm_01','ui_back_01','card_flip_01','shuffle_01','wind_01'];
+ const keys=priority.filter(key=>!decoded.has(key)&&!mediaReady.has(key));let index=0;
  warming=true;processed=TOTAL-keys.length;notify();
  async function worker(){
   while(settings.enabled&&index<keys.length){
    const key=keys[index++];await loadKey(key);processed++;notify();
   }
  }
- prewarmPromise=Promise.all([worker(),worker(),worker()]).then(()=>preparedCount()===TOTAL).finally(()=>{
+ prewarmPromise=Promise.all([worker(),worker()]).then(()=>preparedCount()===TOTAL).finally(()=>{
   warming=false;prewarmPromise=null;scanComplete=preparedCount()===TOTAL;
   lastScanEndedAt=Date.now();notify();
  });
@@ -421,10 +423,8 @@ document.addEventListener('visibilitychange',()=>{
  else if(settings.enabled){setAudioSession(true);unlock();prewarm()}
 });
 window.addEventListener('pageshow',()=>{if(settings.enabled){setAudioSession(true);unlock();prewarm()}});
-if(settings.enabled){ // saved-on preference: start downloading while the page is opening
- setAudioSession(true);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prewarm,{once:true});
- else prewarm();
+if(settings.enabled){ // Saved-on preference: wait until the first game screen is interactive.
+ document.addEventListener('cat-startup-interactive',()=>setTimeout(()=>{if(settings.enabled&&!document.hidden)prewarm()},1500),{once:true});
 }
 window.__catAudio={get,setEnabled,setVolume,apply,valid,play,testFile,prewarm,stop,
  refreshStatus:notify,info:()=>({groups:GROUPS.length,files:TOTAL,formats:[...FORMATS],lastSound,
@@ -1537,7 +1537,7 @@ html[data-cat-theme="cream"] .cat-backup-action.primary{color:#261D15}
 <meta name="apple-mobile-web-app-title" content="挪威貓貓">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="./pwa-install.css?v=5.17.8.14">
+<link rel="stylesheet" href="./pwa-install.css?v=5.17.8.16">
 <style id="cat-card-preload-style-v51615">
 /* Avoid flashing the literal LOADING label while an image is already preparing.
    Missing files show a small question mark instead of an endless loading state. */
@@ -1561,7 +1561,9 @@ html[data-cat-theme="cream"] .cat-backup-action.primary{color:#261D15}
 @media(max-width:520px){.mailbox-page{margin-top:0}.mailbox-form{gap:15px}.mailbox-fields-row{grid-template-columns:1fr}.mailbox-categories{gap:7px}.mailbox-kind{min-height:81px;padding:9px;gap:7px}.mailbox-kind-icon{flex-basis:25px;width:25px;height:25px;font-size:16px}.mailbox-kind-text strong{font-size:12px}.mailbox-kind-text small{font-size:10.5px}.aux-home{width:40px;height:40px;padding:9px}.aux-home span{display:none}}
 @media(prefers-reduced-motion:reduce){.mailbox-kind{transition:none}}
 </style>
-<script src="./locales/i18n.js?v=5.17.8.14"></script>
+<script src="./src/loading-manager.js?v=5.17.8.16"></script>
+<script src="./src/asset-map.js?v=5.17.8.16"></script>
+<script src="./locales/i18n.js?v=5.17.8.16"></script>
 <script src="./locales/en/reading.js"></script>
 <!-- V5.17.8.1: game runtime moved intact to src/game.js; content comes from feature JSON. -->
 
@@ -1595,8 +1597,8 @@ html[data-cat-theme="cream"] .cat-backup-action.primary{color:#261D15}
 <!-- V5.16.0 星光成就資料庫備援；GitHub Pages 優先讀取 achievements.json -->
 <!-- V5.17.8.1: achievements fallback is now achievements.json (preloaded before runtime). -->
 <!-- V5.17.8.1: catstars-v5162-addon loaded in source order by src/content-boot.js -->
-<script defer src="./src/content-boot.js?v=5.17.8.14"></script>
+<script defer src="./src/content-boot.js?v=5.17.8.16"></script>
 <!-- V5.16.14 | player-invoked PWA installer, separate from original game -->
-<script defer src="./pwa-install.js?v=5.17.8.14"></script>
+<script defer src="./pwa-install.js?v=5.17.8.16"></script>
 </body>
 </html>
