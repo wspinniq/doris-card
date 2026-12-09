@@ -1,0 +1,894 @@
+{
+  "version": "V5.17.8.15",
+  "status": "PASS",
+  "executedAtUTC": "2026-12-09T07:21:33.578145+00:00",
+  "stepCount": 21,
+  "passedSteps": 21,
+  "steps": [
+    {
+      "name": "UI stable IDs, legacy aliases and Chinese-in-translation static audit",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_locale_keys_v517815.py",
+      "outputTail": "KEY AUDIT PASS stable 363 legacy 364 literal calls 237 errors 0\n"
+    },
+    {
+      "name": "Negative tests: broken translations must be rejected",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_locale_guard_selftest_v517815.py",
+      "outputTail": "PASS missing KO UI stable ID is rejected\nPASS missing JA alias translation is rejected\nPASS KO raw Chinese sentence is rejected\nPASS new unregistered source UI text is rejected\nPASS new hardcoded Chinese HTML text is rejected\nNEGATIVE-GATE TEST PASS 5/5\n"
+    },
+    {
+      "name": "Node qa_i18n_vm.cjs",
+      "passed": true,
+      "command": "node dev/qa_i18n_vm.cjs",
+      "outputTail": "language ja loaded true resources {\n  ui: true,\n  cards: true,\n  mail: true,\n  systemEn: true,\n  systemZh: true,\n  stableEn: true,\n  stableZh: true,\n  legacyMap: true,\n  common: true,\n  enLabels: true,\n  jaUI: true,\n  jaCards: true,\n  jaMail: true,\n  jaSystem: true,\n  jaStable: true,\n  jaCommon: true,\n  jaLabels: true,\n  jaMailTitles: true,\n  koUI: true,\n  koCards: true,\n  koMail: true,\n  koSystem: true,\n  koStable: true,\n  koCommon: true,\n  koLabels: true,\n  koMailTitles: true\n}\ni18n UNIT PASS\n"
+    },
+    {
+      "name": "Node qa_ko_boot_vm.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_boot_vm.cjs",
+      "outputTail": "PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source\n"
+    },
+    {
+      "name": "Node qa_ko_dom_v517814.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_dom_v517814.cjs",
+      "outputTail": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs\n"
+    },
+    {
+      "name": "Node qa_ko_install_vm.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_install_vm.cjs",
+      "outputTail": "PASS Korean install page locale, ja/en/zh fallback and manifest selection\n"
+    },
+    {
+      "name": "Node qa_ko_pwa_lang_vm.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_pwa_lang_vm.cjs",
+      "outputTail": "PASS PWA standalone relaunch preserves changed locale over manifest launch language\n"
+    },
+    {
+      "name": "Node qa_sw_vm.cjs",
+      "passed": true,
+      "command": "node dev/qa_sw_vm.cjs",
+      "outputTail": "PASS service worker atomic install (success=71 files, failed core aborts activation)\n"
+    },
+    {
+      "name": "Node qa_ko_full_v517813.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_full_v517813.cjs",
+      "outputTail": "PASS 6 full Korean contexts, restoration of Chinese after switching\n"
+    },
+    {
+      "name": "Node qa_ko_reading_v517812.cjs",
+      "passed": true,
+      "command": "node dev/qa_ko_reading_v517812.cjs",
+      "outputTail": "PASS 5 full new contexts, 6 residual fallback, restore Chinese\n"
+    },
+    {
+      "name": "JS syntax src/backup-panel.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/backup-panel.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax src/content-boot.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/content-boot.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax src/game.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/game.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax src/mailbox.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/mailbox.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax src/notify.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/notify.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax src/stars.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/src/stars.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax locales/i18n.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/locales/i18n.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax locales/install-i18n.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/locales/install-i18n.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax sw.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/sw.js",
+      "outputTail": ""
+    },
+    {
+      "name": "JS syntax pwa-install.js",
+      "passed": true,
+      "command": "node --check /mnt/data/v517815_work/doris-main/pwa-install.js",
+      "outputTail": ""
+    },
+    {
+      "name": "Browser real-click and visible-residue scenarios for en/ja/ko",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_locale_browser_v517815.py",
+      "outputTail": "S ja startup version V5.17.8.15 \nPASS ja home visible Chinese residue scan []\nPASS ja home missing localized UI key at runtime []\nPASS ja menu starlight menu title localized '✧\\n星明かりの記念アルバム'\nPASS ja menu visible Chinese residue scan []\nPASS ja menu missing localized UI key at runtime []\nPASS ja settings settings visible \nPASS ja settings visible Chinese residue scan []\nPASS ja settings missing localized UI key at runtime []\nPASS ja mailbox mailbox opened by real menu click \nPASS ja mailbox overlay visible Chinese residue scan []\nPASS ja mailbox overlay missing localized UI key at runtime []\nPASS ja mailbox mailbox closes safely \nPASS ja mailbox mailbox page opens \nPASS ja mailbox page visible Chinese residue scan []\nPASS ja mailbox page missing localized UI key at runtime []\nPASS ja starlight starlight room h1 localized 星明かりの記念アルバム\nPASS ja starlight visible Chinese residue scan []\nPASS ja starlight missing localized UI key at runtime []\nPASS ja reading card result visible \nPASS ja reading visible Chinese residue scan []\nPASS ja reading missing localized UI key at runtime []\nPASS ja reading no horizontal overflow 320px 0\nPASS ja reading no horizontal overflow 390px 0\nPASS ja all no javascript errors []\nPASS ko startup correct active language \nPASS ko startup version V5.17.8.15 \nPASS ko home visible Chinese residue scan []\nPASS ko home missing localized UI key at runtime []\nPASS ko menu starlight menu title localized '✧\\n별빛 기념첩'\nPASS ko menu visible Chinese residue scan []\nPASS ko menu missing localized UI key at runtime []\nPASS ko settings settings visible \nPASS ko settings visible Chinese residue scan []\nPASS ko settings missing localized UI key at runtime []\nPASS ko mailbox mailbox opened by real menu click \nPASS ko mailbox overlay visible Chinese residue scan []\nPASS ko mailbox overlay missing localized UI key at runtime []\nPASS ko mailbox mailbox closes safely \nPASS ko mailbox mailbox page opens \nPASS ko mailbox page visible Chinese residue scan []\nPASS ko mailbox page missing localized UI key at runtime []\nPASS ko starlight starlight room h1 localized 별빛 기념첩\nPASS ko starlight visible Chinese residue scan []\nPASS ko starlight missing localized UI key at runtime []\nPASS ko reading card result visible \nPASS ko reading visible Chinese residue scan []\nPASS ko reading missing localized UI key at runtime []\nPASS ko reading no horizontal overflow 320px 0\nPASS ko reading no horizontal overflow 390px 0\nPASS ko all no javascript errors []\nBROWSER QA PASS 78 / 78\n"
+    }
+  ],
+  "subReports": [
+    {
+      "file": "dev/qa_locale_keys_v517815.json",
+      "summary": {
+        "version": "V5.17.8.15",
+        "result": "PASS",
+        "counts": {
+          "ui_stable:en": 363,
+          "ui_stable:ja": 363,
+          "ui_stable:ko": 363,
+          "mapped_ui_keys": 364,
+          "literal_calls": 237,
+          "system_ns:en": 9,
+          "system_ns:ja": 9,
+          "system_ns:ko": 9,
+          "common:en": 75,
+          "common:ja": 75,
+          "common:ko": 75,
+          "mailbox_ui:en": 29,
+          "mailbox_ui:ja": 29,
+          "mailbox_ui:ko": 29,
+          "install:en": 52,
+          "install:ja": 52,
+          "install:ko": 52,
+          "cards:ja": 63,
+          "cards:ko": 63,
+          "mail:ja": 766,
+          "mail:ko": 766
+        },
+        "checkedLanguages": [
+          "en",
+          "ja",
+          "ko"
+        ],
+        "errors": [],
+        "warnings": [],
+        "sourceLiteralCallSamples": [
+          {
+            "source": "src/game.js",
+            "section": "首頁",
+            "key": "探索方向，可選填"
+          },
+          {
+            "source": "src/game.js",
+            "section": "首頁",
+            "key": "✧ 探索方向"
+          },
+          {
+            "source": "src/game.js",
+            "section": "首頁",
+            "key": "選填・協助聚焦"
+          },
+          {
+            "source": "src/game.js",
+            "section": "首頁",
+            "key": "不指定・自由探索"
+          },
+          {
+            "source": "src/game.js",
+            "section": "網頁資訊",
+            "key": "網頁描述"
+          }
+        ],
+        "rules": [
+          "Every zh-TW ui_stable ID must exist in en/ja/ko",
+          "Each legacy UI section/key maps to a stable ID and matching localized value",
+          "All static ui58 source calls must exist in legacy map",
+          "All system/common/mailbox/install keys and card/mail IDs are present"
+        ]
+      }
+    },
+    {
+      "file": "dev/qa_locale_browser_v517815.json",
+      "summary": {
+        "version": "V5.17.8.15",
+        "status": "PASS",
+        "passed": 78,
+        "total": 78,
+        "testedLanguages": [
+          "en",
+          "ja",
+          "ko"
+        ],
+        "scenarios": [
+          "home",
+          "menu",
+          "settings",
+          "mailbox",
+          "mailbox overlay",
+          "starlight",
+          "reading"
+        ],
+        "results": [
+          {
+            "lang": "en",
+            "screen": "startup",
+            "name": "correct active language",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "startup",
+            "name": "version V5.17.8.15",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "home",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "home",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "menu",
+            "name": "starlight menu title localized",
+            "pass": true,
+            "details": "'✧\\nStarlight Keepsakes'"
+          },
+          {
+            "lang": "en",
+            "screen": "menu",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "menu",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "settings",
+            "name": "settings visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "settings",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "settings",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox",
+            "name": "mailbox opened by real menu click",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox overlay",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox overlay",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox",
+            "name": "mailbox closes safely",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox",
+            "name": "mailbox page opens",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox page",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "mailbox page",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "starlight",
+            "name": "starlight room h1 localized",
+            "pass": true,
+            "details": "Starlight Keepsakes"
+          },
+          {
+            "lang": "en",
+            "screen": "starlight",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "starlight",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "reading",
+            "name": "card result visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "en",
+            "screen": "reading",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "reading",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "en",
+            "screen": "reading",
+            "name": "no horizontal overflow 320px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "en",
+            "screen": "reading",
+            "name": "no horizontal overflow 390px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "en",
+            "screen": "all",
+            "name": "no javascript errors",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "startup",
+            "name": "correct active language",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "startup",
+            "name": "version V5.17.8.15",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "home",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "home",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "menu",
+            "name": "starlight menu title localized",
+            "pass": true,
+            "details": "'✧\\n星明かりの記念アルバム'"
+          },
+          {
+            "lang": "ja",
+            "screen": "menu",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "menu",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "settings",
+            "name": "settings visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "settings",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "settings",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox",
+            "name": "mailbox opened by real menu click",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox overlay",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox overlay",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox",
+            "name": "mailbox closes safely",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox",
+            "name": "mailbox page opens",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox page",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "mailbox page",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "starlight",
+            "name": "starlight room h1 localized",
+            "pass": true,
+            "details": "星明かりの記念アルバム"
+          },
+          {
+            "lang": "ja",
+            "screen": "starlight",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "starlight",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "reading",
+            "name": "card result visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ja",
+            "screen": "reading",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "reading",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ja",
+            "screen": "reading",
+            "name": "no horizontal overflow 320px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "ja",
+            "screen": "reading",
+            "name": "no horizontal overflow 390px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "ja",
+            "screen": "all",
+            "name": "no javascript errors",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "startup",
+            "name": "correct active language",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "startup",
+            "name": "version V5.17.8.15",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "home",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "home",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "menu",
+            "name": "starlight menu title localized",
+            "pass": true,
+            "details": "'✧\\n별빛 기념첩'"
+          },
+          {
+            "lang": "ko",
+            "screen": "menu",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "menu",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "settings",
+            "name": "settings visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "settings",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "settings",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox",
+            "name": "mailbox opened by real menu click",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox overlay",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox overlay",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox",
+            "name": "mailbox closes safely",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox",
+            "name": "mailbox page opens",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox page",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "mailbox page",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "starlight",
+            "name": "starlight room h1 localized",
+            "pass": true,
+            "details": "별빛 기념첩"
+          },
+          {
+            "lang": "ko",
+            "screen": "starlight",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "starlight",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "reading",
+            "name": "card result visible",
+            "pass": true,
+            "details": ""
+          },
+          {
+            "lang": "ko",
+            "screen": "reading",
+            "name": "visible Chinese residue scan",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "reading",
+            "name": "missing localized UI key at runtime",
+            "pass": true,
+            "details": "[]"
+          },
+          {
+            "lang": "ko",
+            "screen": "reading",
+            "name": "no horizontal overflow 320px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "ko",
+            "screen": "reading",
+            "name": "no horizontal overflow 390px",
+            "pass": true,
+            "details": "0"
+          },
+          {
+            "lang": "ko",
+            "screen": "all",
+            "name": "no javascript errors",
+            "pass": true,
+            "details": "[]"
+          }
+        ],
+        "javascriptErrors": [],
+        "nonBlockingAssets": [
+          {
+            "lang": "en",
+            "optionalRequests404": [
+              "card55.jpeg",
+              "card55.jpg",
+              "card55.png",
+              "card56.jpeg",
+              "card56.jpg",
+              "card56.png",
+              "card57.jpeg",
+              "card57.jpg",
+              "card57.png",
+              "card58.PNG",
+              "card61.jpeg",
+              "card61.jpg",
+              "card61.png",
+              "cardmain02.jpeg",
+              "cardmain02.jpg",
+              "cardmain02.png",
+              "cardmain04.jpeg",
+              "cardmain04.jpg",
+              "cardmain04.png",
+              "function.GIF",
+              "function.JPEG",
+              "function.JPG",
+              "function.PNG",
+              "function.SVG",
+              "function.WEBP",
+              "function.gif",
+              "function.jpeg",
+              "function.jpg",
+              "function.png",
+              "function.svg"
+            ]
+          },
+          {
+            "lang": "ja",
+            "optionalRequests404": [
+              "card55.jpeg",
+              "card55.jpg",
+              "card55.png",
+              "card56.jpeg",
+              "card56.jpg",
+              "card56.png",
+              "card57.jpeg",
+              "card57.jpg",
+              "card57.png",
+              "card58.PNG",
+              "card60.jpeg",
+              "card60.jpg",
+              "card60.png",
+              "card61.jpeg",
+              "card61.jpg",
+              "card61.png",
+              "cardmain01.jpeg",
+              "cardmain01.jpg",
+              "cardmain01.png",
+              "cardmain09.jpeg",
+              "cardmain09.jpg",
+              "cardmain09.png",
+              "function.GIF",
+              "function.JPEG",
+              "function.JPG",
+              "function.PNG",
+              "function.SVG",
+              "function.WEBP",
+              "function.gif",
+              "function.jpeg"
+            ]
+          },
+          {
+            "lang": "ko",
+            "optionalRequests404": [
+              "card55.jpeg",
+              "card55.jpg",
+              "card55.png",
+              "card56.jpeg",
+              "card56.jpg",
+              "card56.png",
+              "card57.jpeg",
+              "card57.jpg",
+              "card57.png",
+              "card58.PNG",
+              "cardmain04.jpeg",
+              "cardmain04.jpg",
+              "cardmain04.png",
+              "cardmain05.jpeg",
+              "cardmain05.jpg",
+              "cardmain05.png",
+              "function.GIF",
+              "function.JPEG",
+              "function.JPG",
+              "function.PNG",
+              "function.SVG",
+              "function.WEBP",
+              "function.gif",
+              "function.jpeg",
+              "function.jpg",
+              "function.png",
+              "function.svg",
+              "function.webp"
+            ]
+          }
+        ],
+        "limits": [
+          "Chromium tests render real UI from local resources (about:blank origin); IndexedDB success and real GitHub Pages/iPhone Safari PWA upgrade still require separate validation",
+          "Letter sending is never performed",
+          "User-authored fields, hidden UI, and legitimate Japanese Kanji excluded from false-positive source phrase detection"
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Chromium test uses real UI clicks with local source simulation and blocks external services; IndexedDB success and actual deployed iPhone/PWA upgrades need a separate test",
+    "Japanese CJK inspection compares Chinese source phrases instead of banning valid Japanese Kanji",
+    "Untested hidden screens and rare branches may still require additional UI coverage"
+  ]
+}

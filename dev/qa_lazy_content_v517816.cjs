@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..')+'/',loaded=[];
+const doc={baseURI:'https://cat.local/',documentElement:{lang:'ko',dataset:{}},body:{appendChild(s){queueMicrotask(()=>s.onload())}},getElementById(){return {textContent:''}},createElement(){return {set src(v){this.url=v},set async(v){},style:{},append(){}}},dispatchEvent() {}};
+const fetch=async u=>{const rel=new URL(u).pathname.slice(1),file=path.join(root,rel);loaded.push(rel);const ok=fs.existsSync(file);return {ok,status:ok?200:404,json:async()=>JSON.parse(fs.readFileSync(file,'utf8'))}};
+const c={window:{__catI18n:{current:'ko',ready:Promise.resolve()}},document:doc,URL,fetch,AbortController,setTimeout,clearTimeout,console,CustomEvent:class{constructor(n,o){this.detail=o?.detail}}};vm.createContext(c);
+vm.runInContext(fs.readFileSync(root+'src/content-boot.js','utf8'),c);
+(async()=>{
+ await c.window.__catContentStartup;
+ assert.equal(doc.documentElement.dataset.catContentReady,'true');
+ const game=c.window.__catContent,manager=c.window.__catReadingLocale;
+ assert.equal(game.cards.length,63);
+ assert.equal(game.reading.len50Cards[0].name,'기사');
+ assert(game.guideKo.third.outcome.text.includes('{s}'));
+ assert(!loaded.some(x=>x.startsWith('locales/ja/')));
+ assert(!loaded.some(x=>x.startsWith('locales/en/')));
+ assert.equal(manager.apply('zh-TW'),'zh-TW');assert.equal(game.reading.len50Cards[0].name,'騎士');
+ await manager.ensure('ja');assert.equal(manager.apply('ja'),'ja');
+ assert.equal(manager.apply('ko'),'ko');assert.equal(game.reading.guide38FirstPrompts['3'][0].includes('가장'),true);
+ assert.equal(manager.completeness.ko.translated,6431);
+ console.log('PASS: lazy Korean game content, 63 IDs, Japanese on-demand, no initial EN/JA payload');
+})().catch(e=>{console.error(e);process.exitCode=1});

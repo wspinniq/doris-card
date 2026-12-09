@@ -88,7 +88,13 @@ function ui58Pattern(section,key){
 function ui58Text(section,key,args=[]){return ui58Pattern(section,key).replace(/\{(\d+)\}/g,(_,i)=>String(args[+i-1]??''))}
 // Escape editable text; existing HTML expressions retain their original escaping and structure.
 function ui58H(section,key,args=[]){let pattern=ui58Pattern(section,key);if(window.__catI18n?.current==='en'&&section==='首頁'&&key==='〔變數〕 張牌'&&Number(args[0])===1)pattern='{1} card';return escapeHtml(pattern).replace(/\{(\d+)\}/g,(_,i)=>String(args[+i-1]??''))}
-function ui58Role(role){return ui58Text('牌位名稱',role)}
+function ui58Role(role){
+ // A translated role (especially a Japanese card-position name) must not be
+ // translated again as a legacy Chinese key. Canonical Chinese roles still
+ // flow through the stable-ID registry; unfamiliar text remains visible to QA.
+ return Object.prototype.hasOwnProperty.call(ui58Defaults['牌位名稱'],role)
+  ? ui58Text('牌位名稱',role) : role;
+}
 
 /* V5.13: local-device-time-only greetings. No remote requests or location access. */
 const greet12State={clock:new Date()};
@@ -152,7 +158,7 @@ function ui59Apply(report,source){
 async function ui59Fetch(){
  if(!['http:','https:'].includes(location.protocol))throw Error('本機 file:// 不支援自動讀取；請使用「匯入本機 JSON」。');
  const controller=new AbortController();let timer;
- try{return await Promise.race([(async()=>{const response=await fetch(new URL('ui_text.json',location.href),{cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+'：無法讀取 ui_text.json');return ui59Parse(await response.text())})(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('讀取逾時（1.8 秒）'))},1800)})])}finally{clearTimeout(timer)}
+ try{return await Promise.race([(async()=>{const response=await fetch(new URL('ui_text.json',location.href),{cache:'default',credentials:'same-origin',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+'：無法讀取 ui_text.json');return ui59Parse(await response.text())})(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('讀取逾時（1.8 秒）'))},1800)})])}finally{clearTimeout(timer)}
 }
 async function ui58Load(){
  try{ui59Apply(await ui59Fetch(),'json')}
@@ -171,7 +177,7 @@ function ui59Effective(){
 }
 function ui58ApplyPageInfo(){
  // Version comes from the release manifest, never editable UI text.
- document.title=(window.__catI18n?.current==='ko'?'노르웨이 고양이 직관 오라클 카드 | ':window.__catI18n?.current==='ja'?'ノルウェージャンにゃんこ直感オラクルカード｜':window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.8.14');
+ document.title=(window.__catI18n?.current==='ko'?'노르웨이 고양이 직관 오라클 카드 | ':window.__catI18n?.current==='ja'?'ノルウェージャンにゃんこ直感オラクルカード｜':window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.8.16');
  document.querySelector('meta[name="description"]')?.setAttribute('content',ui58Text('網頁資訊','網頁描述'));
 }
 
@@ -447,9 +453,10 @@ const imageExtensions=['png','jpg','jpeg','PNG','JPG','JPEG'];
 const cardImageCache=new Map();
 const cardImageQueue=[];
 const cardImagePinned=new Map();
-const CARD_IMAGE_PARALLEL=3;
+const CARD_IMAGE_PARALLEL=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?2:3;
 const CARD_IMAGE_PIN_LIMIT=12;
 let activeCardImageLoads=0,cardImageBackgroundStarted=false,cardImagePreferredExt=null;
+const realAssetMap=window.__catAssetMap||{};
 const cardImageLowData=!!(navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType));
 function keepDecodedCard(id,image){
  cardImagePinned.delete(id);
@@ -492,15 +499,17 @@ function pumpCardImageQueue(){
   };
   const next=()=>{
    if(index>=exts.length){finish(null,null);return}
-   const ext=exts[index++],src=`card${num(item.id)}.${ext}`;
+   const known=realAssetMap.cards?.[String(item.id)];
+   const ext=exts[index++],src=known||`card${num(item.id)}.${ext}`;
+   if(known)index=exts.length; // A verified path should never trigger 404 extension probes.
    const image=new Image();
    image.decoding='async';
    image.onload=async()=>{
     cardImagePreferredExt=ext;
     // Decode before allowing a selected card to be displayed. Background probes
     // are also decoded, but only a small number of Image objects are retained.
-    if(typeof image.decode==='function'){
-     try{await image.decode()}catch(_){} // Some browsers decode on paint instead.
+    if(item.urgent&&typeof image.decode==='function'){
+     try{await Promise.race([image.decode(),new Promise(resolve=>setTimeout(resolve,750))])}catch(_){}
     }
     finish(src,image);
    };
@@ -519,9 +528,15 @@ function waitForChosenCardImages(ids){
  return Promise.all([...new Set(ids||[])].map(id=>new Promise(resolve=>lookupCardImage(id,resolve,true))));
 }
 // Don't delay opening the game; load 3 card images at a time after the first UI paint.
-function scheduleCardImageWarmup(){setTimeout(preloadEveryCardImage,550)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scheduleCardImageWarmup,{once:true});
-else scheduleCardImageWarmup();
+function scheduleCardImageWarmup(){
+ // Never compete with the first cover or the active-language payload on a phone.
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(mobile||cardImageLowData||document.hidden)return;
+ const work=()=>{if(!document.hidden&&window.__catContent)preloadEveryCardImage()};
+ if(window.requestIdleCallback)requestIdleCallback(work,{timeout:10000});
+ else setTimeout(work,7500);
+}
+document.addEventListener('cat-content-ready',()=>setTimeout(scheduleCardImageWarmup,3800),{once:true});
 window.__catCardPreloader={
  info:()=>({total:cards.length,ready:[...cardImageCache.values()].filter(x=>x.status==='found').length,
   missing:[...cardImageCache.values()].filter(x=>x.status==='missing').length,
@@ -531,7 +546,7 @@ window.__catCardPreloader={
  prewarm:preloadEveryCardImage,
  ready:(ids)=>waitForChosenCardImages(ids)
 };
-function makeCoverLookup(name,extensions=imageExtensions){const it={status:'idle',src:null,callbacks:[]};return done=>{if(it.status==='found'||it.status==='missing'){done(it.src);return}it.callbacks.push(done);if(it.status==='loading')return;it.status='loading';let idx=0;const finish=src=>{it.src=src;it.status=src?'found':'missing';it.callbacks.splice(0).forEach(cb=>cb(src))};const next=()=>{if(idx>=extensions.length){finish(null);return}const src=`${name}.${extensions[idx++]}`;const probe=new Image();probe.onload=()=>finish(src);probe.onerror=next;probe.src=src};next()}}
+function makeCoverLookup(name,extensions=imageExtensions){const known=realAssetMap.covers?.[String(Number(name.replace('cardmain','')))]||realAssetMap.other?.[name];if(name==='function'&&!known)return done=>done(null);if(known)extensions=[known];const it={status:'idle',src:null,callbacks:[]};return done=>{if(it.status==='found'||it.status==='missing'){done(it.src);return}it.callbacks.push(done);if(it.status==='loading')return;it.status='loading';let idx=0;const finish=src=>{it.src=src;it.status=src?'found':'missing';it.callbacks.splice(0).forEach(cb=>cb(src))};const next=()=>{if(idx>=extensions.length){finish(null);return}const ext=extensions[idx++],src=ext.includes('.')&&ext.startsWith(name)?ext:`${name}.${ext}`;const probe=new Image();probe.onload=()=>finish(src);probe.onerror=next;probe.src=src};next()}}
 const mainCoverNames=Array.from({length:10},(_,i)=>`cardmain${num(i+1)}`);
 /* V5.16.21.1: support mobile-friendly homepage images without altering cardXX logic. */
 const mainCoverExtensions=[...imageExtensions,'webp','WEBP'];
@@ -1305,7 +1320,7 @@ function dreamTransition(task,label=ui58Text("轉場動畫","循著直覺，緩�
  if(dreamTransitionBusy)return;
  lastPrefetchIds=prefetchCardArt(preloadForTransition());
  const chosenReady=waitForChosenCardImages(lastPrefetchIds);
- lastDreamDuration=3000+randomInt(2001);
+ lastDreamDuration=1450+randomInt(751);
  if(dreamReducedMotion()){task();return}
  dreamTransitionBusy=true;
  document.querySelector('.dream-transition')?.remove();
@@ -1318,10 +1333,9 @@ function dreamTransition(task,label=ui58Text("轉場動畫","循著直覺，緩�
  document.body.appendChild(layer);
  requestAnimationFrame(()=>layer.classList.add('is-visible'));
  setTimeout(async()=>{
-  // Most cards are ready within the existing 3–5 second transition.
-  // If a selected card is still loading, wait at most 2.5 seconds more.
+  // Short animated pause; wait a limited time for selected artwork, never for all card images.
   try{
-   await Promise.race([chosenReady,new Promise(resolve=>setTimeout(resolve,2500))]);
+   await Promise.race([chosenReady,new Promise(resolve=>setTimeout(resolve,1200))]);
    task();
   }catch(error){console.warn('[CardPreload] transition',error)}finally{
    layer.classList.remove('is-visible');layer.classList.add('is-leaving');
@@ -1478,7 +1492,7 @@ function guide38ThirdPool(topic,first,second,q2){const ctx=guide38Scope(topic),b
  }
  return pool.filter(x=>!x.avoid.some(d=>avoid.has(d)));}
 function guide38Third(analysis){const topic=state.topic,ctx=guide38Scope(topic),p=analysis.cards,first=state.guideQuestions[0]?.options.find(o=>o.id===state.answers[0]),q2=state.guideQuestions[1],second=q2?.options.find(o=>o.id===state.answers[1]);const cache=guide38Cache(p),key=`${ctx}|q3|${state.guideQuestions[0]?.bankId}|${state.answers[0]}|${q2?.bankId}|${state.answers[1]}`;if(cache.has(key))return cache.get(key);const pool=guide38ThirdPool(topic,first,second,q2),group=ctx+'|q3';const item=guide38Pick(pool,group);const q={kind:'five-closing',bankId:ctx+'-q3-'+item.id,dimension:item.dimension,text:item.text,options:item.opts.map(([label,advice],i)=>({id:String(i),label:label+(window.__catI18n?.current==='ko'?'.':'。'),tag:'closing-'+item.id+'-'+i,focus:label,dimension:item.dimension,advice}))};cache.set(key,q);guide38Remember(group,item.id,4);return q;}
-// V5.17.8.14: translating a guide already in progress must preserve answer IDs,
+// V5.17.8.16: translating a guide already in progress must preserve answer IDs,
 // selected answers, Q1 semantic lens, and optional Q3 kind. No new random draw.
 function catRefreshGuideLanguagePresentation(){
  if(state.stage!=='guide'||!Array.isArray(state.guideQuestions)||!state.guideQuestions.length||!state.result?.length)return;
@@ -1776,7 +1790,7 @@ function ui59Open(){
  const overlay=document.createElement('div');overlay.className='modal-overlay dev59-overlay';
  overlay.innerHTML=`<section class="modal dev59-modal" role="dialog" aria-modal="true" aria-labelledby="dev59-heading">
  <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉開發者控制台">×</button>
- <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.8.14"}</p>
+ <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.8.16"}</p>
  <div class="dev59-panel"><h4>介面文字狀態</h4><dl id="dev59-status"></dl><p id="dev59-notice" role="status" aria-live="polite"></p></div>
  <div class="dev59-panel"><h4>UI 文字管理</h4><div class="dev59-actions">
  <button class="secondary" data-dev59="reload">重新讀取外部 JSON</button><button class="secondary" data-dev59="import">匯入本機 JSON</button>
@@ -1904,11 +1918,11 @@ resetHomeCover();
 const ui58Ready=(async()=>{
  try{await ui58Load()}catch(e){/* ui58Load itself restores defaults on failure. */}
  ui58ApplyPageInfo();welcome14RefreshText();
- const remaining=Math.max(0,2400-(performance.now()-welcome14Started));
+ const remaining=Math.max(0,1250-(performance.now()-welcome14Started));
  const outcome=await Promise.race([welcome14CoverPromise.then(src=>src?'image':'fallback'),welcome14Delay(remaining).then(()=> 'timeout')]);
  welcome14ExitCause=outcome;
  try{render()}finally{
-  const minWait=Math.max(0,420-(performance.now()-welcome14Started));
+  const minWait=Math.max(0,260-(performance.now()-welcome14Started));
   if(minWait)await welcome14Delay(minWait);
   welcome14Dismiss();
  }

@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..')+'/',storage=new Map();
+const events={};
+const doc={baseURI:'https://cat.local/',readyState:'complete',documentElement:{lang:'ko',dataset:{}},head:{append(){}},body:null,querySelector(){return null},querySelectorAll(){return []},getElementById(){return null},addEventListener(k,fn){events[k]=fn},dispatchEvent(e){if(events[e.type])events[e.type](e)},createElement(){return {id:'',style:{},textContent:'',setAttribute(){}}},activeElement:null,createTreeWalker(){return {nextNode(){return null}}}};
+let requests=[];
+const fetch=async url=>{let rel=new URL(url).pathname.replace(/^\//,'');requests.push(rel);let file=path.join(root,rel);const ok=fs.existsSync(file);return {ok,status:ok?200:404,json:async()=>JSON.parse(fs.readFileSync(file,'utf8'))}};
+const c={window:{},document:doc,navigator:{language:'ko-KR'},location:{href:'https://cat.local/?lang=ko',protocol:'https:'},localStorage:{getItem:k=>storage.get(k)||'',setItem:(k,v)=>storage.set(k,v)},fetch,AbortController,setTimeout,clearTimeout,URL,CustomEvent:class{constructor(n,o){this.type=n;this.detail=o?.detail}},NodeFilter:{SHOW_TEXT:4},console,MutationObserver:undefined};c.window=c.window;
+vm.createContext(c);vm.runInContext(fs.readFileSync(root+'locales/i18n.js','utf8'),c);
+(async()=>{
+ const i=c.window.__catI18n;await i.ready;
+ assert.equal(i.current,'ko');assert(i.loadedLocales.includes('ko'));
+ assert(!requests.some(x=>x.startsWith('locales/ja/')));
+ assert(!requests.some(x=>x.startsWith('locales/en/')));
+ assert.equal(i.card(1,'name'),'먹잇감 덮치기');
+ assert(i.t('settings','languageNotice','').includes('한국어'));
+ assert.equal(await i.set('ja'),true);assert.equal(i.current,'ja');
+ assert.equal(i.card(1,'name'),'獲物に飛びつく');
+ assert.equal(await i.set('en'),true);assert.equal(i.card(1,'name'),'Pouncing Hunter');
+ assert.equal(await i.set('zh-TW'),true);assert.equal(i.current,'zh-TW');
+ assert.equal(i.uiText('ui.home.011'),'開始洗牌　✦');
+ assert.equal(await i.set('ko'),true);assert.equal(i.card(1,'name'),'먹잇감 덮치기');
+ assert.equal(new Set(requests).size,requests.length,'switch back does not duplicate downloads');
+ console.log('PASS: selected-Korean-only initial load, deferred JA/EN, four-way roundtrip, translations, no refetch');
+})().catch(e=>{console.error(e);process.exitCode=1});

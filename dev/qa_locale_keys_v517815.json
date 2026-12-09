@@ -1,0 +1,67 @@
+{
+  "version": "V5.17.8.15",
+  "result": "PASS",
+  "counts": {
+    "ui_stable:en": 363,
+    "ui_stable:ja": 363,
+    "ui_stable:ko": 363,
+    "mapped_ui_keys": 364,
+    "literal_calls": 237,
+    "system_ns:en": 9,
+    "system_ns:ja": 9,
+    "system_ns:ko": 9,
+    "common:en": 75,
+    "common:ja": 75,
+    "common:ko": 75,
+    "mailbox_ui:en": 29,
+    "mailbox_ui:ja": 29,
+    "mailbox_ui:ko": 29,
+    "install:en": 52,
+    "install:ja": 52,
+    "install:ko": 52,
+    "cards:ja": 63,
+    "cards:ko": 63,
+    "mail:ja": 766,
+    "mail:ko": 766
+  },
+  "checkedLanguages": [
+    "en",
+    "ja",
+    "ko"
+  ],
+  "errors": [],
+  "warnings": [],
+  "sourceLiteralCallSamples": [
+    {
+      "source": "src/game.js",
+      "section": "首頁",
+      "key": "探索方向，可選填"
+    },
+    {
+      "source": "src/game.js",
+      "section": "首頁",
+      "key": "✧ 探索方向"
+    },
+    {
+      "source": "src/game.js",
+      "section": "首頁",
+      "key": "選填・協助聚焦"
+    },
+    {
+      "source": "src/game.js",
+      "section": "首頁",
+      "key": "不指定・自由探索"
+    },
+    {
+      "source": "src/game.js",
+      "section": "網頁資訊",
+      "key": "網頁描述"
+    }
+  ],
+  "rules": [
+    "Every zh-TW ui_stable ID must exist in en/ja/ko",
+    "Each legacy UI section/key maps to a stable ID and matching localized value",
+    "All static ui58 source calls must exist in legacy map",
+    "All system/common/mailbox/install keys and card/mail IDs are present"
+  ]
+}

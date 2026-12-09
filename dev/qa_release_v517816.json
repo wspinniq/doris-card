@@ -1,0 +1,54 @@
+{
+  "version": "V5.17.8.16",
+  "base": "V5.17.8.15",
+  "status": "PASS",
+  "qa": {
+    "staticAndNode": "25/25",
+    "EnglishJapaneseKoreanScreens": "78/78",
+    "mobileAndLocaleLoading": "55/55"
+  },
+  "baselineStartup": {
+    "version": "V5.17.8.16",
+    "baselineVersion": "V5.17.8.15",
+    "baselineJSONRequests": 44,
+    "baselineRawJSONBytes": 3805496,
+    "selectedStartup": {
+      "zh-TW": {
+        "jsonRequests": 11,
+        "rawBytes": 741922,
+        "savedRequestCount": 33,
+        "rawBytesDelta": 3063574
+      },
+      "en": {
+        "jsonRequests": 19,
+        "rawBytes": 1136610,
+        "savedRequestCount": 25,
+        "rawBytesDelta": 2668886
+      },
+      "ja": {
+        "jsonRequests": 23,
+        "rawBytes": 2060072,
+        "savedRequestCount": 21,
+        "rawBytesDelta": 1745424
+      },
+      "ko": {
+        "jsonRequests": 23,
+        "rawBytes": 2091630,
+        "savedRequestCount": 21,
+        "rawBytesDelta": 1713866
+      }
+    },
+    "notes": [
+      "File-size sums are uncompressed original JSON, not bandwidth or measured timing",
+      "Network caching and HTTP compression may change actual transfers"
+    ]
+  },
+  "sourceContentUnchanged": 38,
+  "filesPreserved": 280,
+  "currentFileCount": 298,
+  "limitations": [
+    "Static Service Worker mock tests; not physical PWA upgrade",
+    "Chromium browser simulation is not iPhone Safari",
+    "Measured network/launch speed varies; resource byte figures are uncompressed static JSON sums, not observed transfer bytes"
+  ]
+}

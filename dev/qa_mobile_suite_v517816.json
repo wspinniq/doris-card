@@ -1,0 +1,489 @@
+{
+  "version": "V5.17.8.16",
+  "status": "PASS",
+  "dateUTC": "2026-12-09T13:35:34.399455+00:00",
+  "passed": 25,
+  "total": 25,
+  "steps": [
+    {
+      "check": "Localized IDs and Chinese markup guard",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_locale_keys_v517815.py",
+      "logTail": "KEY AUDIT PASS stable 363 legacy 364 literal calls 237 errors 0\n"
+    },
+    {
+      "check": "Negative guard mutations (5 missing-translation scenarios)",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_locale_guard_selftest_v517815.py",
+      "logTail": "PASS missing KO UI stable ID is rejected\nPASS missing JA alias translation is rejected\nPASS KO raw Chinese sentence is rejected\nPASS new unregistered source UI text is rejected\nPASS new hardcoded Chinese HTML text is rejected\nNEGATIVE-GATE TEST PASS 5/5\n"
+    },
+    {
+      "check": "Case-sensitive real asset manifest",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_asset_map_v517816.py",
+      "logTail": "PASS all 63 case-sensitive cards exist\nPASS ten main covers exist\nPASS all cataloged sound sources exist\nPASS all card stems exactly mapped\nPASS all offline asset paths exist\nPASS image map and offline pack cover identical images\nPASS all essential service-worker cache URLs exist\nPASS SW does not eagerly cache every card image\nPASS all 31 sound stems registered\nPASS known optional missing function icon never probes\nRESULT 10 / 10\n"
+    },
+    {
+      "check": "Original vs optimized startup resource budget",
+      "passed": true,
+      "command": "/opt/pyvenv/bin/python dev/qa_startup_budget_v517816.py",
+      "logTail": "PASS theoretical startup JSON requests: 44 baseline → [('zh-TW', 11), ('en', 19), ('ja', 23), ('ko', 23)]\nUncompressed JSON approx MiB: {'zh-TW': 0.71, 'en': 1.08, 'ja': 1.96, 'ko': 1.99}\n"
+    },
+    {
+      "check": "Lazy i18n / language switches",
+      "passed": true,
+      "command": "node dev/qa_lazy_i18n_v517816.cjs",
+      "logTail": "PASS: selected-Korean-only initial load, deferred JA/EN, four-way roundtrip, translations, no refetch\n"
+    },
+    {
+      "check": "Lazy selected-language reading / guide",
+      "passed": true,
+      "command": "node dev/qa_lazy_content_v517816.cjs",
+      "logTail": "PASS: lazy Korean game content, 63 IDs, Japanese on-demand, no initial EN/JA payload\n"
+    },
+    {
+      "check": "Service Worker offline and failure scenarios",
+      "passed": true,
+      "command": "node dev/qa_sw_loading_v517816.cjs",
+      "logTail": "PASS: small shell 34, cache-first, opt-in Korean+art offline 120, exact progress, missing-core install fails\n[Cat SW] shell: ./locales/zh-TW/cards.json Error: Offline resource HTTP 404: ./locales/zh-TW/cards.json\n    at cacheFile (evalmachine.<anonymous>:29:50)\n    at async worker (evalmachine.<anonymous>:39:89)\n    at async Promise.all (index 2)\n    at async precacheShell (evalmachine.<anonymous>:41:2)\n    at async waitForActual (node:assert:566:5)\n    at async Function.rejects (node:assert:687:25)\n    at async /mnt/data/working_v517816/doris-main/dev/qa_sw_loading_v517816.cjs:51:2\n"
+    },
+    {
+      "check": "Player content preserved",
+      "passed": true,
+      "command": "node dev/qa_ko_full_v517813.cjs",
+      "logTail": "PASS 6 full Korean contexts, restoration of Chinese after switching\n"
+    },
+    {
+      "check": "Reading restoration and per-context completeness",
+      "passed": true,
+      "command": "node dev/qa_ko_reading_v517812.cjs",
+      "logTail": "PASS 5 full new contexts, 6 residual fallback, restore Chinese\n"
+    },
+    {
+      "check": "DOM translation and source text preservation",
+      "passed": true,
+      "command": "node dev/qa_ko_dom_v517816.cjs",
+      "logTail": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs\n"
+    },
+    {
+      "check": "PWA language preference",
+      "passed": true,
+      "command": "node dev/qa_ko_pwa_lang_vm.cjs",
+      "logTail": "PASS PWA standalone relaunch preserves changed locale over manifest launch language\n"
+    },
+    {
+      "check": "Install page language",
+      "passed": true,
+      "command": "node dev/qa_ko_install_vm.cjs",
+      "logTail": "PASS Korean install page locale, ja/en/zh fallback and manifest selection\n"
+    },
+    {
+      "check": "Installed app prompt",
+      "passed": true,
+      "command": "node dev/qa_install_vm.cjs",
+      "logTail": "install i18n UNIT PASS\n"
+    },
+    {
+      "check": "JavaScript syntax src/asset-map.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/asset-map.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/backup-panel.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/backup-panel.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/content-boot.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/content-boot.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/game.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/game.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/loading-manager.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/loading-manager.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/mailbox.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/mailbox.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/notify.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/notify.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax src/stars.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/src/stars.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax locales/i18n.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/locales/i18n.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax locales/install-i18n.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/locales/install-i18n.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax sw.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/sw.js",
+      "logTail": ""
+    },
+    {
+      "check": "JavaScript syntax pwa-install.js",
+      "passed": true,
+      "command": "node --check /mnt/data/working_v517816/doris-main/pwa-install.js",
+      "logTail": ""
+    }
+  ],
+  "subreports": {
+    "qa_mobile_loading_v517816.json": {
+      "version": "V5.17.8.16",
+      "checks": [
+        {
+          "name": "zh-TW startup ready",
+          "passed": true,
+          "detail": "setup"
+        },
+        {
+          "name": "zh-TW correct reading overlay",
+          "passed": true,
+          "detail": "{'active': 'zh-TW', 'loaded': {'ja': False, 'ko': False}, 'pending': []}"
+        },
+        {
+          "name": "zh-TW selected locale only initially",
+          "passed": true,
+          "detail": "32"
+        },
+        {
+          "name": "zh-TW progress finished",
+          "passed": true,
+          "detail": "{'done': 11, 'total': 11, 'failed': 0, 'active': False}"
+        },
+        {
+          "name": "zh-TW no JavaScript errors",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "zh-TW no critical 404",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "zh-TW no unsolicited sound download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zh-TW settings offline button",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zh-TW one-card result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zh-TW lazy language switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zh-TW card IDs survive locale switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zh-TW newly selected loaded on demand",
+          "passed": true,
+          "detail": "['zh-TW', 'en']"
+        },
+        {
+          "name": "zh-TW still no runtime errors after switching",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "en startup ready",
+          "passed": true,
+          "detail": "setup"
+        },
+        {
+          "name": "en correct reading overlay",
+          "passed": true,
+          "detail": "{'active': 'zh-TW', 'loaded': {'ja': False, 'ko': False}, 'pending': []}"
+        },
+        {
+          "name": "en selected locale only initially",
+          "passed": true,
+          "detail": "40"
+        },
+        {
+          "name": "en progress finished",
+          "passed": true,
+          "detail": "{'done': 19, 'total': 19, 'failed': 0, 'active': False}"
+        },
+        {
+          "name": "en no JavaScript errors",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "en no critical 404",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "en no unsolicited sound download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "en settings offline button",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "en one-card result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "en lazy language switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "en card IDs survive locale switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "en newly selected loaded on demand",
+          "passed": true,
+          "detail": "['zh-TW', 'en', 'ko']"
+        },
+        {
+          "name": "en still no runtime errors after switching",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ja startup ready",
+          "passed": true,
+          "detail": "setup"
+        },
+        {
+          "name": "ja correct reading overlay",
+          "passed": true,
+          "detail": "{'active': 'ja', 'loaded': {'ja': True, 'ko': False}, 'pending': []}"
+        },
+        {
+          "name": "ja selected locale only initially",
+          "passed": true,
+          "detail": "44"
+        },
+        {
+          "name": "ja progress finished",
+          "passed": true,
+          "detail": "{'done': 23, 'total': 23, 'failed': 0, 'active': False}"
+        },
+        {
+          "name": "ja no JavaScript errors",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ja no critical 404",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ja no unsolicited sound download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ja settings offline button",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ja one-card result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ja lazy language switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ja card IDs survive locale switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ja newly selected loaded on demand",
+          "passed": true,
+          "detail": "['zh-TW', 'ja', 'en']"
+        },
+        {
+          "name": "ja still no runtime errors after switching",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ko startup ready",
+          "passed": true,
+          "detail": "setup"
+        },
+        {
+          "name": "ko correct reading overlay",
+          "passed": true,
+          "detail": "{'active': 'ko', 'loaded': {'ja': False, 'ko': True}, 'pending': []}"
+        },
+        {
+          "name": "ko selected locale only initially",
+          "passed": true,
+          "detail": "44"
+        },
+        {
+          "name": "ko progress finished",
+          "passed": true,
+          "detail": "{'done': 23, 'total': 23, 'failed': 0, 'active': False}"
+        },
+        {
+          "name": "ko no JavaScript errors",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ko no critical 404",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "ko no unsolicited sound download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ko settings offline button",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ko one-card result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ko lazy language switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ko card IDs survive locale switch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ko newly selected loaded on demand",
+          "passed": true,
+          "detail": "['zh-TW', 'ko', 'en']"
+        },
+        {
+          "name": "ko still no runtime errors after switching",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile emulation does not automatically prefetch all 63 card images",
+          "passed": true,
+          "detail": "{'total': 63, 'ready': 0, 'missing': 0, 'pending': 0, 'active': 0, 'queued': 0, 'maxConcurrent': 2, 'decodedRetained': 0, 'backgroundStarted': False, 'dataSaver': False}"
+        },
+        {
+          "name": "mobile image queue stays empty before drawing",
+          "passed": true,
+          "detail": "{'total': 63, 'ready': 0, 'missing': 0, 'pending': 0, 'active': 0, 'queued': 0, 'maxConcurrent': 2, 'decodedRetained': 0, 'backgroundStarted': False, 'dataSaver': False}"
+        },
+        {
+          "name": "failed language resource retains existing locale",
+          "passed": true,
+          "detail": "{'before': 'zh-TW', 'after': 'zh-TW', 'ok': False}"
+        }
+      ],
+      "passed": 55,
+      "total": 55,
+      "status": "PASS",
+      "limits": [
+        "Chromium local HTTP and blocked service-workers; no native iOS Safari testing",
+        "Run dedicated Service Worker test for offline pack and update flow"
+      ]
+    },
+    "qa_startup_budget_v517816.json": {
+      "version": "V5.17.8.16",
+      "baselineVersion": "V5.17.8.15",
+      "baselineJSONRequests": 44,
+      "baselineRawJSONBytes": 3805496,
+      "selectedStartup": {
+        "zh-TW": {
+          "jsonRequests": 11,
+          "rawBytes": 741922,
+          "savedRequestCount": 33,
+          "rawBytesDelta": 3063574
+        },
+        "en": {
+          "jsonRequests": 19,
+          "rawBytes": 1136610,
+          "savedRequestCount": 25,
+          "rawBytesDelta": 2668886
+        },
+        "ja": {
+          "jsonRequests": 23,
+          "rawBytes": 2060072,
+          "savedRequestCount": 21,
+          "rawBytesDelta": 1745424
+        },
+        "ko": {
+          "jsonRequests": 23,
+          "rawBytes": 2091630,
+          "savedRequestCount": 21,
+          "rawBytesDelta": 1713866
+        }
+      },
+      "notes": [
+        "File-size sums are uncompressed original JSON, not bandwidth or measured timing",
+        "Network caching and HTTP compression may change actual transfers"
+      ]
+    }
+  },
+  "limitations": [
+    "PWA installation/cache-upgrade tests use a Service Worker mock (browser SW is disabled in sandbox)",
+    "Chromium is not physical iPhone Safari; needs manual device and GitHub Pages QA",
+    "Performance reduction derived from startup request graphs and uncompressed bytes, not measured mobile connection speed"
+  ]
+}
