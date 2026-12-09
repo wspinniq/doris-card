@@ -1,0 +1,213 @@
+{
+  "locale": "ko",
+  "version": "5.17.8.14",
+  "namespaces": {
+    "backup": {
+      "title": "전체 보관함 백업",
+      "help": "게임 데이터는 현재 브라우저(로컬)에 저장됩니다. 기기 변경, 재설치 또는 사이트 데이터 삭제 전에 반드시 전체 백업을 내보내 주세요.",
+      "note": "마음 통조림과 고양이 편지가 포함됩니다. JSON 파일은 암호화되어 있지 않으니 안전하게 보관해 주세요. 가져오기 시 기존 데이터를 지우지 않고 기록을 병합합니다.",
+      "export": "↓ 전체 보관함 내보내기",
+      "import": "↑ 전체 보관함 가져오기",
+      "preparing": "백업을 정리하는 중…",
+      "checking": "백업을 확인하는 중…",
+      "ready": "백업 다운로드가 준비되었어요: 편지 {letters}통, 마음 통조림 {moods}개.",
+      "starWarning": " 주의: 별빛 기록을 이번 백업에 포함하지 못했어요. 로컬 저장 권한을 확인해 주세요.",
+      "exportFailed": "백업 실패: {reason}",
+      "importFailed": "가져오기 실패: {reason}",
+      "mailMerged": "우체통에 백업 편지 {count}통을 병합했어요.",
+      "starMerged": "별빛 기록도 함께 병합되었어요.",
+      "starMergeFailed": "별빛 기록을 가져오지 못했어요: {reason}",
+      "moodMerged": "마음 통조림도 함께 병합되었어요.",
+      "moodMergeFailed": "하지만 마음 통조림을 가져오지 못했어요: {reason}",
+      "moodUnavailable": "현재 버전에서는 마음 통조림을 처리할 수 없어요. 기존 보관함의 가져오기 기능을 이용해 주세요.",
+      "themeRestored": "화면 색상 테마가 복원되었어요.",
+      "audioRestored": "효과음 설정이 복원되었어요.",
+      "languageRestored": "언어 설정이 복원되었어요.",
+      "saveFailed": "수신 기록을 저장할 수 없어요: {reason}",
+      "readFailed": "우체통을 일시적으로 불러올 수 없어요: {reason}",
+      "markReadFailed": "편지 개봉 상태를 저장하지 못했어요. 로컬 저장 권한을 확인해 주세요.",
+      "catalogFailed": "편지 데이터베이스가 로드되지 않았어요. mail_content.json 파일이 index.html과 함께 배포되었는지 확인해 주세요.",
+      "catalogLoading": "편지 데이터베이스 불러오는 중",
+      "genericReason": "파일 형식과 로컬 저장 권한을 확인해 주세요."
+    },
+    "stars": {
+      "title": "별빛 기념첩",
+      "intro": "어떤 날들은 이 냥이가 대신 기억해 둘게요.\n문득 떠오를 때 다시 펼쳐 보면 돼요.",
+      "loading": "고양이가 모아 둔 별빛을 정리하고 있어요…",
+      "unavailable": "별빛 데이터를 일시적으로 불러올 수 없어요",
+      "categoriesLabel": "수집한 별빛 분류",
+      "collected": "수집 완료",
+      "collectedOn": "{date}에 수집함",
+      "emptyTitle": "지금 창가는 아주 고요해요",
+      "emptyText": "아직 특별히 간직할 이야기가 없어요.\n쉬어 가도, 카드를 뽑아도, 그저 잠시 머물다 가도 모두 좋아요.",
+      "footnote": "이 기념품들은 당신의 기기에 저장되며, 전체 백업에도 함께 보관됩니다. 남기지 못한 이야기는 일부러 쫓지 않아도 괜찮아요.",
+      "fallbackWarning": "내장 업적 데이터를 임시로 불러왔어요. achievements.json 파일이 배포되었는지 확인해 주세요.",
+      "storageWarning": "별빛 기록을 저장할 수 없어요. 브라우저에서 로컬 저장을 허용했는지 확인해 주세요.",
+      "genericWarning": "별빛 기록을 일시적으로 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+      "category.all": "전체",
+      "category.oracle": "오라클과 직관",
+      "category.mood": "마음 통조림",
+      "category.mail": "고양이 우체통",
+      "category.time": "동행과 시간",
+      "category.memory": "수집과 비밀"
+    },
+    "pwa": {
+      "menu": "휴대폰 홈 화면에 추가",
+      "settingsTitle": "휴대폰 바탕화면 바로가기",
+      "settingsDescription": "냥이를 찾고 싶을 때 휴대폰 홈 화면 아이콘만 가볍게 누르면 바로 돌아올 수 있어요. 설치하지 않아도 이용에는 전혀 지장이 없어요.",
+      "settingsButton": "⌂ 휴대폰 홈 화면에 추가",
+      "close": "닫기",
+      "heading": "노르웨이 고양이를 바탕화면으로 데려오기",
+      "description": "필요할 때마다 가볍게 한 번만 누르면 이 냥이를 만날 수 있어요.",
+      "tip": "냥이의 작은 안내: 예전에 Safari나 다른 브라우저에 마음 통조림과 편지를 저장했다면, 홈 화면에 설치한 앱은 저장 공간이 따로일 수 있어요. 먼저 기존 브라우저에서 ‘전체 보관함 백업’을 내려받고, 홈 화면 앱에서 가져와 주세요.",
+      "done": "완료",
+      "ok": "알겠어요",
+      "installHome": "홈 화면에 설치",
+      "installCat": "노르웨이 고양이 설치",
+      "noPrompt": "현재 시스템 설치 안내가 표시되지 않아요. 브라우저 메뉴에서 홈 화면에 추가해 주세요.",
+      "accepted": "설치가 수락되었어요. 시스템 안내에 따라 완료해 주세요.",
+      "declined": "이번에는 설치하지 않았어요. 필요할 때 언제든 브라우저 메뉴에서 추가할 수 있어요.",
+      "promptFailed": "시스템 설치 안내를 열 수 없어요. 브라우저 메뉴에서 홈 화면에 추가해 주세요.",
+      "step.installed": "바탕화면 바로가기가 활성화되었어요. 이제 이 아이콘으로 언제든 냥이를 찾아올 수 있어요.",
+      "step.local1": "이 미리보기는 로컬 HTML 파일로 열려 있어요.",
+      "step.local2": "먼저 index.html, manifest.webmanifest, pwa-install.js, pwa-install.css, sw.js 및 assets/icons를 GitHub Pages에 업로드해 주세요.",
+      "step.local3": "휴대폰에서 정식 HTTPS 주소를 연 다음, 게임 내에서 '홈 화면에 추가'를 선택해 주세요.",
+      "step.ios1": "iPhone / iPad의 Safari로 게임 주소를 열어 주세요.",
+      "step.ios2": "Safari의 공유 버튼(네모 위 화살표)을 누른 뒤 '홈 화면에 추가'를 찾아 선택해 주세요.",
+      "step.ios3": "기기 버전에 따라 '웹 앱으로 열기'를 선택한 후 '추가'를 눌러 주세요.",
+      "step.androidPrompt1": "아래의 '홈 화면에 설치'를 눌러 주세요.",
+      "step.androidPrompt2": "Android 시스템 확인 창에서 '설치' 또는 '추가'를 선택해 주세요.",
+      "step.android1": "휴대폰 Chrome 브라우저에서 이 게임 페이지를 열어 주세요.",
+      "step.android2": "오른쪽 상단의 '⋮' 브라우저 메뉴를 눌러 주세요.",
+      "step.android3": "'앱 설치' 또는 '홈 화면에 추가'를 선택한 뒤 화면 안내에 따라 완료해 주세요.",
+      "step.desktop": "아래 버튼을 눌러 브라우저의 설치 확인 창을 열어 주세요.",
+      "step.other1": "Chrome, Edge 또는 Safari의 브라우저 메뉴에서 '앱 설치 / 홈 화면에 추가'를 찾아 선택해 주세요.",
+      "step.other2": "LINE, Facebook 등의 인앱 브라우저로 접속하셨다면, 먼저 휴대폰의 Chrome 또는 Safari로 게임 주소를 열어 주세요."
+    },
+    "errors": {
+      "generic": "작업을 완료하지 못했어요. 파일과 브라우저 저장 권한을 확인해 주세요.",
+      "storage": "브라우저에 데이터를 저장할 수 없어요. 사이트 저장 권한을 확인해 주세요.",
+      "backup": "백업 파일을 읽을 수 없어 기존 보관 기록은 변경되지 않았어요.",
+      "mail": "고양이 우체통을 일시적으로 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+      "stars": "별빛 기념첩을 일시적으로 불러올 수 없어요. 잠시 후 다시 시도해 주세요."
+    },
+    "achievements": {
+      "first_reading": {
+        "title": "첫 만남",
+        "description": "처음으로 오라클 해석을 마쳤어요. 냥이가 오늘 찾아온 순간을 기억해 둘게요."
+      },
+      "wind_listener": {
+        "title": "바람의 경청자",
+        "description": "바람의 속삭임이 누적 10번 불어왔어요."
+      },
+      "curious_cat_eye": {
+        "title": "호기심 가득한 고양이 눈",
+        "description": "한 번의 카드 펼침에서 서로 다른 앞면 카드를 최소 7장 이상 보았어요."
+      },
+      "card_explorer_10": {
+        "title": "오라클 입문자",
+        "description": "해석을 완료하며 누적 10장의 서로 다른 카드를 만났어요."
+      },
+      "card_explorer_30": {
+        "title": "별무리 수집가",
+        "description": "해석을 완료하며 누적 30장의 서로 다른 카드를 만났어요."
+      },
+      "familiar_card": {
+        "title": "운명의 오랜 친구",
+        "description": "한 장의 카드가 서로 다른 전체 리딩에서 당신과 세 번 마주쳤어요."
+      },
+      "three_spreads": {
+        "title": "팔방미인 점술가",
+        "description": "1장, 3장, 5장 스프레드를 모두 한 번 이상 완료했어요."
+      },
+      "first_can": {
+        "title": "첫 번째 작은 속마음",
+        "description": "첫 번째 소소한 마음을 캔 속에 조심스레 담아 두었어요."
+      },
+      "five_cans": {
+        "title": "마음 수집가",
+        "description": "누적 5개의 마음 통조림을 작성했어요."
+      },
+      "fifteen_cans": {
+        "title": "이야기가 가득 담긴 캔",
+        "description": "누적 15개의 마음 통조림을 작성했어요."
+      },
+      "five_mood_days": {
+        "title": "일상의 관찰자",
+        "description": "서로 다른 5일 동안 마음 통조림을 남겼어요."
+      },
+      "first_cat_mail": {
+        "title": "창가의 첫 번째 편지",
+        "description": "고양이가 보내온 첫 번째 편지를 받았어요."
+      },
+      "first_opened_mail": {
+        "title": "고양이 발바닥 편지 개봉사",
+        "description": "고양이가 보내온 편지를 처음으로 직접 열어 보았어요."
+      },
+      "cat_pen_pal": {
+        "title": "고양이의 펜팔 친구",
+        "description": "고양이로부터 서로 다른 편지 10통을 누적 수신했어요."
+      },
+      "starlight_receiver": {
+        "title": "별빛 수신인",
+        "description": "고양이로부터 서로 다른 편지 30통을 누적 수신했어요."
+      },
+      "three_mail_types": {
+        "title": "고양이의 마음 지기",
+        "description": "일상, 안부, 기념 세 가지 유형의 편지를 모두 받아 보았어요."
+      },
+      "christmas_star": {
+        "title": "겨울밤의 작은 별",
+        "description": "12월 25일 크리스마스 특별 편지를 받았어요."
+      },
+      "seven_days": {
+        "title": "7일의 약속",
+        "description": "고양이와 알고 지낸 지 7일이 되었어요."
+      },
+      "thirty_days": {
+        "title": "달빛 아래의 친구",
+        "description": "고양이와 알고 지낸 지 30일이 되었어요."
+      },
+      "hundred_days": {
+        "title": "백 일의 동행",
+        "description": "고양이와 알고 지낸 지 100일이 되었어요."
+      },
+      "year_together": {
+        "title": "사계절의 발걸음",
+        "description": "고양이와 알고 지낸 지 365일이 되었어요."
+      },
+      "memory_guardian": {
+        "title": "추억 수호자",
+        "description": "처음으로 전체 기록 백업 다운로드를 실행했어요."
+      },
+      "star_collector_5": {
+        "title": "별을 줍는 여행자",
+        "description": "다른 별빛 업적을 5개 이상 수집했어요."
+      },
+      "star_collector_15": {
+        "title": "은하수 산책자",
+        "description": "다른 별빛 업적을 15개 이상 수집했어요."
+      }
+    },
+    "audio": {
+      "disabled": "효과음이 꺼져 있어 백그라운드에서 효과음을 다운로드하지 않아요.",
+      "preparing": "효과음 준비 중: {ready}개 완료 (확인됨 {checked}/{total})",
+      "partial": "효과음 {ready}/{total}개 준비 완료; 나머지는 9527 개발자 모드에서 확인 및 재시도할 수 있어요.",
+      "complete": "효과음 {ready}/{total}개 준비 완료. 누르면 바로 재생돼요."
+    },
+    "settings": {
+      "languageTitle": "언어 / Language",
+      "languageNotice": "繁體中文、英文與日文皆可閱讀卡牌解說、占卜內容及貓咪信件。日文已完成初譯，仍待母語者與實機驗收；你親自寫下的文字不會被翻譯。",
+      "languageRecordNotice": "切換語言不會重新抽牌、重新寄信，也不會改變原有的收信日期。"
+    },
+    "install": {
+      "androidNoteStatic": "Android 설치 안내는 브라우저에서 제공됩니다. 안내가 나타나지 않더라도 페이지 맨 아래의 \"게임 시작\" 버튼을 눌러 게임으로 이동한 뒤, 게임 메뉴에서 수동으로 설치할 수 있어요.",
+      "footerCopyright": "© 노르웨이 고양이 직관 오라클 카드"
+    },
+    "startup": {
+      "title": "고양이가 책장을 정리하고 있어요",
+      "message": "게임에 필요한 글을 모두 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요. 오프라인에서 사용하려면 먼저 온라인으로 새 버전을 한 번 열어 주세요.",
+      "retry": "다시 불러오기"
+    }
+  }
+}
