@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..')+'/';
+const el={textContent:''};const doc={baseURI:'https://cat.local/',documentElement:{lang:'ko',dataset:{}},body:{appendChild(s){queueMicrotask(()=>s.onload())}},getElementById(){return el},createElement(){return {set src(v){this.url=v},set async(v){},setAttribute(){},style:{},append(){}}},dispatchEvent() {}};
+const fetch=async u=>{let rel=new URL(u).pathname.slice(1);let file=path.join(root,rel);return {ok:fs.existsSync(file),status:fs.existsSync(file)?200:404,json:async()=>JSON.parse(fs.readFileSync(file,'utf8'))}};
+const c={window:{__catI18n:{current:'ko',has:()=>false}},document:doc,URL,fetch,console,CustomEvent:class{constructor(n,o){this.detail=o?.detail}},};vm.createContext(c);
+vm.runInContext(fs.readFileSync(root+'src/content-boot.js','utf8'),c);
+(async()=>{await c.window.__catContentStartup;
+ assert.equal(doc.documentElement.dataset.catContentReady,'true');const content=c.window.__catContent;
+ assert(content?.readingKo?.len50Cards?.['0']?.name==='기사');
+ assert(content.guideKo.third.outcome.text.includes('{s}'));
+ const locale=c.window.__catReadingLocale;assert.equal(locale.apply('ko'),'ko');assert.equal(content.reading.len50Cards[0].name,'기사');
+ assert.equal(locale.apply('zh-TW'),'zh-TW');assert.equal(content.reading.len50Cards[0].name,'騎士');
+ assert.equal(locale.apply('ja'),'ja');assert.equal(content.reading.len50Cards[0].name,'騎士');
+ assert.equal(locale.apply('ko'),'ko');assert.equal(content.reading.guide38FirstPrompts['3'][0].includes('가장'),true);
+ assert.equal(locale.completeness.ko.translated,6431);
+ console.log('PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source');
+})().catch(e=>{console.error(e);process.exit(1)});

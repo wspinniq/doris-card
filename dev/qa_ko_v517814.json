@@ -1,0 +1,324 @@
+{
+  "version": "V5.17.8.14",
+  "sourceVersion": "V5.17.8.13",
+  "reviewScope": "十五個韓文 JSON、所有文字葉節點；逐句修訂集中於確定的問題與重複樣式",
+  "changeEvents": 613,
+  "uniqueModifiedFields": 564,
+  "uniqueModificationsIgnoringUITriplets": 511,
+  "changedByCategory": {
+    "術語：心情罐頭": 91,
+    "術語：貓貓祕典": 15,
+    "韓文標點與排版": 119,
+    "UI 文法與在地化": 46,
+    "同步 UI 多版本辭庫": 92,
+    "占卜術語統一": 2,
+    "角色口語：自稱": 24,
+    "韓文拼寫：語尾": 5,
+    "占卜解讀逐句潤稿": 34,
+    "信件語氣：避免重複自稱": 69,
+    "信件語意與韓語敘事潤飾": 27,
+    "信件標題韓語潤稿": 43,
+    "同步信件標題": 43,
+    "系統提示文案潤飾": 3
+  },
+  "changedByFile": {
+    "locales/ko/backup.json": 2,
+    "locales/ko/common.json": 3,
+    "locales/ko/install.json": 1,
+    "locales/ko/system.json": 13,
+    "locales/ko/ui.json": 102,
+    "locales/ko/ui_defaults.json": 102,
+    "locales/ko/ui_stable.json": 102,
+    "locales/ko/guide_extras.json": 2,
+    "locales/ko/reading.json": 71,
+    "locales/ko/reading_glue.json": 31,
+    "locales/ko/labels.json": 2,
+    "locales/ko/mail.json": 139,
+    "locales/ko/mail_titles.json": 43
+  },
+  "coverage": {
+    "reading": 6431,
+    "mail": 766,
+    "cards": 63
+  },
+  "checks": {
+    "leaf_paths_backup.json": {
+      "pass": true,
+      "detail": "6 -> 6"
+    },
+    "leaf_paths_cards.json": {
+      "pass": true,
+      "detail": "694 -> 694"
+    },
+    "leaf_paths_common.json": {
+      "pass": true,
+      "detail": "76 -> 76"
+    },
+    "leaf_paths_guide_extras.json": {
+      "pass": true,
+      "detail": "75 -> 75"
+    },
+    "leaf_paths_install.json": {
+      "pass": true,
+      "detail": "53 -> 53"
+    },
+    "leaf_paths_labels.json": {
+      "pass": true,
+      "detail": "102 -> 102"
+    },
+    "leaf_paths_mail.json": {
+      "pass": true,
+      "detail": "1533 -> 1533"
+    },
+    "leaf_paths_mail_titles.json": {
+      "pass": true,
+      "detail": "767 -> 767"
+    },
+    "leaf_paths_mailbox_ui.json": {
+      "pass": true,
+      "detail": "30 -> 30"
+    },
+    "leaf_paths_reading.json": {
+      "pass": true,
+      "detail": "6432 -> 6432"
+    },
+    "leaf_paths_reading_glue.json": {
+      "pass": true,
+      "detail": "32 -> 32"
+    },
+    "leaf_paths_system.json": {
+      "pass": true,
+      "detail": "142 -> 142"
+    },
+    "leaf_paths_ui.json": {
+      "pass": true,
+      "detail": "481 -> 481"
+    },
+    "leaf_paths_ui_defaults.json": {
+      "pass": true,
+      "detail": "481 -> 481"
+    },
+    "leaf_paths_ui_stable.json": {
+      "pass": true,
+      "detail": "481 -> 481"
+    },
+    "no_placeholder_or_pipe_errors": {
+      "pass": true,
+      "detail": ""
+    },
+    "ui_triplet_consistent": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_backup.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_cards.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_common.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_guide_extras.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_install.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_labels.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_mail.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_mail_titles.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_mailbox_ui.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_reading.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_reading_glue.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_system.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_ui.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_ui_defaults.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "version_ui_stable.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "766_mail_title_pairs": {
+      "pass": true,
+      "detail": ""
+    },
+    "766_mail_bodies": {
+      "pass": true,
+      "detail": ""
+    },
+    "63_cards": {
+      "pass": true,
+      "detail": ""
+    },
+    "korean_reading_6431": {
+      "pass": true,
+      "detail": "count=6431"
+    },
+    "valid_json_backup.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_cards.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_common.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_guide_extras.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_install.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_labels.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_mail.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_mail_titles.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_mailbox_ui.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_reading.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_reading_glue.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_system.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_ui.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_ui_defaults.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "valid_json_ui_stable.json": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_obsolete_mood_term": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_Japanese_quote_marks": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_fullwidth_UI_spaces": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_literal_self_title": {
+      "pass": true,
+      "detail": ""
+    },
+    "corrected_SOS_title": {
+      "pass": true,
+      "detail": ""
+    },
+    "pwa_core_uris_exist": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "pwa_version_rotated": {
+      "pass": true,
+      "detail": ""
+    },
+    "corrected_UI_mood": {
+      "pass": true,
+      "detail": ""
+    },
+    "reading_CHinese_source_preserved": {
+      "pass": true,
+      "detail": ""
+    },
+    "ja_reading_preserved": {
+      "pass": true,
+      "detail": ""
+    },
+    "en_cards_preserved": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "passed": 62,
+  "total": 62,
+  "errors": [],
+  "limits": [
+    "非韓語母語者逐句全文審校",
+    "未進行 iPhone / GitHub Pages 網站現場實測"
+  ],
+  "runtimeQA": {
+    "koreanNodeTestsPassed": 10,
+    "koreanNodeTestsTotal": 10,
+    "testFiles": [
+      "qa_ko_boot_vm.cjs",
+      "qa_ko_dom_v517814.cjs",
+      "qa_ko_install_vm.cjs",
+      "qa_ko_pwa_lang_vm.cjs",
+      "qa_i18n_vm.cjs",
+      "qa_sw_vm.cjs",
+      "qa_ko_full_v517813.cjs",
+      "qa_ko_reading_v517810.cjs",
+      "qa_ko_reading_v517811.cjs",
+      "qa_ko_reading_v517812.cjs"
+    ],
+    "chromiumChecksPassed": 12,
+    "chromiumChecksTotal": 12,
+    "chromiumJavaScriptErrors": 0,
+    "browserEnvironment": "Chromium via local route, ko-KR, 320/390px, no external network, SW disabled",
+    "optionalFallbackAssetRequestsWith404": 28,
+    "realIPhonePWA": "not tested",
+    "koreanNativeHumanProofreading": "not done"
+  }
+}

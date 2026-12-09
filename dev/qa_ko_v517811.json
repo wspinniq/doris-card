@@ -1,0 +1,227 @@
+{
+  "version": "V5.17.8.11",
+  "status": "PASS",
+  "base_version": "V5.17.8.10",
+  "new_translations": 1215,
+  "prior_translated": 2499,
+  "reading_total": 6431,
+  "reading_translated": 3714,
+  "reading_pending": 2717,
+  "official_total": 10549,
+  "official_translated": 7832,
+  "groups": {
+    "_shared": 189,
+    "ambiguous": 186,
+    "other": 186,
+    "partner": 186,
+    "skills": 234,
+    "workplace": 234
+  },
+  "checks": [
+    {
+      "name": "original pending IDs count",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "all new IDs unique and from source",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "new items contain natural Korean script",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "no blank translated items",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "Chinese source leaves unchanged",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "overlay ID values match delivery exactly",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "dynamic placeholders retained",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "pipe separators retained",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "all prior translated leaves preserved",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "new overlay entries count exact",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "complete five intended contexts",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "cross-context bank additions",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "previous reading translations + new",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "mother text coverage total",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "updated ko reading metadata",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "766 Korean letters present",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "63 Korean cards present",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "Japanese resources intact",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "English resources intact",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "PWA cache version updated",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "all PWA core files exist",
+      "result": "PASS",
+      "details": "[]"
+    },
+    {
+      "name": "no duplicated PWA core resources",
+      "result": "PASS",
+      "details": "70"
+    },
+    {
+      "name": "Korean reading included in PWA cache",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "all Korean JSON and manifests parse",
+      "result": "PASS",
+      "details": "18"
+    },
+    {
+      "name": "JS syntax src/content-boot.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax src/mailbox.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax src/game.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax src/backup-panel.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax src/notify.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax src/stars.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax locales/i18n.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "JS syntax sw.js",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "name": "VM qa_ko_dom_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs\n\n"
+    },
+    {
+      "name": "VM qa_ko_boot_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source\n\n"
+    },
+    {
+      "name": "VM qa_ko_install_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean install page locale, ja/en/zh fallback and manifest selection\n\n"
+    },
+    {
+      "name": "VM qa_ko_pwa_lang_vm.cjs",
+      "result": "PASS",
+      "details": "PASS PWA standalone relaunch preserves changed locale over manifest launch language\n\n"
+    },
+    {
+      "name": "VM qa_sw_vm.cjs",
+      "result": "PASS",
+      "details": "PASS service worker atomic install (success=71 files, failed core aborts activation)\n\n"
+    },
+    {
+      "name": "VM qa_ja_dom_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Japanese DOM fallback, editor privacy, language switching, saved mail metadata\n\n"
+    },
+    {
+      "name": "VM qa_ko_reading_v517810.cjs",
+      "result": "PASS",
+      "details": "PASS Korean context reading overlays and missing-original fallback; switching restores zh-TW\n\n"
+    },
+    {
+      "name": "VM expanded Korean reading/zh fallback",
+      "result": "PASS",
+      "details": "PASS new Korean 5 contexts, shared/narrative/special banks, Chinese fallback, zh switching\n"
+    }
+  ],
+  "limitations": [
+    "AI draft; native Korean line-by-line proofread remains",
+    "Real Safari/iPhone and deployed GitHub Pages not checked",
+    "2717 texts still Chinese fallback"
+  ]
+}

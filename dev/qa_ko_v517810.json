@@ -1,0 +1,187 @@
+{
+  "version": "V5.17.8.10",
+  "status": "PASS",
+  "newly_translated": 1161,
+  "reading_translated_total": 2499,
+  "reading_total": 6431,
+  "pending": 3932,
+  "official_translated_total": 6617,
+  "official_total": 10549,
+  "tests": [
+    {
+      "test": "new translation line count",
+      "result": "PASS",
+      "detail": "1161"
+    },
+    {
+      "test": "original source IDs unique",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "all new translations actually Korean",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "all new overlays equal delivered translations",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "all original text unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "placeholders preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "pipe delimiters preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "no blank added entries",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "completed/pending exact partition",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Korean reading version metadata",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Korean reading bank counts stay intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "all previous original Korean overlay leaves preserved",
+      "result": "PASS",
+      "detail": "Legacy keys retained through in-place overlay update"
+    },
+    {
+      "test": "766 mail versions intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "63 Korean cards intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Japanese reading still present",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "all Korean and manifest JSON valid",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/content-boot.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/mailbox.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/game.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/backup-panel.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/notify.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS src/stars.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS sw.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JS locales/i18n.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "VM qa_ko_dom_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs\n "
+    },
+    {
+      "test": "VM qa_ko_boot_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source\n "
+    },
+    {
+      "test": "VM qa_ko_install_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean install page locale, ja/en/zh fallback and manifest selection\n "
+    },
+    {
+      "test": "VM qa_ko_pwa_lang_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS PWA standalone relaunch preserves changed locale over manifest launch language\n "
+    },
+    {
+      "test": "VM qa_sw_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS service worker atomic install (success=71 files, failed core aborts activation)\n "
+    },
+    {
+      "test": "VM qa_ja_dom_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Japanese DOM fallback, editor privacy, language switching, saved mail metadata\n "
+    },
+    {
+      "test": "VM Korean new reading / zh fallback",
+      "result": "PASS",
+      "detail": "PASS Korean context reading overlays and missing-original fallback; switching restores zh-TW\n "
+    },
+    {
+      "test": "PWA CORE all files exist",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "test": "PWA cache release updated",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No duplicate CORE files",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "caveats": [
+    "AI initial translation; not native-language proofread",
+    "Browser UI on real Safari/GitHub Pages not tested",
+    "Source 5093 entries not yet fully translated"
+  ]
+}

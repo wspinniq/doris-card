@@ -1,0 +1,87 @@
+{
+  "version": "5.17.8.14",
+  "environment": "Chromium via local route, ko-KR, 320/390px, no external network, SW disabled",
+  "checks": [
+    {
+      "name": "Korean locale setup",
+      "passed": true
+    },
+    {
+      "name": "localized Korean site title",
+      "passed": true
+    },
+    {
+      "name": "V5.17.8.14 runtime version",
+      "passed": true
+    },
+    {
+      "name": "four-language roundtrip",
+      "passed": true
+    },
+    {
+      "name": "draw starts",
+      "passed": true
+    },
+    {
+      "name": "one-card reading rendered",
+      "passed": true
+    },
+    {
+      "name": "card IDs preserved after switching",
+      "passed": true
+    },
+    {
+      "name": "three-card reading",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow 320px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow 390px",
+      "passed": true
+    },
+    {
+      "name": "mailbox text Korean",
+      "passed": true
+    },
+    {
+      "name": "localized contact popup",
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "javascriptErrors": [],
+  "optionalMissingAssets": [
+    "card55.jpeg",
+    "card55.jpg",
+    "card55.png",
+    "card56.jpeg",
+    "card56.jpg",
+    "card56.png",
+    "card57.jpeg",
+    "card57.jpg",
+    "card57.png",
+    "card58.PNG",
+    "cardmain05.jpeg",
+    "cardmain05.jpg",
+    "cardmain05.png",
+    "cardmain07.jpeg",
+    "cardmain07.jpg",
+    "cardmain07.png",
+    "function.GIF",
+    "function.JPEG",
+    "function.JPG",
+    "function.PNG",
+    "function.SVG",
+    "function.WEBP",
+    "function.gif",
+    "function.jpeg",
+    "function.jpg",
+    "function.png",
+    "function.svg",
+    "function.webp"
+  ]
+}

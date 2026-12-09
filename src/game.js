@@ -171,7 +171,7 @@ function ui59Effective(){
 }
 function ui58ApplyPageInfo(){
  // Version comes from the release manifest, never editable UI text.
- document.title=(window.__catI18n?.current==='ja'?'ノルウェージャンにゃんこ直感オラクルカード｜':window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.8.8');
+ document.title=(window.__catI18n?.current==='ko'?'노르웨이 고양이 직관 오라클 카드 | ':window.__catI18n?.current==='ja'?'ノルウェージャンにゃんこ直感オラクルカード｜':window.__catI18n?.current==='en'?'Norwegian Cat Oracle | ':'挪威貓貓直覺神諭卡｜')+(window.CatRelease?.version||'V5.17.8.14');
  document.querySelector('meta[name="description"]')?.setAttribute('content',ui58Text('網頁資訊','網頁描述'));
 }
 
@@ -1443,18 +1443,18 @@ function guide38Pick(pool,group,weight=()=>1){const recent=guide38History[group]
 let guide38Session=new WeakMap();
 function guide38Cache(picks){let m=guide38Session.get(picks);if(!m){m=new Map();guide38Session.set(picks,m);}return m;}
 function guide38LensScores(picks,topic){if(picks.length===5)return analyzeFive(picks,topic).lenses;return fiveLenses.map(l=>({...l,score:((fiveTopicBias[topic]||{})[l.key]||0)+picks.reduce((a,c,i)=>a+c.tags.reduce((s,t)=>s+(l.tags[t]||0),0)*(i===2?1.2:1),0)})).sort((a,b)=>b.score-a.score);}
-function guide38First(picks,topic){const mode=picks.length,ctx=guide38Scope(topic),bank=guide38Bank[ctx],cache=guide38Cache(picks),key=`${ctx}|${mode}|first`;if(cache.has(key))return cache.get(key);const scores=guide38LensScores(picks,topic);const top=scores[0].score||1;const ranked=guide38Groups.map((tags,i)=>({id:'g'+i,i,tags,score:tags.reduce((s,t)=>s+(scores.find(x=>x.key===t)?.score||0),0)/top}));const group=ctx+'|q1';const best=guide38Pick(ranked,group,o=>2+o.score*5); const q={kind:mode===5?'five-focus':'phase',bankId:ctx+'-q1-'+best.id,dimension:'intent',text:guide38FirstPrompts[mode][best.i].replace('{s}',bank.scope),options:best.tags.map((tag,i)=>({id:String(i),tag,label:(window.__catI18n?.current==='ja'?bank.lenses[tag].intent+'。':'想'+bank.lenses[tag].intent+'。'),focus:bank.lenses[tag].intent,detail:'',dimension:guide38Axis[tag]}))};cache.set(key,q);guide38Remember(group,best.id,3);return q;}
+function guide38First(picks,topic){const mode=picks.length,ctx=guide38Scope(topic),bank=guide38Bank[ctx],cache=guide38Cache(picks),key=`${ctx}|${mode}|first`;if(cache.has(key))return cache.get(key);const scores=guide38LensScores(picks,topic);const top=scores[0].score||1;const ranked=guide38Groups.map((tags,i)=>({id:'g'+i,i,tags,score:tags.reduce((s,t)=>s+(scores.find(x=>x.key===t)?.score||0),0)/top}));const group=ctx+'|q1';const best=guide38Pick(ranked,group,o=>2+o.score*5); const q={kind:mode===5?'five-focus':'phase',bankId:ctx+'-q1-'+best.id,dimension:'intent',text:guide38FirstPrompts[mode][best.i].replace('{s}',bank.scope),options:best.tags.map((tag,i)=>({id:String(i),tag,label:(window.__catI18n?.current==='ja'?bank.lenses[tag].intent+'。':window.__catI18n?.current==='ko'?bank.lenses[tag].intent+'.':'想'+bank.lenses[tag].intent+'。'),focus:bank.lenses[tag].intent,detail:'',dimension:guide38Axis[tag]}))};cache.set(key,q);guide38Remember(group,best.id,3);return q;}
 /* V5.10: the original semantic tags remain internal; finance relation lenses mean personal allocation/boundaries. */
 const scope510PersonalMoney=new Set(['money','budget','assets','security']);
 function scope510Alt(ctx,lens){
  if(!scope510PersonalMoney.has(ctx)||lens!=='relation')return guide38Alt[lens];
  const options={money:['列出自己的用錢目標','設定可承擔的財務上限','比較投入與實際需求'],budget:['把開銷依用途分類','設定每月可自由花用的額度','回頭核對每月收支是否平衡'],assets:['列出資產的使用期限','確認可動用資金與風險承受度','比較不同配置的費用與限制'],security:['列出每月必要生活費','確認緊急預備金可動用的範圍','比較保障內容與費用']}[ctx];
- const jp=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.financeAlt:null;
+ const jp=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.financeAlt:window.__catI18n?.current==='ko'?window.__catContent?.guideKo?.financeAlt:null;
  const localized=jp?.[ctx]||options;
  return {dimension:'allocation',text:jp?.text||'整理{s}時，哪個方法更貼近你的需要？',opts:localized.map((t,i)=>[['prepare','boundary','facts'][i],t,t])};
 }
 
-function guide38Second(picks,topic,first,commit=true){const ctx=guide38Scope(topic),bank=guide38Bank[ctx],lens=first?.tag&&bank.lenses[first.tag]?first.tag:guide38LensScores(picks,topic)[0].key;const cache=guide38Cache(picks),key=`${ctx}|q2|${lens}`,group=ctx+'|q2|'+lens;let q=cache.get(key);if(!q){const v=guide38Pick([{id:'a'},{id:'b'}],group).id;const row=bank.lenses[lens],alt=scope510Alt(ctx,lens);const opts=v==='a'?row.options.map(([tag,label])=>[tag,label,label]):alt.opts;const text=v==='a'?row.question:alt.text.replace('{s}',bank.scope);q={kind:picks.length===5?'five-'+lens:lens,sourceKind:lens,bankId:ctx+'-q2-'+lens+'-'+v,dimension:v==='a'?guide38Axis[lens]:alt.dimension,lens,variant:v,text,options:opts.map(([tag,label,advice],i)=>({id:String(i),tag,label:label+'。',focus:label,qaIntent:advice,detail:advice,dimension:guide38TagAxis[tag]||tag}))};cache.set(key,q);}if(commit&&!cache.has(key+'|seen')){guide38Remember(group,q.variant,1);cache.set(key+'|seen',true);}return q;}
+function guide38Second(picks,topic,first,commit=true){const ctx=guide38Scope(topic),bank=guide38Bank[ctx],lens=first?.tag&&bank.lenses[first.tag]?first.tag:guide38LensScores(picks,topic)[0].key;const cache=guide38Cache(picks),key=`${ctx}|q2|${lens}`,group=ctx+'|q2|'+lens;let q=cache.get(key);if(!q){const v=guide38Pick([{id:'a'},{id:'b'}],group).id;const row=bank.lenses[lens],alt=scope510Alt(ctx,lens);const opts=v==='a'?row.options.map(([tag,label])=>[tag,label,label]):alt.opts;const text=v==='a'?row.question:alt.text.replace('{s}',bank.scope);q={kind:picks.length===5?'five-'+lens:lens,sourceKind:lens,bankId:ctx+'-q2-'+lens+'-'+v,dimension:v==='a'?guide38Axis[lens]:alt.dimension,lens,variant:v,text,options:opts.map(([tag,label,advice],i)=>({id:String(i),tag,label:label+(window.__catI18n?.current==='ko'?'.':'。'),focus:label,qaIntent:advice,detail:advice,dimension:guide38TagAxis[tag]||tag}))};cache.set(key,q);}if(commit&&!cache.has(key+'|seen')){guide38Remember(group,q.variant,1);cache.set(key+'|seen',true);}return q;}
 // Q3 evaluates a different axis, never a synonym of Q2's selected action.
 function guide38ThirdPool(topic,first,second,q2){const ctx=guide38Scope(topic),b=guide38Bank[ctx],s=b.scope,lens=first?.tag||q2?.lens||'';const axis=second?.dimension||guide38TagAxis[second?.tag]||'',dim=q2?.dimension||'';const avoid=new Set([guide38Axis[lens],dim,axis]);const pool=[
  {id:'outcome',dimension:'outcome',avoid:[],text:`如果${s}有一點進展，你會用哪種變化來辨認？`,opts:b.outcomes.map(x=>[x,`回頭檢視時，可以把「${x}」當作觀察進展的線索，不必要求立刻做到。`])},
@@ -1468,7 +1468,7 @@ function guide38ThirdPool(topic,first,second,q2){const ctx=guide38Scope(topic),b
  {id:'ownership',dimension:'ownership',avoid:['boundaries','interaction','support'],text:`如果${s}需要其他人參與，你比較重視哪種決定原則？`,opts:[['自己的事情由自己負責決定','涉及自己的選擇時，保留自行決定的權利。'],['共同的事情先取得相關人的同意','涉及共同安排時，先確認相關人的意願與同意。'],['可以請人給意見，但不請人替我作決定','可以請可信任且合適的人提供意見，但不必把決定交給別人。']]}
  ];if(scope510PersonalMoney.has(ctx)){const item=pool.find(x=>x.id==='ownership');item.text=`關於${s}，你希望如何掌握自己的決定？`;item.opts=[['由自己依實際條件決定','保留自主決定權。'],['先確認金額、責任與風險再決定','先核對實際金額與風險。'],['必要時參考合格專業人士的意見','可以尋求合適的專業意見，仍由自己作決定。']];}
  // Translate generated Q3 prompts and choices by stable semantic ID, never by text matching.
- const extra=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.third:null;
+ const extra=window.__catI18n?.current==='ja'?window.__catContent?.guideJa?.third:window.__catI18n?.current==='ko'?window.__catContent?.guideKo?.third:null;
  if(extra)for(const item of pool){
   const translation=(scope510PersonalMoney.has(ctx)&&item.id==='ownership')?extra.financeOwnership:extra[item.id];
   if(!translation)continue;
@@ -1477,8 +1477,8 @@ function guide38ThirdPool(topic,first,second,q2){const ctx=guide38Scope(topic),b
   else if(translation.advice)item.opts=item.opts.map(([label])=>[label,translation.advice.replaceAll('{value}',label)]);
  }
  return pool.filter(x=>!x.avoid.some(d=>avoid.has(d)));}
-function guide38Third(analysis){const topic=state.topic,ctx=guide38Scope(topic),p=analysis.cards,first=state.guideQuestions[0]?.options.find(o=>o.id===state.answers[0]),q2=state.guideQuestions[1],second=q2?.options.find(o=>o.id===state.answers[1]);const cache=guide38Cache(p),key=`${ctx}|q3|${state.guideQuestions[0]?.bankId}|${state.answers[0]}|${q2?.bankId}|${state.answers[1]}`;if(cache.has(key))return cache.get(key);const pool=guide38ThirdPool(topic,first,second,q2),group=ctx+'|q3';const item=guide38Pick(pool,group);const q={kind:'five-closing',bankId:ctx+'-q3-'+item.id,dimension:item.dimension,text:item.text,options:item.opts.map(([label,advice],i)=>({id:String(i),label:label+'。',tag:'closing-'+item.id+'-'+i,focus:label,dimension:item.dimension,advice}))};cache.set(key,q);guide38Remember(group,item.id,4);return q;}
-// V5.17.8.8: translating a guide already in progress must preserve answer IDs,
+function guide38Third(analysis){const topic=state.topic,ctx=guide38Scope(topic),p=analysis.cards,first=state.guideQuestions[0]?.options.find(o=>o.id===state.answers[0]),q2=state.guideQuestions[1],second=q2?.options.find(o=>o.id===state.answers[1]);const cache=guide38Cache(p),key=`${ctx}|q3|${state.guideQuestions[0]?.bankId}|${state.answers[0]}|${q2?.bankId}|${state.answers[1]}`;if(cache.has(key))return cache.get(key);const pool=guide38ThirdPool(topic,first,second,q2),group=ctx+'|q3';const item=guide38Pick(pool,group);const q={kind:'five-closing',bankId:ctx+'-q3-'+item.id,dimension:item.dimension,text:item.text,options:item.opts.map(([label,advice],i)=>({id:String(i),label:label+(window.__catI18n?.current==='ko'?'.':'。'),tag:'closing-'+item.id+'-'+i,focus:label,dimension:item.dimension,advice}))};cache.set(key,q);guide38Remember(group,item.id,4);return q;}
+// V5.17.8.14: translating a guide already in progress must preserve answer IDs,
 // selected answers, Q1 semantic lens, and optional Q3 kind. No new random draw.
 function catRefreshGuideLanguagePresentation(){
  if(state.stage!=='guide'||!Array.isArray(state.guideQuestions)||!state.guideQuestions.length||!state.result?.length)return;
@@ -1487,7 +1487,7 @@ function catRefreshGuideLanguagePresentation(){
  if(!first||!g)return;
  const idx=+g[1],firstOptions=first.options.map(opt=>{
   const intent=bank.lenses[opt.tag]?.intent||opt.focus;
-  return {...opt,focus:intent,label:window.__catI18n?.current==='ja'?intent+'。':'想'+intent+'。'};
+  return {...opt,focus:intent,label:window.__catI18n?.current==='ja'?intent+'。':window.__catI18n?.current==='ko'?intent+'.':'想'+intent+'。'};
  });
  const renewed=[{...first,text:guide38FirstPrompts[mode][idx].replace('{s}',bank.scope),options:firstOptions}];
  if(saved[1]){
@@ -1496,7 +1496,7 @@ function catRefreshGuideLanguagePresentation(){
    const opts=v==='a'?row.options.map(([tag,label])=>[tag,label,label]):alt.opts;
    renewed.push({...second,text:v==='a'?row.question:alt.text.replace('{s}',bank.scope),options:second.options.map((opt,i)=>{
     const [tag,label,advice]=opts[i]||[opt.tag,opt.focus,opt.qaIntent];
-    return {...opt,tag,label:label+'。',focus:label,qaIntent:advice,detail:advice};
+    return {...opt,tag,label:label+(window.__catI18n?.current==='ko'?'.':'。'),focus:label,qaIntent:advice,detail:advice};
    })});
   }else renewed.push(second);
  }
@@ -1505,7 +1505,7 @@ function catRefreshGuideLanguagePresentation(){
   const secondChoice=renewed[1]?.options.find(o=>o.id===state.answers[1]);
   const id=(third.bankId||'').split('-q3-')[1];
   const source=guide38ThirdPool(state.topic,firstChoice,secondChoice,renewed[1]).find(x=>x.id===id);
-  renewed.push(source?{...third,text:source.text,options:third.options.map((opt,i)=>({...opt,label:(source.opts[i]?.[0]||opt.focus)+'。',focus:source.opts[i]?.[0]||opt.focus,advice:source.opts[i]?.[1]||opt.advice}))}:third);
+  renewed.push(source?{...third,text:source.text,options:third.options.map((opt,i)=>({...opt,label:(source.opts[i]?.[0]||opt.focus)+(window.__catI18n?.current==='ko'?'.':'。'),focus:source.opts[i]?.[0]||opt.focus,advice:source.opts[i]?.[1]||opt.advice}))}:third);
  }
  state.guideQuestions=renewed;
  guide38Session=new WeakMap();
@@ -1589,8 +1589,8 @@ function contextual45Text(c,scope=guide38Scope(state.topic),plan=null){
 // Japanese connective grammar must be authored separately: translating the 6,431
 // content entries alone cannot translate clauses assembled by the engine.
 // Keep selection roles identical; only surface-language strings differ.
-function contextual45JapaneseLine(c,plan,role='first',prev=null,scope=guide38Scope(state.topic)){
- const text=contextual45Text(c,scope,plan),name=langName(c),source=window.__catContent.readingGlueJa.roles;
+function contextual45JapaneseLine(c,plan,role='first',prev=null,scope=guide38Scope(state.topic)){ 
+ const text=contextual45Text(c,scope,plan),name=langName(c),source=(window.__catI18n?.current==='ko'?window.__catContent.readingGlueKo:window.__catContent.readingGlueJa).roles;
  const decorate=items=>items.map(template=>template.replaceAll('{name}',name));
  let pool=[];
  if(role==='support')pool=decorate(source.support);
@@ -1607,7 +1607,7 @@ function contextual45JapaneseLine(c,plan,role='first',prev=null,scope=guide38Sco
  return lead+text;
 }
 function contextual45Line(c,plan,role='first',prev=null,scope=guide38Scope(state.topic)){
- if(window.__catI18n?.current==='ja')return contextual45JapaneseLine(c,plan,role,prev,scope);
+ if(['ja','ko'].includes(window.__catI18n?.current))return contextual45JapaneseLine(c,plan,role,prev,scope);
  const text=contextual45Text(c,scope,plan),name=langName(c);let pool=[];
  if(role==='support')pool=['助力位置的'+name+'給了本喵另一個想法：','還有'+name+'這個可以借力的角度：'];
  else if(role==='risk')pool=['不過，風險位置的'+name+'也不能忽略：','至於'+name+'，有個地方需要多留意：'];
@@ -1754,8 +1754,8 @@ function deep50Reading(p){const [a,b]=p.map(c=>len50ById.get(c.id));if(!a||!b||a
  // Keep curated broad-topic pairs for the broad topic; only retain scoped overrides specifically aligned with that focus.
  const allowSpecial=!scoped||(scope==='budget'&&['34-23','23-34','25-34','34-25'].includes(key))||(scope==='assets'&&['26-33','33-26','14-15','15-14'].includes(key))||(scope==='income'&&['25-34','34-25'].includes(key));
  const custom=allowSpecial?len50Special[key]?.[i]:null;const merged=b.mod[i]+subject(a);const title=custom?custom.split('|')[0]:merged;
- const why=custom?custom.split('|')[1]:(window.__catI18n?.current==='ja'
-   ?window.__catContent.readingGlueJa.deep50.replace(/\{(first|second|merged|hint|subjectA|subjectB)\}/g,(_match,key)=>({first:p[0].name,second:p[1].name,merged,hint,subjectA:subject(a),subjectB:subject(b)})[key])
+ const why=custom?custom.split('|')[1]:(['ja','ko'].includes(window.__catI18n?.current)
+   ?(window.__catI18n.current==='ko'?window.__catContent.readingGlueKo:window.__catContent.readingGlueJa).deep50.replace(/\{(first|second|merged|hint|subjectA|subjectB)\}/g,(_match,key)=>({first:p[0].name,second:p[1].name,merged,hint,subjectA:subject(a),subjectB:subject(b)})[key])
    :`本喵把「${p[0].name}」當成主題，「${p[1].name}」替它添上一道線索：${merged}。${hint}也可以回頭確認，${subject(a)}與${subject(b)}之間是否真的有關聯。`);
  // Reuse scoped closing texts, scoring only Lenormand intent tags, not original oracle meaning/arc.
  const tagsA=len50Intents[a.n]||'',tagsB=len50Intents[b.n]||'',strict=i===3||len50Risk.has(a.n)||len50Risk.has(b.n);const recent=whisper44History[scope]||[];
@@ -1776,7 +1776,7 @@ function ui59Open(){
  const overlay=document.createElement('div');overlay.className='modal-overlay dev59-overlay';
  overlay.innerHTML=`<section class="modal dev59-modal" role="dialog" aria-modal="true" aria-labelledby="dev59-heading">
  <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉開發者控制台">×</button>
- <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.8.8"}</p>
+ <div class="dev59-kicker">CAT ORACLE · DEVELOPER MODE</div><h3 id="dev59-heading">貓貓的程式實驗室</h3><p class="dev59-muted">開發者控制台 · ${window.CatRelease?.version||"V5.17.8.14"}</p>
  <div class="dev59-panel"><h4>介面文字狀態</h4><dl id="dev59-status"></dl><p id="dev59-notice" role="status" aria-live="polite"></p></div>
  <div class="dev59-panel"><h4>UI 文字管理</h4><div class="dev59-actions">
  <button class="secondary" data-dev59="reload">重新讀取外部 JSON</button><button class="secondary" data-dev59="import">匯入本機 JSON</button>

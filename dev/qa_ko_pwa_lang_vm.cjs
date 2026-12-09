@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..')+'/';
+let persist='ja';const store={getItem(){return persist},setItem(k,v){persist=v}};
+const document={baseURI:'https://cat.local/',documentElement:{lang:'ko'},head:{append(){}},body:null,querySelector(){return null},querySelectorAll(){return []},addEventListener(){},dispatchEvent(){},createElement(){return {setAttribute(){}}}};
+const fetch=async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,new URL(url).pathname.slice(1)),'utf8'))});
+const c={document,navigator:{language:'ko-KR',standalone:true},location:{href:'https://cat.local/?lang=ko',pathname:'/',protocol:'https:'},localStorage:store,URL,fetch,AbortController,setTimeout,clearTimeout,MutationObserver:undefined,console,CustomEvent:class{}};
+c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(root+'locales/i18n.js','utf8'),c);
+(async()=>{const api=c.__catI18n;await api.ready;
+ assert.equal(api.current,'ja','explicit saved preference should override original install start_url in standalone PWA');
+ assert.equal(persist,'ja','install URL must not reset saved language');
+ console.log('PASS PWA standalone relaunch preserves changed locale over manifest launch language');
+})().catch(e=>{console.error(e);process.exit(1)});

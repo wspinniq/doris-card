@@ -301,7 +301,7 @@ async function refresh(withUi=true){const s=await snapshot();mailbox.letters=s.l
 function safe(text){return String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dayLabel(s){return validDay(s)?s.replaceAll('-','/'):window.__catI18n?.tr('未知日期','Unknown date')}
 function ml(zh,en){return window.__catI18n?.tr(zh,en)||zh}
-function mlKey(key){const locale=['zh-TW','en','ja'].includes(window.__catI18n?.current)?window.__catI18n.current:'zh-TW';return window.__catContent?.mailboxUi?.[locale]?.[key]||window.__catContent?.mailboxUi?.['zh-TW']?.[key]||key;}
+function mlKey(key){const locale=['zh-TW','en','ja','ko'].includes(window.__catI18n?.current)?window.__catI18n.current:'zh-TW';return window.__catContent?.mailboxUi?.[locale]?.[key]||window.__catContent?.mailboxUi?.['zh-TW']?.[key]||key;}
 function letterText(letter){return window.__catI18n?.letter(letter)||{title:letter.title,body:letter.body,fallback:false}}
 function mailType(type){return ({'日常':mlKey('mailbox.ui.001'),'關心':mlKey('mailbox.ui.002'),'紀念':mlKey('mailbox.ui.003'),'禮物':mlKey('mailbox.ui.004')})[type]||type}
 function isHome(){try{if(typeof state!=='undefined'&&state&&typeof state.stage==='string')return state.stage==='setup'}catch(e){}return !!document.querySelector('#app .hero-art')}

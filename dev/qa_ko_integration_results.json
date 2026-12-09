@@ -1,0 +1,139 @@
+{
+  "version": "V5.17.8.9",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "mother IDs and translated params",
+      "result": "PASS",
+      "details": "5,433 source IDs matched; 3 historical version-title changes explicitly excluded; placeholders intact"
+    },
+    {
+      "name": "Korean 15 JSON files parse",
+      "result": "PASS",
+      "details": "count 15"
+    },
+    {
+      "name": "Korean original UI text complete",
+      "result": "PASS",
+      "details": "480 mother UI entries"
+    },
+    {
+      "name": "Korean UI stable all keys",
+      "result": "PASS",
+      "details": "UI stable IDs match"
+    },
+    {
+      "name": "Korean card 63/63",
+      "result": "PASS",
+      "details": "63 complete cards"
+    },
+    {
+      "name": "Korean mail template 766/766",
+      "result": "PASS",
+      "details": "766 title+body"
+    },
+    {
+      "name": "Korean mail IDs match Japanese",
+      "result": "PASS",
+      "details": "IDs unchanged"
+    },
+    {
+      "name": "Korean mailbox 29 keys",
+      "result": "PASS",
+      "details": "29 keys present"
+    },
+    {
+      "name": "Korean system achievements 24 IDs",
+      "result": "PASS",
+      "details": "24 achievements"
+    },
+    {
+      "name": "Korean install 52 keys",
+      "result": "PASS",
+      "details": "52 install UI"
+    },
+    {
+      "name": "Korean locale metadata",
+      "result": "PASS",
+      "details": "15/15 ko locale"
+    },
+    {
+      "name": "Korean sparse reading alignment",
+      "result": "PASS",
+      "details": "1,315 inherited + 23 new source leaves = 1,338 / 6,431"
+    },
+    {
+      "name": "Korean 10 guide Q3 types",
+      "result": "PASS",
+      "details": "10 Q3 types"
+    },
+    {
+      "name": "Korean connective role keys",
+      "result": "PASS",
+      "details": "roles preserved"
+    },
+    {
+      "name": "Korean manifest installed locale",
+      "result": "PASS",
+      "details": "ko manifest"
+    },
+    {
+      "name": "PWA atomic cache completeness",
+      "result": "PASS",
+      "details": "70 referenced PWA resources, no missing files"
+    },
+    {
+      "name": "JavaScript syntax",
+      "result": "PASS",
+      "details": "9 JS files parsed"
+    },
+    {
+      "name": "VM qa_ko_dom_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs"
+    },
+    {
+      "name": "VM qa_ko_boot_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source"
+    },
+    {
+      "name": "VM qa_ko_install_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Korean install page locale, ja/en/zh fallback and manifest selection"
+    },
+    {
+      "name": "VM qa_ko_pwa_lang_vm.cjs",
+      "result": "PASS",
+      "details": "PASS PWA standalone relaunch preserves changed locale over manifest launch language"
+    },
+    {
+      "name": "VM qa_sw_vm.cjs",
+      "result": "PASS",
+      "details": "PASS service worker atomic install (success=71 files, failed core aborts activation)"
+    },
+    {
+      "name": "VM qa_ja_dom_vm.cjs",
+      "result": "PASS",
+      "details": "PASS Japanese DOM fallback, editor privacy, language switching, saved mail metadata"
+    },
+    {
+      "name": "VM qa_install_vm.cjs",
+      "result": "PASS",
+      "details": "install i18n UNIT PASS"
+    }
+  ],
+  "counts": {
+    "source_total": 10549,
+    "ko_batch5_translated": 5433,
+    "reading_before": 1315,
+    "reading_added_lexical": 23,
+    "reading_translated": 1338,
+    "reading_total": 6431,
+    "reading_pending": 5093,
+    "official_translated": 5456,
+    "official_total": 10549,
+    "mail_templates": 766,
+    "cards": 63
+  }
+}

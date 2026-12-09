@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');const root=path.resolve(__dirname,'..')+'/';
+const select={value:null,setAttribute(){}};let title='';const document={baseURI:'https://cat.local/',readyState:'complete',documentElement:{lang:'zh-TW'},querySelector:x=>x==='#cat-install-language'?select:null,querySelectorAll:()=>[],addEventListener(){},dispatchEvent(){},get title(){return title},set title(x){title=x}};
+const fetch=async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,new URL(url).pathname.slice(1)),'utf8'))});
+const c={document,navigator:{language:'ko-KR'},location:{href:'https://cat.local/install.html?lang=ko',pathname:'/install.html',search:'?lang=ko',hash:''},localStorage:{getItem:()=>'',setItem(){}},URL,fetch,console,history:{replaceState(){},state:{}},CustomEvent:class{constructor(n,o){this.type=n;this.detail=o?.detail}}};c.window={};vm.createContext(c);
+vm.runInContext(fs.readFileSync(root+'locales/install-i18n.js','utf8'),c);
+(async()=>{await c.window.CatInstallI18n.done;const app=c.window.CatInstallI18n;
+ assert.equal(app.current,'ko');assert(app.t('brand').includes('노르웨이'));assert(app.t('feature.free').includes('무료'));
+ assert(app.set('en'));assert.equal(app.t('brand'),'Norwegian Cat');
+ assert(app.set('ja'));assert(app.t('brand').includes('ノルウェージャン'));
+ assert(app.set('zh-TW'));assert.equal(app.t('brand'),'挪威貓貓');assert(app.set('ko'));
+ console.log('PASS Korean install page locale, ja/en/zh fallback and manifest selection');
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,277 @@
+{
+  "version": "V5.17.8.13",
+  "baseline_version": "V5.17.8.12",
+  "new_translation_entries": 1547,
+  "prior_translated": 4884,
+  "reading_translated": 6431,
+  "reading_total": 6431,
+  "reading_pending": 0,
+  "mother_translated": 10549,
+  "mother_total": 10549,
+  "new_context_counts": {
+    "direction": 234,
+    "balance": 234,
+    "budget": 270,
+    "income": 270,
+    "assets": 269,
+    "security": 270
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "source base is V5.17.8.12 intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all 1547 pending entries translated",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ID uniqueness",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "six pending contexts exactly 1547",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "previous 4884 content entries retained",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reading 6431/6431",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "source master reading 6431/6431",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Chinese source text all 6431 intact",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Korean 6431 values all Hangul",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no Chinese Hanzi in Korean translation fields",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all 6431 placeholders preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all 6431 pipe delimiters preserved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all prior Korean fields same text",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "full Korean card count",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "full Korean mail count",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "reading completeness embedded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "i18n marks Korean draft complete",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "old pending notice removed from language picker",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "previous mailbox incomplete notice removed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all translation exports",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pending export zero",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all four locale directories exist",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "zh/en/ja and mechanics unchanged",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "all Korean JSON parsed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: locales/i18n.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: locales/install-i18n.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/backup-panel.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/content-boot.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/game.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/mailbox.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/notify.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: src/stars.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JS syntax: sw.js",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "VM qa_ko_dom_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean UI, DOM fallback, 63-card lookup, 766-letter lookup, locale switching, stored mail IDs\n\n"
+    },
+    {
+      "name": "VM qa_ko_boot_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean reading overlay, zh/ja/ko roundtrip, Korean guide extras, preserved content source\n\n"
+    },
+    {
+      "name": "VM qa_ko_install_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean install page locale, ja/en/zh fallback and manifest selection\n\n"
+    },
+    {
+      "name": "VM qa_ko_pwa_lang_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS PWA standalone relaunch preserves changed locale over manifest launch language\n\n"
+    },
+    {
+      "name": "VM qa_sw_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS service worker atomic install (success=71 files, failed core aborts activation)\n\n"
+    },
+    {
+      "name": "VM qa_ja_dom_vm.cjs",
+      "result": "PASS",
+      "detail": "PASS Japanese DOM fallback, editor privacy, language switching, saved mail metadata\n\n"
+    },
+    {
+      "name": "VM qa_ko_reading_v517810.cjs",
+      "result": "PASS",
+      "detail": "PASS Korean context reading overlays and missing-original fallback; switching restores zh-TW\n\n"
+    },
+    {
+      "name": "VM qa_ko_reading_v517811.cjs",
+      "result": "PASS",
+      "detail": "PASS new Korean 5 contexts, shared/narrative/special banks, Chinese fallback, zh switching\n\n"
+    },
+    {
+      "name": "VM qa_ko_reading_v517812.cjs",
+      "result": "PASS",
+      "detail": "PASS 5 full new contexts, 6 residual fallback, restore Chinese\n\n"
+    },
+    {
+      "name": "VM qa_ko_full_v517813.cjs",
+      "result": "PASS",
+      "detail": "PASS 6 full Korean contexts, restoration of Chinese after switching\n\n"
+    },
+    {
+      "name": "PWA all core files exist",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "PWA core includes Korean reading",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "PWA version changed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "index version changed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "install version changed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Korean UI resources version changed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all source mother IDs coverage",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "AI Korean first translation is not human Korean-native line edit",
+    "Actual GitHub Pages / Safari iPhone / PWA offline upgrade not completed",
+    "Source reading master excludes other JS hardcoded text; completeness applies to primary indexed mother IDs"
+  ]
+}

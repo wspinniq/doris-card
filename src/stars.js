@@ -18,7 +18,7 @@ function starDate(value){
  const iso=String(value||'').slice(0,10);
  if(!starEnglish())return iso;
  const d=new Date(iso+'T12:00:00Z');
- return Number.isNaN(d.getTime())?iso:new Intl.DateTimeFormat(window.__catI18n?.current==='ja'?'ja-JP':'en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(d);
+ return Number.isNaN(d.getTime())?iso:new Intl.DateTimeFormat(window.__catI18n?.current==='ko'?'ko-KR':window.__catI18n?.current==='ja'?'ja-JP':'en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(d);
 }
 const starWarning=()=>starEnglish()?starT('genericWarning','星光紀錄暫時無法讀取，請稍後再試。'):warning;
 
