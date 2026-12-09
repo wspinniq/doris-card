@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "노르웨이 고양이 직관 오라클 카드",
+  "short_name": "노르웨이 고양이",
+  "description": "필요할 때 언제든 노르웨이 고양이가 곁에 있어요. 카드와 다정한 직관으로 당신의 일상을 함께 들여다봅니다.",
+  "lang": "ko",
+  "start_url": "./?lang=ko",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ]
+}

@@ -1,12 +1,12 @@
-/* Norwegian Cat Oracle V5.17.8.8 | offline shell, network-first updates.
+/* Norwegian Cat Oracle V5.17.8.14 | offline shell, network-first updates.
  * Cache ONLY public app source and translations, not user records or API responses.
  * Optional art/sound files retain their browser-defined behavior; no bulk downloads.
  */
 'use strict';
-const CACHE='cat-oracle-offline-v5.17.8.8';
+const CACHE='cat-oracle-offline-v5.17.8.14';
 const PREFIX='cat-oracle-offline-';
 const CORE=[
- './','./index.html','./install.html','./install/','./manifest.webmanifest','./manifest.ja.webmanifest',
+ './','./index.html','./install.html','./install/','./manifest.webmanifest','./manifest.ja.webmanifest','./manifest.ko.webmanifest',
  './pwa-install.js','./pwa-install.css','./ui_text.json','./mail_content.json',
  './locales/i18n.js','./locales/install-i18n.js','./locales/legacy_ui_map.json',
  './locales/zh-TW/ui_stable.json','./locales/zh-TW/system.json','./locales/zh-TW/install.json',
@@ -19,7 +19,9 @@ const CORE=[
  './locales/ja/ui_stable.json','./locales/ja/ui.json','./locales/ja/system.json',
  './locales/ja/common.json','./locales/ja/labels.json','./locales/ja/cards.json',
  './locales/ja/mail.json','./locales/ja/mail_titles.json','./locales/ja/mailbox_ui.json','./locales/ja/install.json',
- './locales/ja/backup.json','./locales/ja/reading.json','./locales/ja/guide_extras.json','./locales/ja/reading_glue.json'
+ './locales/ja/backup.json','./locales/ja/reading.json','./locales/ja/guide_extras.json','./locales/ja/reading_glue.json',
+ './locales/ko/ui_stable.json','./locales/ko/ui.json','./locales/ko/ui_defaults.json','./locales/ko/system.json','./locales/ko/common.json',
+ './locales/ko/labels.json','./locales/ko/cards.json','./locales/ko/mail.json','./locales/ko/mail_titles.json','./locales/ko/mailbox_ui.json','./locales/ko/install.json','./locales/ko/backup.json','./locales/ko/reading.json','./locales/ko/guide_extras.json','./locales/ko/reading_glue.json'
 ];
 function canonical(url){const u=new URL(url);u.search='';u.hash='';return u.href}
 self.addEventListener('install',event=>{
